@@ -217,7 +217,7 @@ var res = new Object();
 var database = new Object(); database.things = {}; var db = database.things; database.mobs = {}; database.c = {}; database.bestiary = {};
 const YEAR = 518400; const MONTH = 43200; const DAY = 1440; const WEEK = 10080; const HOUR = 60;
 const SILVER = 100; const GOLD = 10000; let tempt = new Date();
-global.lst_sve='?'; global.ver=487; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
+global.lst_sve='?'; global.ver=489; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
 global.sm=1; global.rm=0; global.bg_g=global.bg_r=global.bg_b=255;
 global.s_l=0; global.uid=1; global.cuid=1; global.menuo=0; global.lastmsgc=1; global.bstate= 0; global.btlflip=global.btlp=global.tickflip=false;
 global.sinv=[]; global.srcp=[]; global.drdata={};
@@ -13702,7 +13702,7 @@ quest.ljade.init = function(){this.data.stage=1}
 quest.ljade.clear = function(){this.data.stage=2; removeItem(item.brjade,{lost:true})}
 quest.ljade.rwd=function(){you.karma++;giveItem(item.wpln,3);giveItem(item.redjg);giveExp(33522,30)}
 quest.ljade.goals=function(){
-  return[this.fq("Lost Jade:", item.brjade, 1)];
+  return[this.fq("Lost Jade:", item.brjade.amount, 1)];
 }
 quest.ljade.goalsf=function(){
   return["Lost Jade?: 1"];
@@ -16562,8 +16562,8 @@ dom.ct_bt6.addEventListener('click',function(){ if(!lbarrnd(5)) return;
       qstcell.innerHTML+=' <small style="font-size:.6em;color:'+rarc2+';text-shadow:'+rarts+'">'+rar+'</small>'
       if(quests[a].repeatable) qstcell.innerHTML+='<small style="color:grey"> ≶</small>';
       if(quests.length-1==Number(a)) qstcell.style.borderBottom='1px solid #46a';
-      qstcell.addEventListener('click',function(){empty(qstbody); let qmain=addElement(qstcont,'div');
-        qmain.style.height=359; qmain.style.width='100%'; qmain.style.background='linear-gradient(180deg,#040b2d,#29071c)';qmain.style.textAlign='center'
+      qstcell.addEventListener('click',function(){empty(qstcont); empty(qstlbl); let qmain=addElement(qstcont,'div');
+        qmain.style.height='100%';qstcont.style.height=345; qmain.style.width='100%'; qmain.style.background='linear-gradient(180deg,#040b2d,#29071c)';qmain.style.textAlign='center'
         let qlabl=addElement(qmain,'small'); qlabl.innerHTML='#'+quests[a].id+': '+quests[a].name+' [<small style="color:'+rarc2+';text-shadow:'+rarts+'">'+rar+'</small>]'+(quests[a].data.done&&!quests[a].data.started?'<span style="color:lime"> completed</span>':'<span style="color:yellow"> in progress</span>');
         qlabl.style.padding=6; qlabl.style.borderBottom='dotted 2px #2b408a'; qlabl.style.backgroundColor='#12152f';qlabl.style.display='inherit'
         let qstatba=addElement(qmain,'small'); let lc = quests[a].loc();
