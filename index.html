@@ -3,8 +3,8 @@
 <head>
 <title>Proto23</title>
 <style>
-@font-face {font: 1.1em MS Gothic !important; src:local('MS Gothic'), url('msgothic.ttc')}
-html body{font: 1.1em MS Gothic !important; src:local('MS Gothic'), url('msgothic.ttc')}
+@font-face {font-family: 1.1em MS Gothic !important; src:local('MS Gothic'), url('msgothic.ttc')}
+html body{font-family: 1.1em MS Gothic !important; src:local('MS Gothic'), url('msgothic.ttc')}
 input:focus{outline: none}
 
 .d{text-align:center;background-color:rgb(0,40,64);color:white;position:absolute}
@@ -217,7 +217,7 @@ var res = new Object();
 var database = new Object(); database.things = {}; var db = database.things; database.mobs = {}; database.c = {}; database.bestiary = {};
 const YEAR = 518400; const MONTH = 43200; const DAY = 1440; const WEEK = 10080; const HOUR = 60;
 const SILVER = 100; const GOLD = 10000; let tempt = new Date();
-global.lst_sve='?'; global.ver=485; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
+global.lst_sve='?'; global.ver=486; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
 global.sm=1; global.rm=0; global.bg_g=global.bg_r=global.bg_b=255;
 global.s_l=0; global.uid=1; global.cuid=1; global.menuo=0; global.lastmsgc=1; global.bstate= 0; global.btlflip=global.btlp=global.tickflip=false;
 global.sinv=[]; global.srcp=[]; global.drdata={};
@@ -18689,7 +18689,7 @@ function equip(w,flags = {}){
   } else {
     if(!canEqpAcc(w)) return;
     if(w.twoh===true||w.wtype==7||w.slot==2){
-      if(you.eqp[0].twoh===true||(you.eqp[0].wtype==7&&!you.arrow)) unequip(you.eqp[0]); unequip(you.eqp[1]);
+      if(you.eqp[0].twoh===true||(you.eqp[0].wtype==7&&!you.arrow)) {unequip(you.eqp[0]); unequip(you.eqp[1]); you.arrow = null}
       if(you.arrow&&w.wtype!=7) {you.arrow._clear_e(); you.arrow = null}
       else if(!you.arrow&&you.larrow&&you.larrow.amount>0){equipArrow(you.larrow)};
     }
@@ -20333,7 +20333,6 @@ chss.t3.sl=function(){
       chs('"Instructor: What can you even do? Go sweep the floors if you\'re that free!"',true);
       chs('Ah...',false).addEventListener('click',()=>{
         smove(chss.djswep);
-        global.text.djswp = ['Found some dust to sweep','Here\'s dirt','More dirt','This needs cleaning','Sweep this','Sweep this too','More dust']
           let m = equip(giveItem(wpn.mopd)); m.dp = 41; m.data.nkl = true;
           global.stat.dsjst = 3; global.stat.dsjsc = 3;
           let c = chs('"'+(col(select(global.text.djswp),'lightgrey'))+'"',false);c.addEventListener('click',()=>{
@@ -21985,6 +21984,7 @@ chss.mrktvg1.scout=[
   {c:.02,f:()=>{msg('There\'s a dirty doll in a ditch','orange');giveItem(acc.sdl1)},exp:7},
 ]
 
+global.text.djswp = ['Found some dust to sweep','Here\'s dirt','More dirt','This needs cleaning','Sweep this','Sweep this too','More dust']
 global.text.mktwawa1=['<small>"...for that price? Are you cr..."</small>','<small>"...no, go by yourself..."</small>','<small>"...right, I\'ll take '+rand(15)+', put them in..."</small>','<small>"...is this really?..."</small>','<small>"...never seen this thing..."</small>','<small>"...is this real?..."</small>','<small>"...yeah, he said it\'s there..."</small>','<small>"...mama!!..."</small>','<small>"...right, coming next evening. You should probably p..."</small>','<small>"...stop pushing!..."</small>','<small>"...what a scam..."</small>','<small>"...this isn\'t even fresh!..."</small>','<small>"...why is this so expensive?..."</small>','<small>"...I won\'t lower it further!..."</small>','<small>"...I\'ll come back, just wait for a minute..."</small>','<small>"...break time!..."</small>','<small>"...who said so? Gotta be a lie..."</small>','<small>"...whatever, I\'m not buying..."</small>','<small>"...turn right and then..."</small>','<small>"...check for yourself then..."</small>','<small>"...she\'ll return shortly. As for you..."</small>','<small>"...deal!..."</small>','<small>"...try a different one..."</small>','<small>"...buy it! You won\'t regret it!..."</small>','<small>"Oh no! I dropped it in the forest!..."</small>','<small>"...well, this is really something!..."</small>','<small>"...this is sold too?..."</small>','<small>"...I\'d never be able to afford this..."</small>','<small>"...err... What was I supposed to be buying again?..."</small>','<small>...ccon now, can\'t you meet me in the middle?...</small>'];
 
 chss.jbgd1 = new Chs(159); chss.jbgd1.map = ["Village Center","Marketplace Entry Gate"];
