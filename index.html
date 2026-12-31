@@ -217,7 +217,7 @@ var res = new Object();
 var database = new Object(); database.things = {}; var db = database.things; database.mobs = {}; database.c = {}; database.bestiary = {};
 const YEAR = 518400; const MONTH = 43200; const DAY = 1440; const WEEK = 10080; const HOUR = 60;
 const SILVER = 100; const GOLD = 10000; let tempt = new Date();
-global.lst_sve='?'; global.ver=496; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
+global.lst_sve='?'; global.ver=497; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
 global.sm=1; global.rm=0; global.bg_g=global.bg_r=global.bg_b=255;
 global.s_l=0; global.uid=1; global.cuid=1; global.menuo=0; global.lastmsgc=1; global.bstate= 0; global.btlflip=global.btlp=global.tickflip=false;
 global.sinv=[]; global.srcp=[]; global.drdata={};
@@ -20899,8 +20899,8 @@ chss.vlgresm.sl=function(){
   else if(isNight()&&random()<.05) chs('You hear people laughing hysterically from inside the shut houses',true);
   else chs('One of the parts of the village where people live. Specifically, the quieter part. You see a few dozens or so humble houesholds. Idle chatter can be heard, animal noises, a dog bark, a cat meow, ordinary housework also fill out the ambience. It\'s pretty relaxing just being here, feels like home',true);
   chs('"Mull About"',false).addEventListener('click',()=>{msg('You take a short stroll around roads... Nothing else happens'); if(weather.desc.mode=='bnight'||weather.desc.mode=='snight') msg_add('<span style="color:cyan">.</span> The sky looks pretty','gold')});
-  if(timeB(5,0,13,00)) chs('"Find the gardening location '+col('(300+ Energy)','orange')+'"',false,'hotpink').addEventListener('click',()=>{
-    if(quest.vgdn1.data.t==0)chs(col('Villager: ','orange')+'Oh, you\'re the one who saw the notice? That\'s good, that\'s very good, please weed this garden and don\'t miss a single spot if you\'re able. The grass has become such a nuisance! Grows back in a day and steals nutrients fromt the soil, such a pest',true); 
+  if(timeB(5,0,12,00)) chs('"Find the gardening location '+col('(300+ Energy)','orange')+'"',false,'hotpink').addEventListener('click',()=>{
+    if(!quest.vgdn1.data.t)chs(col('Villager: ','orange')+'Oh, you\'re the one who saw the notice? That\'s good, that\'s very good, please weed this garden and don\'t miss a single spot if you\'re able. The grass has become such a nuisance! Grows back in a day and steals nutrients fromt the soil, such a pest',true); 
     else chs(col('Villager: ','orange')+'You\'re helping out this time too? Oh, thank you! You know what to do, thanks again',true);
     chs('"Easy done"',false,'lime').addEventListener('click',()=>{
       if(you.sat<300){
