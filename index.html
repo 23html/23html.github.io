@@ -217,7 +217,7 @@ var res = new Object();
 var database = new Object(); database.things = {}; var db = database.things; database.mobs = {}; database.c = {}; database.bestiary = {};
 const YEAR = 518400; const MONTH = 43200; const DAY = 1440; const WEEK = 10080; const HOUR = 60;
 const SILVER = 100; const GOLD = 10000; let tempt = new Date();
-global.lst_sve='?'; global.ver=494; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
+global.lst_sve='?'; global.ver=495; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
 global.sm=1; global.rm=0; global.bg_g=global.bg_r=global.bg_b=255;
 global.s_l=0; global.uid=1; global.cuid=1; global.menuo=0; global.lastmsgc=1; global.bstate= 0; global.btlflip=global.btlp=global.tickflip=false;
 global.sinv=[]; global.srcp=[]; global.drdata={};
@@ -18445,7 +18445,7 @@ function renderRcp(rcp){
       for(let a in test.o){
         if(a>0) addElement(ct_bt1_3cc,'span').innerHTML=', '; let ct_bt1_3ccc = addElement(ct_bt1_3cc,'span',null,'rgt_ics');
         ct_bt1_3ccc.innerHTML = rcp.srect[a]; ct_bt1_3ccc.style.color = test.o[a]===1?'lime':'red'; ct_bt1_3ccc.style.border='none';
-        if(rcp.dmg&&(a+1)==rcp.dmg) addDesc(ct_bt1_3ccc,global.rstats.dmg);
+        if(rcp.dmg&&(a+1)==rcp.dmg&&global.rstats.dmg) addDesc(ct_bt1_3ccc,global.rstats.dmg);
       }
     }
     dom.ct_bt1_pbar = addElement(dom.ct_bt1_2,'div','ctpbar'); dom.ct_bt1_pbar.style.display=global.incraft?'':'none';
@@ -22833,7 +22833,7 @@ chss.homecrt.sl=function(){
       });
     });
   });
-  if(global.contl&&global.contl.outh.ids[0]){
+  if(global.contl.outh&&global.contl.outh.ids[0]){
     chs(' Access Marked Ground',false,'orange',null,4,10).addEventListener('click',()=>{
       chs_spec(3,global.contl.outh.ids[0])
     })
