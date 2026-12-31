@@ -217,7 +217,7 @@ var res = new Object();
 var database = new Object(); database.things = {}; var db = database.things; database.mobs = {}; database.c = {}; database.bestiary = {};
 const YEAR = 518400; const MONTH = 43200; const DAY = 1440; const WEEK = 10080; const HOUR = 60;
 const SILVER = 100; const GOLD = 10000; let tempt = new Date();
-global.lst_sve='?'; global.ver=481; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
+global.lst_sve='?'; global.ver=482; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
 global.sm=1; global.rm=0; global.bg_g=global.bg_r=global.bg_b=255;
 global.s_l=0; global.uid=1; global.cuid=1; global.menuo=0; global.lastmsgc=1; global.bstate= 0; global.btlflip=global.btlp=global.tickflip=false;
 global.sinv=[]; global.srcp=[]; global.drdata={};
@@ -2625,7 +2625,7 @@ furniture.cat.name='Cat';
 furniture.cat.desc='Your best feline friend'; furniture.cat.v=3;
 furniture.cat.data={age:DAY*15,c:0,p:0,l1:0,l2:0,amount:0,named:false,sex:false,name:'Cat',mood:1,fatigue:0}; furniture.cat.v=1;
 furniture.cat.onSelect=function(){msg('The cat stays with you now')};
-furniture.cat.onGive=function(){addPlan(planner.cat_ai)};
+furniture.cat.onGive=function(){addPlan(planner.cat_ai);planner.cat_ai.f()};
 furniture.cat.use=function(){
   this.data.age+=global.timescale; if(time.minute>=this.data.lastp+60) this.data.mood=this.data.mood>1?1:this.data.mood+.002;
 }
@@ -20118,7 +20118,7 @@ function deactivatef(f){
 }
 
 global._preig=addElement(document.body,'img'); global._preig.src='ctst.png';
-if(location.origin=='file://'){global._preig.crossOrigin = "Anonymous"; global._preig.src='http://127.0.0.1:8887/ctst.png';}
+if(location.origin=='file://'){global._preig.crossOrigin = "Anonymous"; global._preig.src='http://127.0.0.1:8887/ctst.png'}
 global._preic=addElement(document.body,'canvas'); global._preic_tmain=global._preic.getContext('2d');
 global._preic2=addElement(document.body,'canvas'); global._preic2_tmain=global._preic2.getContext('2d');
 global._preic3=addElement(document.body,'canvas'); global._preic3_tmain=global._preic3.getContext('2d');
@@ -21222,7 +21222,7 @@ chss.htrtch1.sl=function(){
     chs('"<= Return"',false).addEventListener('click',()=>{smove(chss.htrtch1,1)});
   });
   chs('"About Beasts"',false,0,0,0,0,'.8em',0,'15px').addEventListener('click',()=>{
-    chs('<span style="color:limegreen">Head Hunter Yamato</span>: Beasts are your usual, normal wildlife like wolves, slimes, mimics, or prone to being evil Demihumans with low intelligence and high level of aggression like ogres, harpies, minotaurs. While animals are dumb, never underestimate a wild beast. With their thick skin and natural weapons like fangs and claws, they pose a major threat when driven into a desperate state. Fire works very well against the most, especially those with fur and feathers, keep that in mind next time you go hunting',true);
+    chs('<span style="color:limegreen">Head Hunter Yamato</span>: Beasts are your usual, normal wildlife like wolves, slimes, mimics, or prone to being evil Demihumans with low intelligence and high level of aggression like ogres, harpies, minotaurs. While animals are dumb, never underestimate a wild beast. With their thick skin and natural weapons like fangs and claws, they pose a major threat when driven into a desperate state. Fire works very well against most, especially those with fur and feathers, keep that in mind next time you go hunting',true);
     chs('"<= Return"',false).addEventListener('click',()=>{smove(chss.htrtch1,1)});
   });
   chs('"About Undead"',false,0,0,0,0,'.8em',0,'15px').addEventListener('click',()=>{
