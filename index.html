@@ -217,7 +217,7 @@ var res = new Object();
 var database = new Object(); database.things = {}; var db = database.things; database.mobs = {}; database.c = {}; database.bestiary = {};
 const YEAR = 518400; const MONTH = 43200; const DAY = 1440; const WEEK = 10080; const HOUR = 60;
 const SILVER = 100; const GOLD = 10000; let tempt = new Date();
-global.lst_sve='?'; global.ver=480; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
+global.lst_sve='?'; global.ver=481; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
 global.sm=1; global.rm=0; global.bg_g=global.bg_r=global.bg_b=255;
 global.s_l=0; global.uid=1; global.cuid=1; global.menuo=0; global.lastmsgc=1; global.bstate= 0; global.btlflip=global.btlp=global.tickflip=false;
 global.sinv=[]; global.srcp=[]; global.drdata={};
@@ -2654,7 +2654,7 @@ furniture.bed2.desc='Crude planks cobbled together to form a container for a bed
 furniture.bed2.sq=1; furniture.bed2.v=5;
 furniture.bed2.onSelect=function(){home.bed.deactivate(); home.bed = this; home.bed.activate(); chs_spec(2,1)};
 furniture.bed2.onGive=function(){
-  if(!home.bed||home.bed.sq<this.sq) {home.bed.deactivate(); home.bed=this;}
+  if(!home.bed||home.bed.sq<this.sq) {if(home.bed)home.bed.deactivate(); home.bed=this;}
 }
 furniture.bed2.onRemove=function(){
   home.bed=furniture.bed1;
@@ -2669,7 +2669,7 @@ furniture.tbwr1.activate=function(){if(home.tbw.id===this.id) skl.glt.p+=.2};
 furniture.tbwr1.deactivate=function(){if(home.tbw.id===this.id) skl.glt.p-=.2};
 furniture.tbwr1.onSelect=function(){home.tbw.deactivate(); home.tbw = this; home.tbw.activate(); chs_spec(2,1)};
 furniture.tbwr1.onGive=function(){
-  if(!home.tbw||home.tbw.sq<this.sq) {home.tbw.deactivate(); home.tbw=this}
+  if(!home.tbw||home.tbw.sq<this.sq) {if(home.tbw) home.tbw.deactivate(); home.tbw=this}
 }
 furniture.tbwr1.onRemove=function(){
   giveItem(item.tbwr1,1,{ignore:true});
@@ -2686,7 +2686,7 @@ furniture.tbwr2.activate=function(){if(home.tbw.id===this.id) skl.glt.p+=.4};
 furniture.tbwr2.deactivate=function(){if(home.tbw.id===this.id) skl.glt.p-=.4};
 furniture.tbwr2.onSelect=function(){home.tbw.deactivate(); home.tbw = this; home.tbw.activate(); chs_spec(2,1)};
 furniture.tbwr2.onGive=function(){
-  if(!home.tbw||home.tbw.sq<this.sq) {home.tbw.deactivate(); home.tbw=this}
+  if(!home.tbw||home.tbw.sq<this.sq) {if(home.tbw) home.tbw.deactivate(); home.tbw=this}
 }
 furniture.tbwr2.onRemove=function(){
   giveItem(item.tbwr2,1,{ignore:true});
@@ -2731,7 +2731,7 @@ furniture.bblkt.activate=function(){if(home.blkt.id===this.id) skl.sleep.p+=.5};
 furniture.bblkt.deactivate=function(){if(home.blkt.id===this.id) skl.sleep.p-=.5};
 furniture.bblkt.onSelect=function(){home.blkt.deactivate(); home.blkt = this; home.blkt.activate(); chs_spec(2,1)};
 furniture.bblkt.onGive=function(){
-  if(!home.blkt||home.blkt.sq<this.sq) {home.blkt.deactivate(); home.blkt=this}
+  if(!home.blkt||home.blkt.sq<this.sq) {if(home.blkt)home.blkt.deactivate(); home.blkt=this}
 }
 furniture.bblkt.onRemove=function(){
   giveItem(item.bblkt,1,{ignore:true});
@@ -2745,7 +2745,7 @@ furniture.spillw.activate=function(){if(home.pilw.id===this.id) skl.sleep.p+=.3}
 furniture.spillw.deactivate=function(){if(home.pilw.id===this.id) skl.sleep.p-=.3};
 furniture.spillw.onSelect=function(){home.pilw.deactivate(); home.pilw = this; home.pilw.activate(); chs_spec(2,1)};
 furniture.spillw.onGive=function(){
-  if(!home.pilw||home.pilw.sq<this.sq) {home.pilw.deactivate(); home.pilw=this}
+  if(!home.pilw||home.pilw.sq<this.sq) {if(home.pilw)home.pilw.deactivate(); home.pilw=this}
 }
 furniture.spillw.onRemove=function(){t
   giveItem(item.spillw,1,{ignore:true});
@@ -2928,7 +2928,7 @@ furniture.qlt1.activate=function(){if(home.blkt.id===this.id) skl.sleep.p+=.75};
 furniture.qlt1.deactivate=function(){if(home.blkt.id===this.id) skl.sleep.p-=.75};
 furniture.qlt1.onSelect=function(){home.blkt.deactivate(); home.blkt = this; home.blkt.activate(); chs_spec(2,1)};
 furniture.qlt1.onGive=function(){
-  if(!home.blkt||home.blkt.sq<this.sq) {home.blkt.deactivate(); home.blkt=this}
+  if(!home.blkt||home.blkt.sq<this.sq) {if(home.blkt)home.blkt.deactivate(); home.blkt=this}
 }
 furniture.qlt1.onRemove=function(){
   giveItem(item.qlt1,1,{ignore:true});
@@ -2976,7 +2976,7 @@ furniture.table1.activate=function(){if(home.tb.id===this.id) {skl.glt.p+=.05;yo
 furniture.table1.deactivate=function(){if(home.tb.id===this.id) {skl.glt.p-=.05;you.mods.crftmult/=1.05}};
 furniture.table1.onSelect=function(){home.tb.deactivate(); home.tb = this; home.tb.activate(); chs_spec(2,1)};
 furniture.table1.onGive=function(){
-  if(!home.tb||home.tb.sq<this.sq) {home.tb.deactivate(); home.tb=this}
+  if(!home.tb||home.tb.sq<this.sq) {if(home.tb)home.tb.deactivate(); home.tb=this}
 }
 furniture.table1.onRemove=function(){
   giveItem(item.table1,1,{ignore:true});
@@ -2993,7 +2993,7 @@ furniture.table2.activate=function(){if(home.tb.id===this.id) you.mods.crftmult*
 furniture.table2.deactivate=function(){if(home.tb.id===this.id) you.mods.crftmult/=1.15};
 furniture.table2.onSelect=function(){home.tb.deactivate(); home.tb = this; home.tb.activate(); chs_spec(2,1)};
 furniture.table2.onGive=function(){
-  if(!home.tb||home.tb.sq<this.sq) {home.tb.deactivate(); home.tb=this}
+  if(!home.tb||home.tb.sq<this.sq) {if(home.tb)home.tb.deactivate(); home.tb=this}
 }
 furniture.table2.onRemove=function(){
   giveItem(item.table2,1,{ignore:true});
