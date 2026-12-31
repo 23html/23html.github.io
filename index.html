@@ -2634,7 +2634,7 @@ furniture.frplc = new Furniture(3);
 furniture.frplc.name='Fireplace';
 furniture.frplc.desc='Comfy fireplace. You can light it up for various useful means, or just to warm up';
 furniture.frplc.data={fuel:0,amount:0,ash:0,e:0,cap:0}; furniture.frplc.v=2;
-furniture.frplc.onSelect=function(){msg('A little crudely built, but can contain fire without issues, as long as you\'re careful. Thankfully, there is chimney')};
+furniture.frplc.onSelect=function(){msg('A little crudely built, but can contain fire without issues, as long as you\'re careful. Thankfully, there is a chimney')};
 furniture.frplc.use=function(){
   if(this.data.fuel>0)this.data.fuel--
 }
@@ -4248,7 +4248,7 @@ item.lifedr.use=function(){
 
 item.mnblm = new Item(3024);
 item.mnblm.name='Moonbloom';
-item.mnblm.desc='A yellow flower which is said to bud on new moons. The flower\' nectar is the favourite of spirits and is effective for recovering from exhaustion, but only by refining it into a pill or elixir is it possible to draw out its full potential, which makes it prized by alchemists'+dom.dseparator+'<span style=\'color:hotpink\'> Increases SAT by +2 permanently </span>'
+item.mnblm.desc='A yellow flower which is said to bud on new moons. The flower\' nectar is the favourite of spirits and is effective for recovering from exhaustion, but only by refining it into a pill or elexir is it possible to draw out its full potential, which makes it prized by alchemists'+dom.dseparator+'<span style=\'color:hotpink\'> Increases SAT by +2 permanently </span>'
 item.mnblm.stype=4; item.mnblm.a_herb = true;
 item.mnblm.rar=2; item.mnblm.qi=60;
 item.mnblm.use=function(){
@@ -4447,7 +4447,7 @@ item.hplf.use=function(){
 
 item.pbst1 = new Item(3045);
 item.pbst1.name='Bone Honing Pill';
-item.pbst1.desc='Elixir made for the elite royal guards to assist their harsh training and allow them to continiously train their bodies'+dom.dseparator+'Raises <span style=\'color:tomato\'> Physical Training </span> mastery cap by +1';
+item.pbst1.desc='Elexir made for the elite royal guards to assist their harsh training and allow them to continiously train their bodies'+dom.dseparator+'Raises <span style=\'color:tomato\'> Physical Training </span> mastery cap by +1';
 item.pbst1.stype=4; item.pbst1.rar = 2;
 item.pbst1.use=function(){
   mastery.str1.data.b++; msg('You feel the surge of strength!','orange')
@@ -4456,7 +4456,7 @@ item.pbst1.use=function(){
 
 item.pbst2 = new Item(3046);
 item.pbst2.name='Joint Mending Pill';
-item.pbst2.desc='Elixir made for the training of elite royal assassins. With the help of this pill the trainees can reach inhuman flexibility and speed'+dom.dseparator+'Raises <span style=\'color:tomato\'> Athletics </span> mastery cap by +1';
+item.pbst2.desc='Elexir made for the training of elite royal assassins. With the help of this pill the trainees can reach inhuman flexibility and speed'+dom.dseparator+'Raises <span style=\'color:tomato\'> Athletics </span> mastery cap by +1';
 item.pbst2.stype=4; item.pbst2.rar = 2;
 item.pbst2.use=function(){
   mastery.agl1.data.b++; msg('You feel the surge of strength!','orange')
@@ -4465,7 +4465,7 @@ item.pbst2.use=function(){
 
 item.pbst3 = new Item(3047);
 item.pbst3.name='Sense Sharpening Pill';
-item.pbst3.desc='Elixir every scholar at the royal academy of military tactics receives regularly. There is no shame in taking medicine to train prominent strategists en masse'+dom.dseparator+'Raises <span style=\'color:tomato\'> Observation </span> mastery cap by +1';
+item.pbst3.desc='Elexir every scholar at the royal academy of military tactics receives regularly. There is no shame in taking medicine to train prominent strategists en masse'+dom.dseparator+'Raises <span style=\'color:tomato\'> Observation </span> mastery cap by +1';
 item.pbst3.stype=4; item.pbst3.rar = 2;
 item.pbst3.use=function(){
   mastery.int1.data.b++; msg('You feel the surge of strength!','orange')
@@ -20555,6 +20555,7 @@ chss.djswep.sl=function(){
   chs('You arm yourself with a broom and are ready for sweeping',true);
 }
 chss.djswep.onStay = function(){
+  if(global.stat.dsjsc==null) global.stat.dsjsc=3;
   if(global.stat.dsjsc<=5) if(random()<.1){
     global.stat.dsjsc++;
     let c = chs('"'+(col(select(global.text.djswp),'lightgrey'))+'"',false);c.addEventListener('click',()=>{
@@ -21370,10 +21371,10 @@ chss.frstn1b1j.sl=function(){
       }
       if(!quest.hnt1.data.done){
         chs('"Hunting for meat"',false).addEventListener('click',()=>{
-          if(!quest.hnt1.data.started){chs('<span style="color:limegreen">Head Hunter Yamato</span>: If you want to survive, you will need to eat. Prove that you can handle yourself in the wilderness by hunting wildlife. You will have easier time with rabbits if you hunt in the morning, sometime between 5:00 to 8:00. By such hours the go sleep and rest, turning most vulnerable. be sure to remember your prey\'s habits, rabbits aren\'t the only ones sticking to the schedule. A sleeping target won\'t be able to resist your assault<br>10 piece of fresh meat should be enough, bring them to me for the evaluation',true,'yellow');
+          if(!quest.hnt1.data.started){chs('<span style="color:limegreen">Head Hunter Yamato</span>: If you want to survive, you will need to eat. Prove that you can handle yourself in the wilderness by hunting wildlife. You will have easier time with rabbits if you hunt in the morning, sometime between 5:00 to 8:00. By such hours they go sleep and rest, turning most vulnerable. be sure to remember your prey\'s habits, rabbits aren\'t the only ones sticking to the schedule. A sleeping target won\'t be able to resist your assault.<br>10 piece of fresh meat should be enough, bring them to me for the evaluation',true,'yellow');
           chs('"Accept"',false,'lime').addEventListener('click',()=>{
             giveQst(quest.hnt1);
-            chs('<span style="color:limegreen">Head Hunter Yamato</span>: One truth you need to learn first - due to qi contamination, not all meat is usable. You may think butchering an animal body would lead to a hearthy dinner right away, but it isn\'t so simple. Dead wildlife, being contaminated by qi, decays rather quickly. So quickly that after a non-sentient being dies, it takes no time for the meat to turn mushy and lose nutrition, fangs and bones become brittle and hollow, furs dry up into worthless husks. Occasionally, there are specimen with superior vitality, even long after death some of their parts remain fresh and usable, these are the ones you\'ll need to pay attention too',true);
+            chs('<span style="color:limegreen">Head Hunter Yamato</span>: One truth you need to learn first - due to qi contamination, not all meat is usable. You may think butchering an animal body would lead to a hearty dinner right away, but it isn\'t so simple. Dead wildlife, being contaminated by qi, decays rather quickly. So quickly that after a non-sentient being dies, it takes no time for the meat to turn mushy and lose nutrition, fangs and bones become brittle and hollow, furs dry up into worthless husks. Occasionally, there are specimen with superior vitality, even long after death some of their parts remain fresh and usable, these are the ones you\'ll need to pay attention to',true);
             chs('"==>"',false).addEventListener('click',()=>{
               chs('<span style="color:limegreen">Head Hunter Yamato</span>: It may have sounded decadent to you, but the situation isn\'t that grim, wildlife is very numerous, even more so than one might think. Likely due to qi contanimation itself, it gives animals a chance to reach spiritual enlightenment, evolve and gain sentience, while domesticated ones lose that opportunity entirely. Even better, the animal\'s body may produce an elexir-grade organs, which are sought after for being a great tonic for a warrior or a cultivator.<br>There\'s hunter\'s art to butchering a body, identifying good parts and knowing how to separate them from bad, take this opportunity as a chance to learn it!',true);
               chs('"==>"',false).addEventListener('click',()=>{
