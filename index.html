@@ -217,7 +217,7 @@ var res = new Object();
 var database = new Object(); database.things = {}; var db = database.things; database.mobs = {}; database.c = {}; database.bestiary = {};
 const YEAR = 518400; const MONTH = 43200; const DAY = 1440; const WEEK = 10080; const HOUR = 60;
 const SILVER = 100; const GOLD = 10000; let tempt = new Date();
-global.lst_sve='?'; global.ver=491; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
+global.lst_sve='?'; global.ver=492; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
 global.sm=1; global.rm=0; global.bg_g=global.bg_r=global.bg_b=255;
 global.s_l=0; global.uid=1; global.cuid=1; global.menuo=0; global.lastmsgc=1; global.bstate= 0; global.btlflip=global.btlp=global.tickflip=false;
 global.sinv=[]; global.srcp=[]; global.drdata={};
@@ -14045,7 +14045,7 @@ area.frstn2a2.size = 50; z_bake(area.frstn2a2);
 area.frstn2a2.treasure = [tre.frst1]
 area.frstn2a2.drop=[{item:item.hrb1,c:.015,cond:()=>getSeason()!==4},{item:item.wdc,c:.06},{item:item.rstcn,c:.005},{item:item.vvget,c:.012},{item:item.acrn,c:.011,cond:()=>getSeason()===3},{item:item.cp,c:.008},{item:wpn.knf2,c:.0005,dmin:.2,dmax:.7},{item:wpn.ktn1,c:.0004,dmin:.2,dmax:.7},{item:wpn.stk1,c:.0012,dmin:.1},{item:item.sbone,c:.004},{item:item.wbrs,c:.011,cond:()=>getSeason()!==4},{item:item.spb,c:.0058},{item:item.pcn,c:.01},{item:item.fwd1,c:.007},{item:item.cicskn,c:.005,cond:()=>getMonth()>=7&&getMonth()<=9}]
 area.frstn2a2.onEnd = function(){
-  if(!item.wp2s.dscv) roll(c,.2);
+  if(!item.wp2s.dscv) roll(item.wp2s,.2);
   this.size=rand(50)+40;
   if(!global.flags.frstn1a3u){msg('You have discovered a new hunting area','lime');global.flags.frstn1a3u=true;smove(chss.frstn1main)} else smove(chss.frstn1a2);
 };
