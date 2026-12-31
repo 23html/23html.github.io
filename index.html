@@ -217,7 +217,7 @@ var res = new Object();
 var database = new Object(); database.things = {}; var db = database.things; database.mobs = {}; database.c = {}; database.bestiary = {};
 const YEAR = 518400; const MONTH = 43200; const DAY = 1440; const WEEK = 10080; const HOUR = 60;
 const SILVER = 100; const GOLD = 10000; let tempt = new Date();
-global.lst_sve='?'; global.ver=492; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
+global.lst_sve='?'; global.ver=493; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
 global.sm=1; global.rm=0; global.bg_g=global.bg_r=global.bg_b=255;
 global.s_l=0; global.uid=1; global.cuid=1; global.menuo=0; global.lastmsgc=1; global.bstate= 0; global.btlflip=global.btlp=global.tickflip=false;
 global.sinv=[]; global.srcp=[]; global.drdata={};
@@ -611,6 +611,8 @@ function load(dt){
       delete database.sectors[a].data.gets; delete database.sectors[a].data.gotmod;
     }
     save();
+  } else if(global.stat.lastver<493){
+    if(skl.rdg.mlstn[2].g) giveTitle(ttl.und)
   }
   if(global.flags.gameone===false){
     global.current_l=chss.t1; smove(chss.t1);giveFurniture(furniture.frplc,null,false); let _b=giveFurniture(furniture.bed1,null,false); home.bed=_b;
@@ -620,7 +622,7 @@ function load(dt){
   if(dom.loading) {fade(dom.loading,global.catmagic?200:5,true); delete dom.loading};if(dom.loadingt) {fade(dom.loadingt,global.catmagic?200:5,true);delete dom.loadingt}
   if(global.catmagic){delete global.catmagic; giveTitle(ttl.wascat)};window.localStorage.removeItem("bsav");
   let ktitle=window.localStorage.getItem("ktitle"); if(ktitle==1) giveTitle(ttl.ddw); else if(ktitle==2) giveTitle(ttl.ndthextr); window.localStorage.removeItem("ktitle");
-  delete global.flags.pdis; delete global.flags.wkdis; delete global.incraft; delete global.lastcdelta; delete global.stat.oldfire; delete global.accp; delete global.flags.rdng;
+  delete global.flags.pdis; delete global.flags.wkdis; delete global.incraft; delete global.lastcdelta; delete global.stat.oldfire; delete global.accp; delete global.flags.rdng; delete global.flags.ttlscrnopn;
   ontick(); update();
 }
 
@@ -3323,9 +3325,9 @@ skl.rdg.desc = 'Understanding of meaning behind texts'+dom.dseparator+'<small st
 skl.rdg.use=function(x,y){return this.lvl}
 skl.rdg.mlstn=[{lv:1,f:()=>{you.inta+=1;giveTitle(ttl.ilt)},p:()=>"INT +1, New Title"},
                {lv:2,f:()=>{you.exp_t+=.01},p:()=>"EXP Gain +1%"},
-               {lv:3,f:()=>{you.exp_t+=.02;skl.wis.p+=.02;you.inta++},p:()=>"INT +1, EXP Gain +2%, "+hasSk(skl.wis)+" EXP Gain +2%, New Title"},
+               {lv:3,f:()=>{you.exp_t+=.02;skl.wis.p+=.02;you.inta++;giveTitle(ttl.und)},p:()=>"INT +1, EXP Gain +2%, "+hasSk(skl.wis)+" EXP Gain +2%, New Title"},
                {lv:4,f:()=>{you.exp_t+=.02;you.inta+=2;skl.wis.p+=.03},p:()=>"INT +2, "+hasSk(skl.wis)+" EXP Gain +3%, EXP Gain +2%"},
-               {lv:5,f:()=>{giveTitle(ttl.und);you.inta+=1;skl.ntst.p+=.05; you.exp_t+=.03},p:()=>"INT +1, "+hasSk(skl.ntst)+" EXP Gain +5%, EXP Gain +3%, New Title"},
+               {lv:5,f:()=>{;you.inta+=1;skl.ntst.p+=.05; you.exp_t+=.03},p:()=>"INT +1, "+hasSk(skl.ntst)+" EXP Gain +5%, EXP Gain +3%"},
                {lv:6,f:()=>{you.inta+=1;you.exp_t+=.03;skl.seye.p+=.09},p:()=>"INT +1, Sharp Eye EXP Gain +9%, EXP Gain +3%"},
                {lv:7,f:()=>{skl.scout.p+=.07;skl.ptnc.p+=.11;you.exp_t+=.06},p:()=>"Perception EXP Gain +7%, Patience EXP Gain +11%, EXP Gain +6%"},
                {lv:8,f:()=>{you.inta+=1;skl.ntst.p+=.08;skl.wis.p+=.04},p:()=>"INT +1, "+hasSk(skl.ntst)+" EXP Gain +8%, "+hasSk(skl.wis)+" EXP Gain +4%"},
