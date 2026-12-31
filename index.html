@@ -217,7 +217,7 @@ var res = new Object();
 var database = new Object(); database.things = {}; var db = database.things; database.mobs = {}; database.c = {}; database.bestiary = {};
 const YEAR = 518400; const MONTH = 43200; const DAY = 1440; const WEEK = 10080; const HOUR = 60;
 const SILVER = 100; const GOLD = 10000; let tempt = new Date();
-global.lst_sve='?'; global.ver=478; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
+global.lst_sve='?'; global.ver=479; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
 global.sm=1; global.rm=0; global.bg_g=global.bg_r=global.bg_b=255;
 global.s_l=0; global.uid=1; global.cuid=1; global.menuo=0; global.lastmsgc=1; global.bstate= 0; global.btlflip=global.btlp=global.tickflip=false;
 global.sinv=[]; global.srcp=[]; global.drdata={};
@@ -9817,6 +9817,7 @@ wpn.axn.str = 15; wpn.axn.cls=[3,0,2];
 wpn.axn.dp=wpn.axn.dpmax = 19;
 wpn.axn.wtype = 2;
 wpn.axn.onDegrade=function(){msg('The axe shatters','darkgrey'); giveItem(item.mchk);if(!rcp.axn.have){msg('You can probably recreate this','orange'); giveRcp(rcp.axn)}}
+wpn.axn.onDiscard=function(){if(!rcp.axn.have){msg('No more axe! But you should be able to make your own later','orange'); giveRcp(rcp.axn)}}
 
 wpn.clb1 = new Eqp(10060);
 wpn.clb1.name = 'Wooden Club';
@@ -9941,6 +9942,7 @@ wpn.bow2.str = 20;
 wpn.bow2.dp=wpn.bow2.dpmax = 12; wpn.bow2.slot = 1
 wpn.bow2.wtype = 7;
 wpn.bow2.onDegrade=function(){msg('The bow snaps','darkgrey'); giveItem(item.wdc,rand(1,2));if(!rcp.bow1.have){msg('You can probably recreate this?...','orange'); giveRcp(rcp.bow1)}}
+wpn.bow2.onDiscard=function(){if(!rcp.bow1.have){msg('There it goes. But you can probably recreate this?...','orange'); giveRcp(rcp.bow1)}}
 
 wpn.bow3 = new Eqp(10084);
 wpn.bow3.name = 'Crude Bow'
@@ -18937,9 +18939,9 @@ function renderItem(obj){
       dom.inv_del.addEventListener('click',()=>{
         if(issl()) return;
         if(obj.slot<=0||obj.data.uid===you.eqp[obj.slot-1].data.uid){
-          p_option('Really destroy \"'+obj.name+'\"\?',[{p:'YES',f:()=>{msg(obj.name+'<span style="color:orange"> has been discarded</span>','cyan');giveSkExp(skl.rccln,(2**obj.rar)*5-9.75);giveSkExp(skl.thr,.5);if(++global.stat.thrt>=500) giveTitle(ttl.litter);removeItem(obj)}},{p:'NO',f:()=>{}}])
+          p_option('Really destroy \"'+obj.name+'\"\?',[{p:'YES',f:()=>{msg(obj.name+'<span style="color:orange"> has been discarded</span>','cyan');giveSkExp(skl.rccln,(2**obj.rar)*5-9.75);giveSkExp(skl.thr,.5);if(++global.stat.thrt>=500) giveTitle(ttl.litter);if(obj.onDiscard)obj.onDiscard();removeItem(obj)}},{p:'NO',f:()=>{}}])
         }
-        else{msg(obj.name+'<span style="color:orange"> has been discarded</span>','cyan');giveSkExp(skl.rccln,(2**obj.rar)*5-9.5);removeItem(obj);giveSkExp(skl.thr,.5);if(++global.stat.thrt>=500) giveTitle(ttl.litter);empty(global.dscr)}}
+        else{msg(obj.name+'<span style="color:orange"> has been discarded</span>','cyan');giveSkExp(skl.rccln,(2**obj.rar)*5-9.5);if(obj.onDiscard)obj.onDiscard();removeItem(obj);giveSkExp(skl.thr,.5);if(++global.stat.thrt>=500) giveTitle(ttl.litter);empty(global.dscr)}}
       )}
     if(obj.slot===5||obj.slot===6){
       dom.eq_l = addElement(inv_slot_ics,'small',null,'eq_l'); dom.eq_l.innerHTML = 'L'; addDesc(dom.eq_l, obj);
