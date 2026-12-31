@@ -217,7 +217,7 @@ var res = new Object();
 var database = new Object(); database.things = {}; var db = database.things; database.mobs = {}; database.c = {}; database.bestiary = {};
 const YEAR = 518400; const MONTH = 43200; const DAY = 1440; const WEEK = 10080; const HOUR = 60;
 const SILVER = 100; const GOLD = 10000; let tempt = new Date();
-global.lst_sve='?'; global.ver=495; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
+global.lst_sve='?'; global.ver=496; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
 global.sm=1; global.rm=0; global.bg_g=global.bg_r=global.bg_b=255;
 global.s_l=0; global.uid=1; global.cuid=1; global.menuo=0; global.lastmsgc=1; global.bstate= 0; global.btlflip=global.btlp=global.tickflip=false;
 global.sinv=[]; global.srcp=[]; global.drdata={};
@@ -779,7 +779,7 @@ ttl.rnr.desc = 'Your body is in much better shape, so is your stamina. Moving ar
 ttl.jgg = new Title(25);
 ttl.jgg.name = 'Jogger'; ttl.jgg.rar=2
 ttl.jgg.desc = 'Simply walking doesn\'t cut it anymore, maybe you should speed up a bit while travelling on foot?';
-ttl.jgg.talent = function(){if(act.demo.active) {act.demo.deactivate(true); you.mods.runerg+=.15; act.demo.activate(true)} else you.mods.runerg-=.15}
+ttl.jgg.talent = function(){if(act.demo.active) {act.demo.deactivate(true); you.mods.runerg+=.15; act.demo.activate(true)} else you.mods.runerg+=.15}
 ttl.jgg.tdesc = 'Running consumes 15% less energy'
 
 ttl.spn = new Title(26);
@@ -2397,7 +2397,7 @@ effect.starv.desc=()=>'You are exhausted with hunger'+dom.dseparator+'<small sty
 effect.starv.type = 3;
 effect.starv.x='飢';effect.starv.c='yellow';effect.starv.b='sienna';
 effect.starv.mods = function(){you.agle*=1-(.3-skl.fmn.lvl*.0025); you.stre*=1-(.35-skl.fmn.lvl*.0035); you.hpe*=1-(.5-skl.fmn.lvl*.008)}
-effect.starv.onGive=function(){msg('You body fails','grey')}
+effect.starv.onGive=function(){msg('Your body fails','grey')}
 effect.starv.onRemove=function(){msg('You feel better with having something in your stomach','sandybrown')}
 effect.starv.use = function(){
   if(time.minute%10!==0) return;
@@ -2552,7 +2552,7 @@ effect.sunset.use = function(){
 
 effect.fear = new Effect(63);
 effect.fear.name='Fear';
-effect.fear.desc=()=>'Horror paralizes you'+dom.dseparator+'<small style="color:darkorange">STR -20%<br>AGL -90%</small>';
+effect.fear.desc=()=>'Horror paralyzes you'+dom.dseparator+'<small style="color:darkorange">STR -20%<br>AGL -90%</small>';
 effect.fear.type = 3; effect.fear.die = true;
 effect.fear.x='怖';effect.fear.c='powderblue';effect.fear.b='rebeccapurple';
 effect.fear.onGive=function(){msg('!!!','red')}
@@ -15905,7 +15905,7 @@ function Action(id = 0){
 
 act.demo = new Action(1);
 act.demo.name='Run';
-act.demo.desc=function(){return 'Run within this area to improve your physique'+dom.dseparator+'<span style="color:pink">Exp +0.5/s</span><br><span style="color:skyblue">Trains Walking</span><br><span style="color:crimson">Energy Consumption +'+norm(.8*you.mods.runerg,2)+'\/s</span>'};
+act.demo.desc=function(){return 'Run within this area to improve your physique'+dom.dseparator+'<span style="color:pink">Exp +0.5/s</span><br><span style="color:skyblue">Trains Walking</span><br><span style="color:crimson">Energy Consumption +'+norm(.8/you.mods.runerg,2)+'\/s</span>'};
 act.demo.cond = function(l){
   if(!canRun(l)) return false; return true;
 }
@@ -15924,13 +15924,13 @@ act.demo.use = function(){
 
 act.demo.activate = function(t){
   if(!t) msg('You start running','orange'); this.active=true;
-  you.mods.sdrate+=.8*you.mods.runerg; you.mods.stdstps+=.97;
+  you.mods.sdrate+=.8/you.mods.runerg; you.mods.stdstps+=.97;
   clearInterval(timers.actm); giveEff(you,effect.run);
   timers.actm=setInterval(()=>{
     d_action(this.use)
   },1000);
 };
-act.demo.deactivate = function(t){if(!t)msg('You stop','skyblue');clearInterval(timers.actm); this.active=false;removeEff(effect.run);you.mods.sdrate-=.8*you.mods.runerg;you.mods.stdstps-=.97}
+act.demo.deactivate = function(t){if(!t)msg('You stop','skyblue');clearInterval(timers.actm); this.active=false;removeEff(effect.run);you.mods.sdrate-=.8/you.mods.runerg;you.mods.stdstps-=.97}
 
 act.scout = new Action(2);
 act.scout.name='Investigate';
@@ -22757,7 +22757,7 @@ chss.home.sl=function(){
           smove(chss.home,1);
         });
       });
-      if(quest.ljade.data.stage==1)  chs('"Tell me about the jade"',false,'magenta').addEventListener('click',()=>{
+      if(quest.ljade.data.stage==1&&tcat.job.ishome)  chs('"Tell me about the jade"',false,'magenta').addEventListener('click',()=>{
         chs(col(tcat.data.name+': Nyao?','orange'),true);
         chs('"Thank you"',false).addEventListener('click',()=>{reenter()});
       });
