@@ -217,7 +217,7 @@ var res = new Object();
 var database = new Object(); database.things = {}; var db = database.things; database.mobs = {}; database.c = {}; database.bestiary = {};
 const YEAR = 518400; const MONTH = 43200; const DAY = 1440; const WEEK = 10080; const HOUR = 60;
 const SILVER = 100; const GOLD = 10000; let tempt = new Date();
-global.lst_sve='?'; global.ver=490; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
+global.lst_sve='?'; global.ver=491; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
 global.sm=1; global.rm=0; global.bg_g=global.bg_r=global.bg_b=255;
 global.s_l=0; global.uid=1; global.cuid=1; global.menuo=0; global.lastmsgc=1; global.bstate= 0; global.btlflip=global.btlp=global.tickflip=false;
 global.sinv=[]; global.srcp=[]; global.drdata={};
@@ -12049,6 +12049,7 @@ function Creature(id = 0){
     addToBestiary(this);
     let df = 1; let ld = this.lvl-you.lvl; if(ld<0) df=Math.sqrt(1+Math.abs(ld)*.05);
     giveExp(this.exp/df); dropC(this);
+    for(let a in this.eff) removeEff(this.eff[a]);
     if(you.mods.enmondren>0) if(random()<you.mods.enmondren){let aam = 1+rand(this.lvl<<0,(this.lvl/4)<<0)**(1+(this.rnk/5)<<0)*you.mods.enmondrts ;giveWealth(rand(aam*.5<<0||1,aam*1.5<<0||1))}
     if(this.rnk>1){
       global.stat.akills++; global.stat.pts+=this.pts; if(you.eqp[0].id!==10000) you.eqp[0].data.kills?you.eqp[0].data.kills++:(you.eqp[0].data.kills=1);
@@ -24061,7 +24062,7 @@ function dropC(crt,t = 1){
     }
   }
   if(crt.rnk<22) {let ar = ((crt.rnk>=6?crt.rnk+1:crt.rnk)-1)/3<<0; for(let a in global.rdrop[ar]) if(random()<global.rdrop[ar][a].c+(global.rdrop[ar][a].c/100*you.luck*luckmod(global.rdrop[ar][a].c))) giveItem(global.rdrop[ar][a].item,t,{loot:true,rank:true,mon:crt})}
-  if(global.current_z.treasure&&random()<.00039){let tdb = []
+  if(global.flags.jnlu&&global.current_z.treasure&&random()<.00039){let tdb = []
     for(let a in global.current_z.treasure) for(let b in global.current_z.treasure[a]) if(!global.current_z.treasure[a][b].have) tdb.push(global.current_z.treasure[a][b])
     if(tdb.length===0) return; let t = select(tdb); t.have = true;
     giveItem(item.tmapsp).data.trs.push(t.id);
@@ -25067,11 +25068,11 @@ planner.cat_ai.f = function(){
     jobs.sleep = {
       id: 'sleep',
       ishome: true,
-      duration: rand(60,240),
+      duration: rand(200,540),
       onEnd: function(){
-        if(random()<.50) cat.setJob(jobs.sleep,rand(50,100))
-        else if(random()<.35) cat.setJob(jobs.idle,rand(60,180))
-        else cat.setJob(jobs.play,rand(30,60))
+        if(random()<.50) cat.setJob(jobs.sleep,rand(50,300))
+        else if(random()<.35) cat.setJob(jobs.idle,rand(120,380))
+        else cat.setJob(jobs.play,rand(120,400))
       },
       use: function(){
         if(isWeather(weather.thunder)&&random()<.05){
