@@ -217,7 +217,7 @@ var res = new Object();
 var database = new Object(); database.things = {}; var db = database.things; database.mobs = {}; database.c = {}; database.bestiary = {};
 const YEAR = 518400; const MONTH = 43200; const DAY = 1440; const WEEK = 10080; const HOUR = 60;
 const SILVER = 100; const GOLD = 10000; let tempt = new Date();
-global.lst_sve='?'; global.ver=493; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
+global.lst_sve='?'; global.ver=494; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
 global.sm=1; global.rm=0; global.bg_g=global.bg_r=global.bg_b=255;
 global.s_l=0; global.uid=1; global.cuid=1; global.menuo=0; global.lastmsgc=1; global.bstate= 0; global.btlflip=global.btlp=global.tickflip=false;
 global.sinv=[]; global.srcp=[]; global.drdata={};
@@ -4037,7 +4037,7 @@ item.psnwrd.use=function(){ global.stat.medst++
 }
 
 item.hlpd = new Item(3004);
-item.hlpd.name='Low-grade Healing Powder'; item.hlpd.val = 16;
+item.hlpd.name='Low-grade Healing Powder'; item.hlpd.val = 16; item.hlpd.textsize = .8
 item.hlpd.desc='Finely crushed cure grass. Used as a base to make weak medicine'+dom.dseparator+'Restores<span style="color:lime"> '+item.hlpd.val+' </span>health';
 item.hlpd.stype=4; item.hlpd.fsize = '.8em';
 item.hlpd.use=function(){ global.stat.medst++
@@ -13455,7 +13455,7 @@ treasure.what.ctype = container.hole0
 
 database.tre={}; let tre = database.tre
 tre.frst1 = [treasure.htree,treasure.rock2,treasure.rock1,treasure.hint,treasure.grdbx,treasure.rtunn,treasure.hrst,treasure.tools1,treasure.what]//treasure.tr1
-tre.frst2 = [treasure.wolfd,treasure.tpe1,treasure.grdbx,treasure.rtunn,treasure.hrst,treasure.hp1,treasure.tools1,treasure.what]
+tre.frst2 = [treasure.wolfd,treasure.tpe1,treasure.grdbx,treasure.rtunn,treasure.hrst,treasure.hp1,treasure.tools1,treasure.what,treasure.corps1]
 
 function giveTreasure(tr){
   global.treasures.push(tr); global.flags.trstu = true;;
@@ -22833,7 +22833,7 @@ chss.homecrt.sl=function(){
       });
     });
   });
-  if(global.contl.outh.ids[0]){
+  if(global.contl&&global.contl.outh.ids[0]){
     chs(' Access Marked Ground',false,'orange',null,4,10).addEventListener('click',()=>{
       chs_spec(3,global.contl.outh.ids[0])
     })
