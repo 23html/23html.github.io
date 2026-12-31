@@ -217,7 +217,7 @@ var res = new Object();
 var database = new Object(); database.things = {}; var db = database.things; database.mobs = {}; database.c = {}; database.bestiary = {};
 const YEAR = 518400; const MONTH = 43200; const DAY = 1440; const WEEK = 10080; const HOUR = 60;
 const SILVER = 100; const GOLD = 10000; let tempt = new Date();
-global.lst_sve='?'; global.ver=479; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
+global.lst_sve='?'; global.ver=480; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
 global.sm=1; global.rm=0; global.bg_g=global.bg_r=global.bg_b=255;
 global.s_l=0; global.uid=1; global.cuid=1; global.menuo=0; global.lastmsgc=1; global.bstate= 0; global.btlflip=global.btlp=global.tickflip=false;
 global.sinv=[]; global.srcp=[]; global.drdata={};
@@ -544,6 +544,7 @@ function load(dt){
     if(you.lvl>=10) giveAction(act.trainn)
     if(you.lvl>=5&&global.flags.dj1rw1) global.flags.mkplc1u=true
     if(you.skpmax<you.lvl/5<<0) {you.skp = you.skpmax = you.lvl/5<<0}
+    if(global.stat.slvs>=200) {let t = (global.stat.slvs/10-20)<<0; you.skp+=t; you.skpmax+=t}
     for(let a in global.ki.db) you.mods.qipow+=global.ki.db[a].lvl*.02;
     if(item.skl3a.data.finished){giveSkExp(skl.axc,3100); skl.axc.p+=.1}
     if(item.bfsnwt.data.finished) giveRcp(rcp.bnd);
