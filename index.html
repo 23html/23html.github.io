@@ -217,7 +217,7 @@ var res = new Object();
 var database = new Object(); database.things = {}; var db = database.things; database.mobs = {}; database.c = {}; database.bestiary = {};
 const YEAR = 518400; const MONTH = 43200; const DAY = 1440; const WEEK = 10080; const HOUR = 60;
 const SILVER = 100; const GOLD = 10000; let tempt = new Date();
-global.lst_sve='?'; global.ver=504; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
+global.lst_sve='?'; global.ver=505; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
 global.sm=1; global.rm=0; global.bg_g=global.bg_r=global.bg_b=255;
 global.s_l=0; global.uid=1; global.cuid=1; global.menuo=0; global.lastmsgc=1; global.bstate= 0; global.btlflip=global.btlp=global.tickflip=false;
 global.sinv=[]; global.srcp=[]; global.drdata={};
@@ -25223,7 +25223,7 @@ planner.cat_ai.f = function(){
       id: 'faridle',
       onEnd: function(){
         if(isRain()) cat.job.duration = rand(60,120)
-        else if(cat.data.loot.length==5) cat.setJob(jobs.goinghome,rand(222,333))
+        else if(cat.data.loot.length==rand(5)) cat.setJob(jobs.goinghome,rand(222,333))
         else cat.setJob(jobs.farhunt,rand(180,444))
       },
       use: function(){
@@ -25234,7 +25234,7 @@ planner.cat_ai.f = function(){
       id: 'farhide',
       onEnd: function(){
         if(isRain()) cat.job.duration = rand(60,120)
-        else if(cat.data.loot.length==5) cat.setJob(jobs.goinghome,rand(222,333))
+        else if(cat.data.loot.length==rand(5)) cat.setJob(jobs.goinghome,rand(222,333))
         else if(random()<.8) cat.setJob(jobs.farhunt,rand(360,720))
         else cat.setJob(jobs.faridle,rand(30,60))
       },
@@ -25251,7 +25251,7 @@ planner.cat_ai.f = function(){
       },
       use: function(){
         if(isRain()&&random()<.01) cat.setJob(jobs.farhide,rand(30,60))
-        if(global.flags.bsmntchstgt&&random()<.001&&cat.data.loot.length<5){
+        if(random()<.001&&cat.data.loot.length<5){
           let things = [{t:item.dmice1,c:.25},{t:item.dbdc1,c:.25},{t:item.d6,c:.05},{t:item.mcps,c:.2},{t:item.pcn,c:.2},{t:item.cp,c:.4}]
           for(let a in things) if(random()<=things[a].c) cat.data.loot.push(things[a].t.id)
         }
