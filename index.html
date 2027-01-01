@@ -20966,7 +20966,7 @@ chss.vlgresmw1.onStay=function(){
       msg(col('Villager: ','orange')+' Could it be you\'re aready done?... Marvelous job! These gardens are looking pristing and proper! Not a single harmful weed in sight, and the soil is well tilted too. You\'ve done your job perfectly, thank you for your hard work! You deserve an extra reward for being this quick and efficient')
       quest.vgdn1.data.comp = 1.1; finishQst(quest.vgdn1); smove(chss.home);
     }
-    else if(you.sat<=0||getHour()>=22){ you.sat = 0;
+    else if(you.sat<=0||getHour()>=22){ if(you.sat<0&&you.sat>-2) you.sat = 0; 
     msg(col('Villager: ','orange')+ans(you.sat==0,'You look tired, seems like this job was too much for you... ',ans(getHour()>=22,'It\'s already late, you should go home now. But first, let\'s see how you did your job... ','ERROR')));
     let c; if(quest.vgdn1.data.comp<=.1) c = 'You did practically nothing, but I can\'t just let you leave with no payment, you did put in effort after all';
     else if(quest.vgdn1.data.comp<=.25) c = 'Won\'t say you did a great job, but you tried your best and deserve at lest a reward';
