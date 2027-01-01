@@ -217,7 +217,7 @@ var res = new Object();
 var database = new Object(); database.things = {}; var db = database.things; database.mobs = {}; database.c = {}; database.bestiary = {};
 const YEAR = 518400; const MONTH = 43200; const DAY = 1440; const WEEK = 10080; const HOUR = 60;
 const SILVER = 100; const GOLD = 10000; let tempt = new Date();
-global.lst_sve='?'; global.ver=518; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
+global.lst_sve='?'; global.ver=519; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
 global.sm=1; global.rm=0; global.bg_g=global.bg_r=global.bg_b=255;
 global.s_l=0; global.uid=1; global.cuid=1; global.menuo=0; global.lastmsgc=1; global.bstate= 0; global.btlflip=global.btlp=global.tickflip=false;
 global.sinv=[]; global.srcp=[]; global.drdata={};
@@ -4741,6 +4741,15 @@ item.potatb.desc='Heavy bag with potatoes. Don\'t let one of these fall on you!'
 item.potatb.stype=4;
 item.potatb.use=function(){
   this.amount--; giveItem(item.potat,10); giveItem(item.cclth)
+}
+
+item.bmrrmp = new Item(3077);
+item.bmrrmp.name='Malice Ending Pill';
+item.bmrrmp.desc='Rare medicine made to restore a cultivator\'s raptured veins in case of misguided cultivation or attacks from hostile entities. '+dom.dseparator+'<span style="color: orange">Mitigates vein damage</span>';
+item.bmrrmp.rar = 3;
+item.bmrrmp.stype=4;
+item.bmrrmp.use=function(){ global.stat.plst++
+  this.amount--;
 }
 
 item.appl = new Item(1);
@@ -20333,8 +20342,6 @@ chss.t3.sl=function(){
       global.flags.veinhit=true; giveItem(item.bmrrmp,3); smove(chss.home)
     }); return
   }
-
-
   chs(select(['"Instructor: Back already?"','You notice other dojo disciples diligently train','Pieces of broken training dummies are scattered on the floor']),true);
   chs('"Dojo infoboard"',false).addEventListener('click',()=>{
     smove(chss.djinf,3);
@@ -25265,7 +25272,7 @@ planner.cat_ai.f = function(){
       id: 'goinghome',
       onEnd: function(){
         if(inSector(sector.homef)&&cat.data.loot.length>0) {msg('*Myamyau!*','lime'); msg_add(' ... '+cat.data.name+' returns home carrying something!','tomato')}
-        for(let a in cat.data.loot) sector.home.data.ctlt.push(cat.data.loot[a]); cat.data.loot=[];
+        for(let a in cat.data.loot) sector.home.data.ctlt.push(cat.data.loot[a]); cat.data.loot=[]; cat.setJob(jobs.sleep,800)
       },
       use: function(){
         if(isRain()&&random()<.01) cat.setJob(jobs.emergencyhide,rand(30,60))
