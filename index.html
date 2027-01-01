@@ -217,7 +217,7 @@ var res = new Object();
 var database = new Object(); database.things = {}; var db = database.things; database.mobs = {}; database.c = {}; database.bestiary = {};
 const YEAR = 518400; const MONTH = 43200; const DAY = 1440; const WEEK = 10080; const HOUR = 60;
 const SILVER = 100; const GOLD = 10000; let tempt = new Date();
-global.lst_sve='?'; global.ver=516; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
+global.lst_sve='?'; global.ver=517; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
 global.sm=1; global.rm=0; global.bg_g=global.bg_r=global.bg_b=255;
 global.s_l=0; global.uid=1; global.cuid=1; global.menuo=0; global.lastmsgc=1; global.bstate= 0; global.btlflip=global.btlp=global.tickflip=false;
 global.sinv=[]; global.srcp=[]; global.drdata={};
@@ -16827,7 +16827,7 @@ dom.ct_bt6.addEventListener('click',function(){ if(!lbarrnd(5)) return;
     }
     abcd('Game start time',global.stat.sttime);
     abcd('Ingame time passed',formatt(time.minute-338143959),true)
-    abcd('Real time played',formatrt(global.stat.rll<<0),true)
+    abcd('Real time played',formatrt(global.stat.rll),true)
     if(global.stat.gsvs>0) abcd('Game saves',global.stat.gsvs)
     if(global.stat.athme>0) abcd('Total time spent at home',formatt(global.stat.athme),true);
     if(global.stat.timeslp>0) abcd('Total time slept',formatt(global.stat.timeslp),true)
