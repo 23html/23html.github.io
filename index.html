@@ -217,7 +217,7 @@ var res = new Object();
 var database = new Object(); database.things = {}; var db = database.things; database.mobs = {}; database.c = {}; database.bestiary = {};
 const YEAR = 518400; const MONTH = 43200; const DAY = 1440; const WEEK = 10080; const HOUR = 60;
 const SILVER = 100; const GOLD = 10000; let tempt = new Date();
-global.lst_sve='?'; global.ver=519; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
+global.lst_sve='?'; global.ver=520; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
 global.sm=1; global.rm=0; global.bg_g=global.bg_r=global.bg_b=255;
 global.s_l=0; global.uid=1; global.cuid=1; global.menuo=0; global.lastmsgc=1; global.bstate= 0; global.btlflip=global.btlp=global.tickflip=false;
 global.sinv=[]; global.srcp=[]; global.drdata={};
@@ -4744,11 +4744,14 @@ item.potatb.use=function(){
 }
 
 item.bmrrmp = new Item(3077);
-item.bmrrmp.name='Malice Ending Pill';
-item.bmrrmp.desc='Rare medicine made to restore a cultivator\'s raptured veins in case of misguided cultivation or attacks from hostile entities. '+dom.dseparator+'<span style="color: orange">Mitigates vein damage</span>';
-item.bmrrmp.rar = 3;
+item.bmrrmp.name='Malice Ending Pill'; item.bmrrmp.rar = 3;
+item.bmrrmp.desc='Rare medicine made to restore a cultivator\'s raptured veins in case of misguided cultivation or attacks from hostile entities. The pill only works on those with repairable degree of damage, which happens rarely as 99% of cases of damaged veins are permanent. This makes this pill undesirable for production, making it rarer than it should be'+dom.dseparator+'<span style="color: orange">Mitigates vein damage</span>';
 item.bmrrmp.stype=4;
-item.bmrrmp.use=function(){ global.stat.plst++
+item.bmrrmp.use=function(){
+  if(!hasEff(you,effect.vdmg)) return msg('You aren\'t hurt','springgreen')
+  if(effect.vdmg.power<=1) return msg('You are already recovering','lime')
+  msg('You took the medicine, it will take effect as you rest','orange')
+  effect.vdmg.power-=50000; if(effect.vdmg.power<1) effect.vdmg.power=1; global.stat.plst++
   this.amount--;
 }
 
@@ -5073,6 +5076,8 @@ item.grlc = new Item(30);
 item.grlc.name='Garlic'; item.grlc.val = 6;
 item.grlc.desc = () => 'A pungent garlic, popular as a seasoning for its strong flavor'+dom.dseparator+'Restores<span style=\'color:lime\'> '+edesc(item.grlc)+' </span>energy';
 item.grlc.stype = 4;
+item.grlc.fb = function(){you.stra+=.11;you.sata+=3;you.inta+=.25}
+item.grlc.fbd = "SAT +3, STR +0.11, INT +0.25"
 item.grlc.use = function(){
   eat(this); skl.glt.use(9); global.stat.fooda++;
 }
@@ -17772,7 +17777,7 @@ function dscr(c, what, type, title, dsc, id = 0){
       else if(what.drop[b].chance<.05&&what.drop[b].chance>.01) dcell2.style.color='yellow';
       else if(what.drop[b].chance<=.01&&what.drop[b].chance>.001) dcell2.style.color='orange';
       else if(what.drop[b].chance<=.001) dcell2.style.color='crimson';
-      if(dt[b]||what.un) {
+      if(dt&&(dt[b]||what.un)) {
         dcell1.innerHTML += what.drop[b].item.name
         dcell1.style.color=rarc(what.rar).c
         dcell1.style.textShadow=rarc(what.rar).ts
@@ -17783,7 +17788,7 @@ function dscr(c, what, type, title, dsc, id = 0){
       }
       else {dcell1.innerHTML = '???????????'; dcell1.style.color='yellow'}
     }
-      if(!thing){ for(let b in what.drop) {
+      if(!thing&&dt){ for(let b in what.drop) {
         dbig = addElement(text,'div'); dbig.style.display='flex'; dbig.style.border='#1f72a2 1px solid'; dbig.style.backgroundColor='#202031';
         dcell1 = addElement(dbig,'div'); dcell2 = addElement(dbig,'div'); dbig.style.textAlign='center';
         dcell1.style.width='80%';dcell1.style.borderRight='#1f72a2 1px solid'; dcell2.style.width='20%'
