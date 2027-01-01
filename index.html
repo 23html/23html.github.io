@@ -217,7 +217,7 @@ var res = new Object();
 var database = new Object(); database.things = {}; var db = database.things; database.mobs = {}; database.c = {}; database.bestiary = {};
 const YEAR = 518400; const MONTH = 43200; const DAY = 1440; const WEEK = 10080; const HOUR = 60;
 const SILVER = 100; const GOLD = 10000; let tempt = new Date();
-global.lst_sve='?'; global.ver=520; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
+global.lst_sve='?'; global.ver=521; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
 global.sm=1; global.rm=0; global.bg_g=global.bg_r=global.bg_b=255;
 global.s_l=0; global.uid=1; global.cuid=1; global.menuo=0; global.lastmsgc=1; global.bstate= 0; global.btlflip=global.btlp=global.tickflip=false;
 global.sinv=[]; global.srcp=[]; global.drdata={};
@@ -20966,7 +20966,7 @@ chss.vlgresmw1.onStay=function(){
       msg(col('Villager: ','orange')+' Could it be you\'re aready done?... Marvelous job! These gardens are looking pristing and proper! Not a single harmful weed in sight, and the soil is well tilted too. You\'ve done your job perfectly, thank you for your hard work! You deserve an extra reward for being this quick and efficient')
       quest.vgdn1.data.comp = 1.1; finishQst(quest.vgdn1); smove(chss.home);
     }
-    else if(you.sat<=0||getHour()>=22){ if(you.sat<0&&you.sat>-2) you.sat = 0; 
+    else if(you.sat<=0||getHour()>=22){ if(you.sat<0&&you.sat>-5) you.sat = 0; 
     msg(col('Villager: ','orange')+ans(you.sat==0,'You look tired, seems like this job was too much for you... ',ans(getHour()>=22,'It\'s already late, you should go home now. But first, let\'s see how you did your job... ','ERROR')));
     let c; if(quest.vgdn1.data.comp<=.1) c = 'You did practically nothing, but I can\'t just let you leave with no payment, you did put in effort after all';
     else if(quest.vgdn1.data.comp<=.25) c = 'Won\'t say you did a great job, but you tried your best and deserve at lest a reward';
