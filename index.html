@@ -217,7 +217,7 @@ var res = new Object();
 var database = new Object(); database.things = {}; var db = database.things; database.mobs = {}; database.c = {}; database.bestiary = {};
 const YEAR = 518400; const MONTH = 43200; const DAY = 1440; const WEEK = 10080; const HOUR = 60;
 const SILVER = 100; const GOLD = 10000; let tempt = new Date();
-global.lst_sve='?'; global.ver=522; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
+global.lst_sve='?'; global.ver=523; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
 global.sm=1; global.rm=0; global.bg_g=global.bg_r=global.bg_b=255;
 global.s_l=0; global.uid=1; global.cuid=1; global.menuo=0; global.lastmsgc=1; global.bstate= 0; global.btlflip=global.btlp=global.tickflip=false;
 global.sinv=[]; global.srcp=[]; global.drdata={};
@@ -4584,7 +4584,7 @@ item.hlfksd.use=function(){
 
 item.sffmnt = new Item(3059);
 item.sffmnt.name='Sila Mint Leaf';
-item.sffmnt.desc='Fragrant leaves of a mountain mint plant. Because the aroma is so strong, it overhelmes any other smell in the room, for such a reason the pharmacies selling these leaves will never unseal the box containing them, unless a customer is willing to make a purchase. Perks you up and slightly energizes if chewed directly, for some people this is a morning routine. Has a very minor mind calming effect';
+item.sffmnt.desc='Fragrant leaves of a mountain mint plant. Because the aroma is so strong, it overwhelmes any other smell in the room, for such a reason the pharmacies selling these leaves will never unseal the box containing them, unless a customer is willing to make a purchase. Perks you up and slightly energizes if chewed directly, for some people this is a morning routine. Has a very minor mind calming effect';
 item.sffmnt.stype=4; item.sffmnt.qi = 5
 item.sffmnt.use=function(){
   if(!effect.sffmnt.active) giveEff(you,effect.sffmnt,240,1); else {effect.sffmnt.duration+=(240*(.9**effect.sffmnt.power))<<0; effect.sffmnt.power++}
@@ -22346,7 +22346,7 @@ chss.pha1.sl=function(){
       chs('"On it"',false,'lime').addEventListener('click',()=>{giveQst(quest.vghbsc); smove(chss.pha1,1)});
       chs('"<= No"',false,'crimson').addEventListener('click',()=>{smove(chss.pha1,1)});
     })} else {
-      if(hasItem(acc.mdcag,3)&&item.bdgh.amount>=25&&item.hptn1.amount>=30) chs('"I have it all"',false,'yellow').addEventListener('click',()=>{
+      if(hasItem(acc.mdcag,3).length==3&&item.bdgh.amount>=25&&item.hptn1.amount>=30) chs('"I have it all"',false,'yellow').addEventListener('click',()=>{
         chs('Herbalist: Done already? Let me see... This is exactly correct, you should be able to do at least that much',true);
         chs('"Please accept it"',false,'lime').addEventListener('click',()=>{
           let _r=hasItem(acc.mdcag,3)
@@ -25276,7 +25276,7 @@ planner.cat_ai.f = function(){
     jobs.goinghome = {
       id: 'goinghome',
       onEnd: function(){
-        if(inSector(sector.homef)&&cat.data.loot.length>0) {msg('*Myamyau!*','lime'); msg_add(' ... '+cat.data.name+' returns home carrying something!','tomato')}
+        if(inSector(sector.homef)&&cat.data.loot.length>0) {msg('*Myamyau!*','lime'); if(global.flags.bsmntchstgt) msg_add(' ... '+cat.data.name+' returns home carrying something!','tomato'); else msg_add(' ... '+cat.data.name+' returns home excitedly!','tomato')}
         for(let a in cat.data.loot) sector.home.data.ctlt.push(cat.data.loot[a]); cat.data.loot=[]; cat.setJob(jobs.sleep,800)
       },
       use: function(){
@@ -25298,7 +25298,7 @@ planner.cat_ai.f = function(){
     jobs.braverun = {
       id: 'braverun',
       onEnd: function(){
-        if(inSector(sector.homef)&&cat.data.loot.length>0) {msg('*MYA MEOW!!!!*','lime'); msg_add(' ... '+cat.data.name+' sprints inside the house drenched in rainwater! And puts something on the ground','tomato');}
+        if(inSector(sector.homef)&&cat.data.loot.length>0) {msg('*MYA MEOW!!!!*','lime'); if(global.flags.bsmntchstgt) msg_add(' ... '+cat.data.name+' sprints inside the house drenched in rainwater! And puts something on the ground','tomato'); else msg_add(' ... '+cat.data.name+' sprints inside the house drenched in rainwater!','tomato')}
         cat.setJob(jobs.sleep,800)
         for(let a in cat.data.loot) sector.home.data.ctlt.push(cat.data.loot[a]); cat.data.loot=[];
       },
