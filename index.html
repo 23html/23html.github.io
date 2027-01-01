@@ -14103,7 +14103,7 @@ area.frstn9a1.size = 48; z_bake(area.frstn9a1);
 area.frstn9a1.treasure = [tre.frst1,tre.frst2]
 area.frstn9a1.drop=[{item:item.hrb1,c:.013,cond:()=>getSeason()!==4},{item:item.wdc,c:.08},{item:item.rstcn,c:.005},{item:item.acrn,c:.015,cond:()=>getSeason()===3},{item:item.mshr,c:.0025},{item:item.cp,c:.008},{item:item.cn,c:.0003},{item:wpn.knf2,c:.0004,dmin:.2,dmax:.7},{item:wpn.ktn1,c:.00037,dmin:.2,dmax:.7},{item:item.gkrts,c:.00055},{item:wpn.stk1,c:.002,dmin:.1},{item:item.sbone,c:.012},{item:item.pcn,c:.012},{item:item.appl,c:.0025},{item:item.cicskn,c:.005,cond:()=>getMonth()>=7&&getMonth()<=9}]
 area.frstn9a1.onEnd = function(){
-  this.size=rand(20)+40; if(quest.lmfstkil1.data.done&&chss.frstn4a1.data.mandown<3) smove(chss.frstn4a1); else if(chss.frstn4a1.data.mandown>=2) smove(chss.frstn3main2); else smove(chss.frstn3main);
+  this.size=rand(20)+40; if(quest.lmfstkil1.data.done&&(!chss.frstn4a1.data.mandown||chss.frstn4a1.data.mandown<3)) smove(chss.frstn4a1); else if(chss.frstn4a1.data.mandown>=2) smove(chss.frstn3main2); else smove(chss.frstn3main);
 };
 
 area.stbxev1 = new Area(119);
