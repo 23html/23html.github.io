@@ -217,7 +217,7 @@ var res = new Object();
 var database = new Object(); database.things = {}; var db = database.things; database.mobs = {}; database.c = {}; database.bestiary = {};
 const YEAR = 518400; const MONTH = 43200; const DAY = 1440; const WEEK = 10080; const HOUR = 60;
 const SILVER = 100; const GOLD = 10000; let tempt = new Date();
-global.lst_sve='?'; global.ver=514; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
+global.lst_sve='?'; global.ver=515; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
 global.sm=1; global.rm=0; global.bg_g=global.bg_r=global.bg_b=255;
 global.s_l=0; global.uid=1; global.cuid=1; global.menuo=0; global.lastmsgc=1; global.bstate= 0; global.btlflip=global.btlp=global.tickflip=false;
 global.sinv=[]; global.srcp=[]; global.drdata={};
@@ -488,7 +488,7 @@ function load(dt){
     if(str[23]){let a23 = JSON.parse(str[23]); for(let a in a23) {for(let b in a23[a].data) db[a23[a].item].data[b] = a23[a].data[b];if(a23[a].data.dp) db[a23[a].item].dp=a23[a].data.dp}}
     isort(global.sm); rsort(global.rm); rstcrtthg(); you.stat_r(); normHp(); global.spbtsr[global.rm].style.color='yellow';
     if(global.flags.aw_u){dom.d0.style.display='';dom.d1m.style.display='';dom.inv_ctx.style.display='';dom.gmsgs.style.display='';dom.ct_ctrl.style.display='';dom.ctr_1.style.display='';dom.d_lct.style.display=''};global.flags.savemove = true;
-    if(furniture.cat.data.amount!=0) {addPlan(planner.cat_ai);planner.cat_ai.f();if(!furniture.cat.data.loot)furniture.cat.data.loot=[]}
+    if(furniture.cat.data.amount!=0) {addPlan(planner.cat_ai);planner.cat_ai.f()}
     smove(database.maps[a1.i],14);
     dom.d5_2_1.update();dom.d6.update();update_d();dom.d3.update();update_m();dom.d7m.update();
     if(global.flags.m_freeze===true)dom.m_b_1_c.innerHTML='Ｘ';
@@ -25286,7 +25286,7 @@ planner.cat_ai.f = function(){
       onEnd: function(){
         if(inSector(sector.homef)&&cat.data.loot.length>0) {msg('*MYA MEOW!!!!*','lime'); msg_add(' ... '+cat.data.name+' sprints inside the house drenched in rainwater! And puts something on the ground','tomato');}
         cat.setJob(jobs.sleep,800)
-        for(let a in cat.data.loot) sector.home.data.ctlt.push(cat.data.loot[a]); delete cat.data.loot;
+        for(let a in cat.data.loot) sector.home.data.ctlt.push(cat.data.loot[a]); cat.data.loot=[];
       },
       use: function(){
         if(isRain()&&random()<.005) cat.setJob(jobs.emergencyhide,50);
