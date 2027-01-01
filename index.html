@@ -217,7 +217,7 @@ var res = new Object();
 var database = new Object(); database.things = {}; var db = database.things; database.mobs = {}; database.c = {}; database.bestiary = {};
 const YEAR = 518400; const MONTH = 43200; const DAY = 1440; const WEEK = 10080; const HOUR = 60;
 const SILVER = 100; const GOLD = 10000; let tempt = new Date();
-global.lst_sve='?'; global.ver=517; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
+global.lst_sve='?'; global.ver=518; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
 global.sm=1; global.rm=0; global.bg_g=global.bg_r=global.bg_b=255;
 global.s_l=0; global.uid=1; global.cuid=1; global.menuo=0; global.lastmsgc=1; global.bstate= 0; global.btlflip=global.btlp=global.tickflip=false;
 global.sinv=[]; global.srcp=[]; global.drdata={};
@@ -619,7 +619,9 @@ function load(dt){
   if(global.stat.lastver<500){
     if(furniture.cat.amount==1) furniture.cat.setJob(furniture.cat.jobs.sleep,1800)
   }
-  
+  if(global.stat.lastver<518){
+    global.stat.rll = 0
+  }
   if(global.flags.gameone===false){
     global.current_l=chss.t1; smove(chss.t1);giveFurniture(furniture.frplc,null,false); let _b=giveFurniture(furniture.bed1,null,false); home.bed=_b;
     for(let a in vendor) restock(vendor[a]); global.flags.gameone=true;
