@@ -217,7 +217,7 @@ var res = new Object();
 var database = new Object(); database.things = {}; var db = database.things; database.mobs = {}; database.c = {}; database.bestiary = {};
 const YEAR = 518400; const MONTH = 43200; const DAY = 1440; const WEEK = 10080; const HOUR = 60;
 const SILVER = 100; const GOLD = 10000; let tempt = new Date();
-global.lst_sve='?'; global.ver=498; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
+global.lst_sve='?'; global.ver=499; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
 global.sm=1; global.rm=0; global.bg_g=global.bg_r=global.bg_b=255;
 global.s_l=0; global.uid=1; global.cuid=1; global.menuo=0; global.lastmsgc=1; global.bstate= 0; global.btlflip=global.btlp=global.tickflip=false;
 global.sinv=[]; global.srcp=[]; global.drdata={};
@@ -5038,7 +5038,7 @@ item.ltcc.name='Lettuce'; item.ltcc.val = 2;
 item.ltcc.desc = () => 'Watery leaves, usually used in salads'+dom.dseparator+'Restores<span style=\'color:lime\'> '+edesc(item.ltcc)+' </span>energy';
 item.ltcc.stype = 4; item.ltcc.rot = [.1,.14,.25,.5]
 item.ltcc.onChange = (x,y) => getRotC(x,y,item.rtvg,6)
-item.ltcc.fb = function(){abw.p+=.01;you.inta+=.01}
+item.ltcc.fb = function(){skl.abw.p+=.01;you.inta+=.01}
 item.ltcc.fbd = "INT +0.01, "+col('Water Absorption EXP Gain +1%','aqua');
 item.ltcc.use = function(){
   eat(this); skl.glt.use(2); global.stat.fooda++;
