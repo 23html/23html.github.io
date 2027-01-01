@@ -217,7 +217,7 @@ var res = new Object();
 var database = new Object(); database.things = {}; var db = database.things; database.mobs = {}; database.c = {}; database.bestiary = {};
 const YEAR = 518400; const MONTH = 43200; const DAY = 1440; const WEEK = 10080; const HOUR = 60;
 const SILVER = 100; const GOLD = 10000; let tempt = new Date();
-global.lst_sve='?'; global.ver=499; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
+global.lst_sve='?'; global.ver=500; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
 global.sm=1; global.rm=0; global.bg_g=global.bg_r=global.bg_b=255;
 global.s_l=0; global.uid=1; global.cuid=1; global.menuo=0; global.lastmsgc=1; global.bstate= 0; global.btlflip=global.btlp=global.tickflip=false;
 global.sinv=[]; global.srcp=[]; global.drdata={};
@@ -611,9 +611,14 @@ function load(dt){
       delete database.sectors[a].data.gets; delete database.sectors[a].data.gotmod;
     }
     save();
-  } else if(global.stat.lastver<493){
+  } 
+  if(global.stat.lastver<493){
     if(skl.rdg.mlstn[2].g) giveTitle(ttl.und)
   }
+  if(global.stat.lastver<500){
+    furniture.cat.setJob(jobs.sleep,800)
+  }
+  
   if(global.flags.gameone===false){
     global.current_l=chss.t1; smove(chss.t1);giveFurniture(furniture.frplc,null,false); let _b=giveFurniture(furniture.bed1,null,false); home.bed=_b;
     for(let a in vendor) restock(vendor[a]); global.flags.gameone=true;
@@ -20937,7 +20942,7 @@ chss.vlgresmw1.onLeave=function(){
 }
 chss.vlgresmw1.onStay=function(){
   for(let a=0;a<global.timescale;a++) if(random()<(.01+(you.str*.001))) {quest.vgdn1.data.grassp+=1;this.update();if(random()<.01)msg(select(['You accidentally crushed a bug. Ew!','You pulled the weed to had and a whole chunk of earth came out','Your shovel hit a stone in the soil','Your leg got a cramp from squatting down pulling weeds','You saw an earthworm when you dug into soil','Insects are making too much noise around you','You overturned a plank and saw 15 species of bugs under there','You overturned a stone and saw an entire underground anhtill activate','A particulatly stubborn weed cut into your palm','Your foot sunk into dirt and made an unpleasant noise']))}
-  you.sat-=.5*global.timescale; quest.vgdn1.data.comp = Math.max(.1,quest.vgdn1.data.grassp/quest.vgdn1.data.grass); if(skl.dig.lvl==0)giveSkExp(skl.dig,.05*global.timescale);
+  you.sat-=.5*global.timescale; quest.vgdn1.data.comp = Math.max(.1,quest.vgdn1.data.grassp/quest.vgdn1.data.grass); if(global.flags.bsmntchstgt&&skl.dig.lvl==0)giveSkExp(skl.dig,.05*global.timescale);
     if(quest.vgdn1.data.comp>=1){
       quest.vgdn1.data.comp = 1;
       msg(col('Villager: ','orange')+' Could it be you\'re aready done?... Marvelous job! These gardens are looking pristing and proper! Not a single harmful weed in sight, and the soil is well tilted too. You\'ve done your job perfectly, thank you for your hard work! You deserve an extra reward for being this quick and efficient')
@@ -25275,7 +25280,8 @@ planner.cat_ai.f = function(){
     jobs.braverun = {
       id: 'braverun',
       onEnd: function(){
-        if(inSector(sector.homef)&&cat.data.loot.length>0) {msg('*MYA MEOW!!!!*','lime'); msg_add(' ... '+cat.data.name+' sprints inside the house drenched in rainwater! And puts something on the ground','tomato')}
+        if(inSector(sector.homef)&&cat.data.loot.length>0) {msg('*MYA MEOW!!!!*','lime'); msg_add(' ... '+cat.data.name+' sprints inside the house drenched in rainwater! And puts something on the ground','tomato');}
+        cat.setJob(jobs.sleep,800)
         for(let a in cat.data.loot) sector.home.data.ctlt.push(cat.data.loot[a]); delete cat.data.loot;
       },
       use: function(){
