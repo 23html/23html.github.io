@@ -217,7 +217,7 @@ var res = new Object();
 var database = new Object(); database.things = {}; var db = database.things; database.mobs = {}; database.c = {}; database.bestiary = {};
 const YEAR = 518400; const MONTH = 43200; const DAY = 1440; const WEEK = 10080; const HOUR = 60;
 const SILVER = 100; const GOLD = 10000; let tempt = new Date();
-global.lst_sve='?'; global.ver=506; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
+global.lst_sve='?'; global.ver=507; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
 global.sm=1; global.rm=0; global.bg_g=global.bg_r=global.bg_b=255;
 global.s_l=0; global.uid=1; global.cuid=1; global.menuo=0; global.lastmsgc=1; global.bstate= 0; global.btlflip=global.btlp=global.tickflip=false;
 global.sinv=[]; global.srcp=[]; global.drdata={};
@@ -334,7 +334,7 @@ function save(lvr){
     a21.push({id:mastery[a].id,data:mastery[a].data})
   }
   str += JSON.stringify(a21); str +='|';
-  let a22 = []; for(let a in global.treasures) a22.push(global.treasures[a].id)
+  let a22 = []; for(let a in global.treasures) {let n = [global.treasures[a].id]; if(global.treasures[a].get) n.push(1); a22.push(n)}
   str += JSON.stringify(a22); str +='|';
   let a23 = []; for(let a in global.ki.techs) {
     let b ={id:global.ki.techs[a].id,stages:[]}
@@ -476,7 +476,8 @@ function load(dt){
     if(str[19]){let a19 = JSON.parse(str[19]); for(let a in a19) for(let b in ttl) if(a19[a]===ttl[b].id) ttl[b].tget=true}
     for(let a in ttl) {if(ttl[a].have&&ttl[a].talent&&!ttl[a].tget){ttl[a].talent();ttl[a].tget=true}}
     if(str[20]){let a20 = JSON.parse(str[20]); for(let a in a20) {database.mastery[a20[a].id].data = a20[a].data}}
-    if(str[21]){let a21 = JSON.parse(str[21]); for(let a in a21) global.treasures.push(database.treasure[a21[a]])}
+    if(str[21]){let a21 = JSON.parse(str[21]); for(let a in a21) {if(typeof a21=='object'){
+      global.treasures.push(database.treasure[a21[a][0]]);if(a21[a][1]) database.treasure[a21[a][0]].get = true}else global.treasures.push(database.treasure[a21[a]])}}
     if(str[22]){let a22 = JSON.parse(str[22]); for(let a in a22) {
       let k = database.techs[a22[a].id]; global.ki.techs.push(k);
       for(let b in a22[a].stages){ let g = 0;
@@ -13298,7 +13299,7 @@ function Treasure(id = 0){
   this.c = [];
   this.chance=.05;
   this.get = false;
-  this.onGet=function(){msg('The treasure has been found!','lightblue'); this.get=true; chs_spec(3,quickContainer(this.ctype,this.c,false,'tr').data.uid)}
+  this.onGet=function(){msg('The treasure has been found!','lightblue'); this.get=true; lbarrnd(0); chs_spec(3,quickContainer(this.ctype,this.c,false,'tr').data.uid)}
   database.treasure[this.id] = this;
 } database.treasure=[];
 
@@ -16850,11 +16851,11 @@ dom.ct_bt6.addEventListener('click',function(){ if(!lbarrnd(5)) return;
       dom.tcleft.innerHTML='Unique food tried'; dom.tcright.innerHTML=global.stat.ftried; addDesc(dom.tccon,null,2,'Info','<span style="color:lime">Click to list tried food</span>');
       dom.tccon.addEventListener('click',function(){if(dom.bkssttbd) empty(dom.bkssttbd); if(!global.flags.bksstt){global.flags.bksstt=true;
         dom.bkssttbd = addElement(document.body,'div',null,'bksstt'); dom.bkssttbd.addEventListener('click',function(){empty(dom.bkssttbd);document.body.removeChild(dom.bkssttbd);global.flags.bksstt=false;global.dscr.style.display='none'});
-        let bks = []; for(let a in item) if(item[a].tried) bks.push(item[a]);
+        let bks = []; for(let a in item) {if(item[a]&&item[a].tried) bks.push(item[a]);}
         for(let a in bks){
           dom.bkssttcell=addElement(dom.bkssttbd,'div',null,'blssttc');
           dom.bkssttcell.innerHTML=bks[a].name; addDesc(dom.bkssttcell, bks[a],null,null,null,null,100);
-          dom.bkssttcell.style.color = item[a].tried>=5?'lime':'orange'
+          dom.bkssttcell.style.color = bks[a].tried>=5?'lime':'orange'
           dom.bkssttcell.style.textShadow = rarc(bks[a].rar).ts;
         }
      }});
@@ -20861,7 +20862,7 @@ chss.whssvgq3.sl=function(){
   });
   else chs('"Turn in the salvaged goods"',false).addEventListener('click',()=>{
     let g=0;for(let a in chss.whssvgqt.scout) if(chss.whssvgqt.scoutdata.gets&1<<a) g++
-    if(!item.trsh02.have){
+    if(!item.trsh02.have&&!g==6){
       chs(col('Aged Carpenter: Don\'t know how to use the toolbox, kid? Pick the item in your hands and break it apart using the tools inside the toolbox, this isn\'t some advanced engineering','yellowgreen'),true);
       chs('"Ah"',false).addEventListener('click',()=>{
         chss.whssvgq3.sl();
@@ -21585,7 +21586,7 @@ chss.frstn2a1.onEnter=function(){
 
 chss.frstn3main = new Chs(168); chss.frstn3main.map = ["Southern Forest","The Oaken Gate"]; addtosector(sector.forest2,chss.frstn3main)
 chss.frstn3main.sl=function(){
-  if(quest.lmfstkil1.data.done&&this.data.kdmg!=1&&getDay()==0&&timeB(17,0,22,00)){
+  if(quest.lmfstkil1.data.done&&this.data.kdmg!=1&&getDay(true)=='Monday'&&timeB(17,0,22,00)){
     chs('You see a kid sitting by the tree. '+col('He appears to be bleeding','red'),true);
     if(hasItem(item.bdgh)) chs('"Help him out"',false).addEventListener('click',()=>{
        reduce(item.bdgh,1,{lost:true}); this.data.kdmg = 1;
@@ -21594,7 +21595,7 @@ chss.frstn3main.sl=function(){
          smove(chss.frstn3a1m,3);
        });
     });
-  } else if(this.data.kdmg==1&&getDay()==5&&timeB(17,0,22,00)){
+  } else if(this.data.kdmg==1&&getDay(true)=='Sunday'&&timeB(17,0,22,00)){
     chs('You see a kid sitting by the tree. '+col('He appears to be poisoned','lime'),true);
     if(hasItem(item.atd1)) chs('"Help him out"',false).addEventListener('click',()=>{
        reduce(item.atd1,1,{lost:true}); this.data.kdmg = 2;
@@ -22014,7 +22015,7 @@ chss.jbgd1.onLeave=function(){
   timescale(1); clearInterval(timers.rdngdots);
 }
 chss.jbgd1.onStay=function(){
-  if(getHour()>=20){
+  if(getHour()>=20&&getHour()<5){
     msg('Lookout Guard: Work\'s done for today, you have performed your duty just well and earned your salary, take it. You are advised to go straight home after you check out','lightblue');
     if(global.stat.foodal>this.data.drklvl) msg('Lookout Guard: And how about you refrain from drinking alcohol on the job next time? Do everyone a favour','orange'); delete this.data.drklvl;
     finishQst(quest.grds1); smove(chss.home);
