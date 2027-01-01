@@ -217,7 +217,7 @@ var res = new Object();
 var database = new Object(); database.things = {}; var db = database.things; database.mobs = {}; database.c = {}; database.bestiary = {};
 const YEAR = 518400; const MONTH = 43200; const DAY = 1440; const WEEK = 10080; const HOUR = 60;
 const SILVER = 100; const GOLD = 10000; let tempt = new Date();
-global.lst_sve='?'; global.ver=510; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
+global.lst_sve='?'; global.ver=511; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
 global.sm=1; global.rm=0; global.bg_g=global.bg_r=global.bg_b=255;
 global.s_l=0; global.uid=1; global.cuid=1; global.menuo=0; global.lastmsgc=1; global.bstate= 0; global.btlflip=global.btlp=global.tickflip=false;
 global.sinv=[]; global.srcp=[]; global.drdata={};
@@ -628,7 +628,7 @@ function load(dt){
   if(dom.loading) {fade(dom.loading,global.catmagic?200:5,true); delete dom.loading};if(dom.loadingt) {fade(dom.loadingt,global.catmagic?200:5,true);delete dom.loadingt}
   if(global.catmagic){delete global.catmagic; giveTitle(ttl.wascat)};window.localStorage.removeItem("bsav");
   let ktitle=window.localStorage.getItem("ktitle"); if(ktitle==1) giveTitle(ttl.ddw); else if(ktitle==2) giveTitle(ttl.ndthextr); window.localStorage.removeItem("ktitle");
-  delete global.flags.pdis; delete global.flags.wkdis; delete global.incraft; delete global.lastcdelta; delete global.stat.oldfire; delete global.accp; delete global.flags.rdng; delete global.flags.ttlscrnopn;
+  delete global.flags.pdis; delete global.flags.wkdis; delete global.incraft; delete global.lastcdelta; delete global.stat.oldfire; delete global.accp; delete global.flags.rdng; delete global.flags.ttlscrnopn; delete global.flags.bksstt
   ontick(); update();
 }
 
