@@ -217,7 +217,7 @@ var res = new Object();
 var database = new Object(); database.things = {}; var db = database.things; database.mobs = {}; database.c = {}; database.bestiary = {};
 const YEAR = 518400; const MONTH = 43200; const DAY = 1440; const WEEK = 10080; const HOUR = 60;
 const SILVER = 100; const GOLD = 10000; let tempt = new Date();
-global.lst_sve='?'; global.ver=513; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
+global.lst_sve='?'; global.ver=514; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
 global.sm=1; global.rm=0; global.bg_g=global.bg_r=global.bg_b=255;
 global.s_l=0; global.uid=1; global.cuid=1; global.menuo=0; global.lastmsgc=1; global.bstate= 0; global.btlflip=global.btlp=global.tickflip=false;
 global.sinv=[]; global.srcp=[]; global.drdata={};
@@ -1442,7 +1442,7 @@ ttl.strglr = new Title(181);
 ttl.strglr.name = 'Struggler';
 ttl.strglr.desc = 'You have amassed a humble selection of minor skills to help you live through the day. None too advanced or prodigous yet, but they\'re keeping you fed. Because of the variety from trying different things, your understanding of your own abilities has slightly increased';
 ttl.strglr.talent = function(){dom.ct_bt4_13.style.display=''}
-ttl.strglr.tdesc = 'Trainable skills can now be highlighted (options)'
+ttl.strglr.tdesc = 'Currently trained skills can now be highlighted (options)'
 
 ttl.wrath1 = new Title(182);
 ttl.wrath1.name = 'Fodder';
@@ -19003,7 +19003,7 @@ function renderItem(obj){
       dom.inv_dss.addEventListener('click',()=>{
         if(issl()) return;
         if(obj.slot&&obj.data.uid===you.eqp[obj.slot-1].data.uid){
-            p_option('You are currently wearing \"<span style="color:crimson">'+obj.name+'</span>\"<br>Really deconstruct it?',[{p:'YES',f:()=>{let tb=findTb();if(!tb)return; disassembleGeneric(obj,tb)}},{p:'NO',f:()=>{}}],42)
+            p_option('You are currently wearing \"<span style="color:crimson">'+obj.name+'</span>\"<br>Really deconstruct it?',[{p:'YES',f:()=>{let tb=findTb();if(!tb)return; disassembleGeneric(obj,tb)}},{p:'NO',f:()=>{}}],60)
         }
         else {
           let tb=findTb();if(!tb)return;disassembleGeneric(obj,tb)
@@ -25225,7 +25225,7 @@ planner.cat_ai.f = function(){
       id: 'faridle',
       onEnd: function(){
         if(isRain()) cat.job.duration = rand(60,120)
-        else if(cat.data.loot.length==rand(5)) cat.setJob(jobs.goinghome,rand(222,333))
+        else if(cat.data.loot.length>=rand(5)) cat.setJob(jobs.goinghome,rand(222,333))
         else cat.setJob(jobs.farhunt,rand(180,444))
       },
       use: function(){
