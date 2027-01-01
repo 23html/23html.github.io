@@ -217,7 +217,7 @@ var res = new Object();
 var database = new Object(); database.things = {}; var db = database.things; database.mobs = {}; database.c = {}; database.bestiary = {};
 const YEAR = 518400; const MONTH = 43200; const DAY = 1440; const WEEK = 10080; const HOUR = 60;
 const SILVER = 100; const GOLD = 10000; let tempt = new Date();
-global.lst_sve='?'; global.ver=507; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
+global.lst_sve='?'; global.ver=508; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
 global.sm=1; global.rm=0; global.bg_g=global.bg_r=global.bg_b=255;
 global.s_l=0; global.uid=1; global.cuid=1; global.menuo=0; global.lastmsgc=1; global.bstate= 0; global.btlflip=global.btlp=global.tickflip=false;
 global.sinv=[]; global.srcp=[]; global.drdata={};
@@ -13540,7 +13540,7 @@ quest.grds1 = new Quest(4);
 quest.grds1.name='Guarding Duty'; quest.grds1.repeatable=true;
 quest.grds1.loc = () => chss.jbgd1
 quest.grds1.desc='You were tasked with guarding duty to watch over the marketplace';
-quest.grds1.init = function(){this.data.t = 0};
+quest.grds1.init = function(){if(!this.data.t) this.data.t = 0};
 quest.grds1.rwd = function(){this.tip(true);this.data.t++;giveWealth(skl.gred.use(30));giveExp(800,30);global.stat.jcom++};
 quest.grds1.goals=function(){return['Guard the gate until 20:00 (<span style="color:yellow">in progress</span>)']}
 quest.grds1.goalsf=function(){return['Guard the gate until 20:00 (<span style="color:lime">done!</span>)']}
@@ -21936,7 +21936,7 @@ chss.mrktvg1.sl=function(){
             chs('"Ah..."',false).addEventListener('click',()=>{smove(chss.lsmain1,2)});
           }
         });
-        if(quest.grds1.data.t>=4) chs('"You look bored"',false,'yellow').addEventListener('click',()=>{
+        if(quest.grds1.data.t>=4&&!quest.bdchkbk.data.started) chs('"You look bored"',false,'yellow').addEventListener('click',()=>{
           chs('Lookout Guard: This hellhole is the most boring place in the province! Just look at me, I\'m getting covered in moss and cobwebs always rotting away at this post, at this rate I\'ll turn into a statue and the superstitious villagers will start leaving their offerings for good luck and whatnot...<br>  Haaaaaaaaaaaahhhhhhh..........<br><br><span style="color:lightgrey">wow, that sounded like the deepest sigh you\'ve ever heard</span>',true);
           chs('"Can imagine, can imagine..."',false).addEventListener('click',()=>{
             chs('Lookout Guard: I\'d rather get sent to the frontlines. Or at least do rounds patrolling the village, kick some rock, stretch my legs, stab a tree. The forests here sure are nice. But nooo, not allowed! It\'s forbidden to even step out and swing a spear for a minute, soon all the calluses on my palms will heal up. How shameful. Ahhh, why am I even complaining to you, nothing will change. Listen, can you do me a favour and get me something to read? Anything at all, doesn\'t matter what. I\'ll go insane if I can\'t kill some time!</span>',true);
@@ -21949,6 +21949,9 @@ chss.mrktvg1.sl=function(){
             });
             chs('"You\'re on you own"',false,'red').addEventListener('click',()=>{smove(chss.mrktvg1,3)});
           });
+        chs('"<= Maybe not"',false,'crimson').addEventListener('click',()=>{
+          smove(chss.mrktvg1,2);
+        });
         });
         if(quest.bdchkbk.data.started&&item.bookgen.amount>=10){
           chs('"Books here!"',false,'lime').addEventListener('click',()=>{
@@ -21958,10 +21961,6 @@ chss.mrktvg1.sl=function(){
             });
           });
         }
-
-        chs('"<= Maybe not"',false,'crimson').addEventListener('click',()=>{
-          smove(chss.mrktvg1,2);
-        });
       }
     } else {
       chs('Lookout Guard: If you want work come at the time that\'s stated in the notice and not a minute late!',true);
