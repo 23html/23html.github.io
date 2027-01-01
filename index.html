@@ -217,7 +217,7 @@ var res = new Object();
 var database = new Object(); database.things = {}; var db = database.things; database.mobs = {}; database.c = {}; database.bestiary = {};
 const YEAR = 518400; const MONTH = 43200; const DAY = 1440; const WEEK = 10080; const HOUR = 60;
 const SILVER = 100; const GOLD = 10000; let tempt = new Date();
-global.lst_sve='?'; global.ver=515; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
+global.lst_sve='?'; global.ver=516; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
 global.sm=1; global.rm=0; global.bg_g=global.bg_r=global.bg_b=255;
 global.s_l=0; global.uid=1; global.cuid=1; global.menuo=0; global.lastmsgc=1; global.bstate= 0; global.btlflip=global.btlp=global.tickflip=false;
 global.sinv=[]; global.srcp=[]; global.drdata={};
@@ -266,7 +266,7 @@ function save(lvr){
   str += JSON.stringify(a7); str +='|';
   let datasi={}; for(let obj in item) if(item[obj].tried) datasi[item[obj].id]=item[obj].tried;
   let datare=[]; let nindxat=0;for(let obj in item) if(item[obj].data.finished===true) datare[nindxat++]=item[obj].id; global.stat.lastver = global.ver
-  global.stat.rll += now.getTime() - tempt.getTime();
+  global.stat.rll += now.getTime() - tempt.getTime(); tempt = new Date();
   let a1 = {uid:global.uid,cuid:global.cuid,jj:global.stat,x:global.current_z.id,a:global.rm,b:global.sm,e:global.flags,f:global.spirits,
   g:global.msgs_max,i:global.lst_loc,j:time.minute,k:w_manager.duration,l:w_manager.curr.id,ls:w_manager.scurr.id||0,w_seed:w_manager.w_seed||setSeed(),m:global.lst_sve,n:global.bg_r,o:global.bg_g,p:global.bg_b,q:database.bestiary,r:global.timehold,r2:global.timewold,datas:datasi,datar:datare,z:global.offline_evil_index,drdata:global.drdata,r2a:global.timedold,atks:global.atks,kicap:global.ki.cap,cfrom:global.cfrom,ssi:dom.ct_bt4_111b1.selectedIndex,loot1:dom.ct_bt4_7b1.selectedIndex};
   let sh1 = []; let sh2 = []
@@ -422,7 +422,7 @@ function load(dt){
     if(a1.datar) for(let a in a1.datar) db[a1.datar[a]].data.finished=true;
     setWeather(database.w[a1.l],a1.k); if(a1.ls) w_manager.scurr = database.w[a1.ls]; w_manager.w_seed = a1.w_seed||setSeed();
     global.bg_r=a1.n;global.bg_g=a1.o;global.bg_b=a1.p;
-    for(let a in a1.jj) global.stat[a]=a1.jj[a]||0;let tempt=new Date();if(global.stat.sttime===0)global.stat.sttime=tempt.getFullYear()+'/'+(tempt.getMonth()+1)+'/'+tempt.getDate()+' '+tempt.getHours()+':'+(tempt.getMinutes()>=10?tempt.getMinutes():'0'+tempt.getMinutes())+':'+(tempt.getSeconds()>10?tempt.getSeconds():'0'+tempt.getSeconds());
+    for(let a in a1.jj) global.stat[a]=a1.jj[a]||0;let tempt1=new Date();if(global.stat.sttime===0)global.stat.sttime=tempt1.getFullYear()+'/'+(tempt1.getMonth()+1)+'/'+tempt1.getDate()+' '+tempt1.getHours()+':'+(tempt1.getMinutes()>=10?tempt1.getMinutes():'0'+tempt1.getMinutes())+':'+(tempt1.getSeconds()>10?tempt1.getSeconds():'0'+tempt1.getSeconds());
     dom.ct_bt4_21b.value = global.bg_r;dom.ct_bt4_22b.value = global.bg_g;dom.ct_bt4_23b.value = global.bg_b;
     if(global.flags.civil===false&&global.flags.btl===true) area_init(database.areas[a1.x])
     dom.d2.innerHTML = you.name; eqpres();
@@ -16827,7 +16827,7 @@ dom.ct_bt6.addEventListener('click',function(){ if(!lbarrnd(5)) return;
     }
     abcd('Game start time',global.stat.sttime);
     abcd('Ingame time passed',formatt(time.minute-338143959),true)
-    abcd('Real time played',formatrt(global.stat.rll/1000<<0),true)
+    abcd('Real time played',formatrt(global.stat.rll<<0),true)
     if(global.stat.gsvs>0) abcd('Game saves',global.stat.gsvs)
     if(global.stat.athme>0) abcd('Total time spent at home',formatt(global.stat.athme),true);
     if(global.stat.timeslp>0) abcd('Total time slept',formatt(global.stat.timeslp),true)
