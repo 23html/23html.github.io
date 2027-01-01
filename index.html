@@ -217,7 +217,7 @@ var res = new Object();
 var database = new Object(); database.things = {}; var db = database.things; database.mobs = {}; database.c = {}; database.bestiary = {};
 const YEAR = 518400; const MONTH = 43200; const DAY = 1440; const WEEK = 10080; const HOUR = 60;
 const SILVER = 100; const GOLD = 10000; let tempt = new Date();
-global.lst_sve='?'; global.ver=503; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
+global.lst_sve='?'; global.ver=504; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
 global.sm=1; global.rm=0; global.bg_g=global.bg_r=global.bg_b=255;
 global.s_l=0; global.uid=1; global.cuid=1; global.menuo=0; global.lastmsgc=1; global.bstate= 0; global.btlflip=global.btlp=global.tickflip=false;
 global.sinv=[]; global.srcp=[]; global.drdata={};
@@ -9916,7 +9916,7 @@ wpn.kttts.desc = 'Type of sword with an ability to cut through heavy armor, desi
 wpn.mopd = new Eqp(10079);
 wpn.mopd.name = 'Broom';
 wpn.mopd.desc = 'Ancient broom which served the floors of the dojo for centuries. Has seen and touched unimaginable things'+dom.dseparator;
-wpn.mopd.important=true; wpn.mopd.str = 66;
+wpn.mopd.important=true; wpn.mopd.str = 66; wpn.mopd.data.kills = 9721905
 wpn.mopd.dp=wpn.mopd.dpmax = 1050; wpn.mopd.slot = 1
 wpn.mopd.ctype = 2; wpn.mopd.wtype = 4;
 
@@ -10805,6 +10805,7 @@ acc.snch.oneq=function(x){
   this.onCharge();
 }
 acc.snch.onuneq=function(x){
+  if(global.flags.savestate) return;
   if(this.data.f){
     you.stra -= 5; you.sat-=100;
     you.spda -= 1; you.sata -= 100
@@ -10841,6 +10842,7 @@ acc.mnch.oneq=function(x){
   this.onCharge();
 }
 acc.mnch.onuneq=function(x){
+  if(global.flags.savestate) return;
   if(this.data.f){
     you.stra -= 5; you.sat-=100;
     you.spda -= 1; you.sata -= 100
