@@ -217,7 +217,7 @@ var res = new Object();
 var database = new Object(); database.things = {}; var db = database.things; database.mobs = {}; database.c = {}; database.bestiary = {};
 const YEAR = 518400; const MONTH = 43200; const DAY = 1440; const WEEK = 10080; const HOUR = 60;
 const SILVER = 100; const GOLD = 10000; let tempt = new Date();
-global.lst_sve='?'; global.ver=505; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
+global.lst_sve='?'; global.ver=506; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
 global.sm=1; global.rm=0; global.bg_g=global.bg_r=global.bg_b=255;
 global.s_l=0; global.uid=1; global.cuid=1; global.menuo=0; global.lastmsgc=1; global.bstate= 0; global.btlflip=global.btlp=global.tickflip=false;
 global.sinv=[]; global.srcp=[]; global.drdata={};
@@ -487,7 +487,7 @@ function load(dt){
     if(str[23]){let a23 = JSON.parse(str[23]); for(let a in a23) {for(let b in a23[a].data) db[a23[a].item].data[b] = a23[a].data[b];if(a23[a].data.dp) db[a23[a].item].dp=a23[a].data.dp}}
     isort(global.sm); rsort(global.rm); rstcrtthg(); you.stat_r(); normHp(); global.spbtsr[global.rm].style.color='yellow';
     if(global.flags.aw_u){dom.d0.style.display='';dom.d1m.style.display='';dom.inv_ctx.style.display='';dom.gmsgs.style.display='';dom.ct_ctrl.style.display='';dom.ctr_1.style.display='';dom.d_lct.style.display=''};global.flags.savemove = true;
-    if(furniture.cat.data.amount!=0) {addPlan(planner.cat_ai);planner.cat_ai.f()}
+    if(furniture.cat.data.amount!=0) {addPlan(planner.cat_ai);planner.cat_ai.f();if(!furniture.cat.data.loot)furniture.cat.data.loot=[]}
     smove(database.maps[a1.i],14);
     dom.d5_2_1.update();dom.d6.update();update_d();dom.d3.update();update_m();dom.d7m.update();
     if(global.flags.m_freeze===true)dom.m_b_1_c.innerHTML='Ｘ';
@@ -3726,7 +3726,7 @@ skl.jdg.use=function(){return this.lvl}
 skl.jdg.mlstn=[{lv:1,f:()=>{you.inta+=1},p:()=>"INT +1"},
                {lv:2,f:()=>{you.exp_t+=.04},p:()=>"EXP Gain +4%"},
                {lv:3,f:()=>{skl.dngs.p+=.05;giveTitle(ttl.jdg1)},p:()=>"Danger Sense EXP Gain +5%, New Title"},
-               {lv:4,f:()=>{skl.wis.p+=.1;you.exp_t+=.1},p:()=>"EXP Gain +10%, Wisdom EXP Gain +10%"},
+               {lv:4,f:()=>{skl.wis.p+=.1;you.exp_t+=.1},p:()=>"EXP Gain +10%, "+hasSk(skl.wis)+" Wisdom EXP Gain +10%"},
               ];
 
 skl.tlrng = new Skill(157); skl.tlrng.type=5;
@@ -3929,7 +3929,7 @@ skl.hrbl.mlstn=[{lv:1,f:()=>{you.exp_t+=.03;you.inta++;skl.alch.p+=.03},p:()=>"I
                ];
 
 skl.mental = new Skill(182); skl.mental.type=4;
-skl.mental.name = 'Mental Fortitude';
+skl.mental.name = 'Mental Fortitude'; skl.mental.sp='.66em';
 skl.mental.desc = 'Ability to resist despair'+dom.dseparator+'<small style="color:darkorange">Supresses negative mental effects<br>Greatly stabilizes mind</small>';
 skl.mental.use=function(){return 1+this.lvl*.04}
 skl.mental.mlstn=[{lv:1,f:()=>{you.inta+=2;},p:()=>"INT +2"},
@@ -7295,6 +7295,7 @@ item.rsmt2.use = function(){
 item.bsnch = new Item(278);
 item.bsnch.name='Butter Sandwich'; item.bsnch.val = 9;
 item.bsnch.desc = () => 'Smear of butter on a piece of bread. No matter how simple this looks, it goes a long way to make your morning slightly better'+dom.dseparator+'Restores<span style=\'color:lime\'> '+edesc(item.bsnch)+' </span>energy';
+item.bsnch.stype = 4
 item.bsnch.fb = function(){you.sata+=2;you.hpa+=9;you.agla+=.1}
 item.bsnch.fbd = "HP +9, SAT +2, AGL +0.1"
 item.bsnch.use = function(){
@@ -14218,7 +14219,7 @@ sector.home = new Sector(1); sector.home.name='home'; sector.home.inside=true; s
 sector.home.onEnter=function(){
   let fire = findbyid(furn,furniture.frplc.id);
   for(let f in furn) activatef(furn[f])
-  if(!effect.fplc.active&&fire.data.fuel>0) giveEff(you,effect.fplc,fire.data.fuel); else if(!effect.fplc.active) fire.data.maxcap=0;
+  if(!effect.fplc.active&&fire.data.fuel>0) giveEff(you,effect.fplc,fire.data.fuel); else if(!effect.fplc.active) {fire.data.maxcap=0;fire.data.cap=0}
   if(this.data.cminc) {if(this.data.cminc-(time.minute-this.data.smkt)<=0) delete this.data.cminc; else giveEff(you,effect.cminc,this.data.cminc-(time.minute-this.data.smkt))}
   if(this.data.smkp>0){
     activateEffector({e:effector.smoke})
@@ -22765,6 +22766,7 @@ chss.home.sl=function(){
         });
       });
       if(quest.ljade.data.stage==1&&tcat.job.ishome)  chs('"Tell me about the jade"',false,'magenta').addEventListener('click',()=>{
+        if(!tcat.job.ishome) return msg('What cat?')
         chs(col(tcat.data.name+': Nyao?','orange'),true);
         chs('"Thank you"',false).addEventListener('click',()=>{reenter()});
       });
@@ -25233,9 +25235,9 @@ planner.cat_ai.f = function(){
     jobs.farhide = {
       id: 'farhide',
       onEnd: function(){
-        if(isRain()) cat.job.duration = rand(60,120)
-        else if(cat.data.loot.length==rand(5)) cat.setJob(jobs.goinghome,rand(222,333))
-        else if(random()<.8) cat.setJob(jobs.farhunt,rand(360,720))
+        if(random()<.85&&isRain()) cat.job.duration = rand(60,120)
+        else if(cat.data.loot.length>=rand(5)) cat.setJob(jobs.goinghome,rand(222,333))
+        else if(random()<.8) cat.setJob(jobs.farhunt,rand(100,255))
         else cat.setJob(jobs.faridle,rand(30,60))
       },
       use: function(){
@@ -25245,14 +25247,14 @@ planner.cat_ai.f = function(){
       id: 'farhunt',
       onEnd: function(){
         if(isRain()) cat.setJob(jobs.farhide,rand(30,60))
-        else if(cat.data.loot.length==5) cat.setJob(jobs.goinghome,rand(222,333))
+        else if(cat.data.loot.length>=5) cat.setJob(jobs.goinghome,rand(222,333))
         else if(random()<.5) cat.setJob(jobs.faridle,rand(30,60))
         else cat.job.duration = rand(200,400)
       },
       use: function(){
         if(isRain()&&random()<.01) cat.setJob(jobs.farhide,rand(30,60))
         if(random()<.001&&cat.data.loot.length<5){
-          let things = [{t:item.dmice1,c:.25},{t:item.dbdc1,c:.25},{t:item.d6,c:.05},{t:item.mcps,c:.2},{t:item.pcn,c:.2},{t:item.cp,c:.4}]
+          let things = [{t:item.dmice1,c:.125},{t:item.dbdc1,c:.125},{t:item.d6,c:.05},{t:item.mcps,c:.1},{t:item.pcn,c:.1},{t:item.cp,c:.2}]
           for(let a in things) if(random()<=things[a].c) cat.data.loot.push(things[a].t.id)
         }
       }
