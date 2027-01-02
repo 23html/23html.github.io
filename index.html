@@ -217,7 +217,7 @@ var res = new Object();
 var database = new Object(); database.things = {}; var db = database.things; database.mobs = {}; database.c = {}; database.bestiary = {};
 const YEAR = 518400; const MONTH = 43200; const DAY = 1440; const WEEK = 10080; const HOUR = 60;
 const SILVER = 100; const GOLD = 10000; let tempt = new Date();
-global.lst_sve='?'; global.ver=524; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
+global.lst_sve='?'; global.ver=525; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
 global.sm=1; global.rm=0; global.bg_g=global.bg_r=global.bg_b=256;
 global.s_l=0; global.uid=1; global.cuid=1; global.menuo=0; global.lastmsgc=1; global.bstate= 0; global.btlflip=global.btlp=global.tickflip=false;
 global.sinv=[]; global.srcp=[]; global.drdata={};
@@ -10486,19 +10486,55 @@ eqp.bhead.desc = 'The bronze head of Buddha statue you picked up somewhere. I\'m
 eqp.bhead.slot = 3;
 eqp.bhead.stype = 3;
 
-eqp.bnd0 = copy(eqp.bnd); eqp.bnd0.id = 20044
-eqp.bnd0.temp=eqp.bnd.temp = 1;
+eqp.bnd0 = new Eqp(20044);
+eqp.bnd0.name = 'Bandana';
+eqp.bnd0.desc = 'Thin cloth bandana. It protects your face from sweat'+dom.dseparator;
+eqp.bnd0.slot = 3;
+eqp.bnd0.str = 3;
+eqp.bnd0.agl = 1;
+eqp.bnd0.aff=[1,0,1,2,-2,0,0];
+eqp.bnd0.cls=[1,0,2];
+eqp.bnd0.stype = 3;
+eqp.bnd0.dp=eqp.bnd0.dpmax = 8;
 eqp.bnd0.onDegrade=()=>{msg('The bandana rips apart','darkgrey');giveItem(item.thrdnl)}
+eqp.bnd0.temp=eqp.bnd.temp = 1;
 
-eqp.vst0 = copy(eqp.vst); eqp.vst0.id = 20045
+eqp.vst0 = new Eqp(20045);
+eqp.vst0.name = 'Linen Vest';
+eqp.vst0.desc = 'You\'ll feel chilly without sleeves'+dom.dseparator;
+eqp.vst0.slot = 4;
+eqp.vst0.str = 6;
+eqp.vst0.stype = 3;
+eqp.vst0.aff=[1,0,0,0,0,1,0];
+eqp.vst0.cls=[3,1,1];
+eqp.vst0.dp=eqp.vst0.dpmax = 18;
 eqp.vst0.temp=eqp.vst.temp = 4;
 eqp.vst0.onDegrade=()=>{msg('The vest rips','darkgrey');giveItem(item.thrdnl,3)}
 
-eqp.pnt0 = copy(eqp.pnt); eqp.pnt0.id = 20046
+eqp.pnt0 = new Eqp(20002);
+eqp.pnt0.name = 'Dojo Pants';
+eqp.pnt0.desc = 'Perfect for morning runs'+dom.dseparator;
+eqp.pnt0.slot = 7;
+eqp.pnt0.str = 4;
+eqp.pnt0.agl = 2;
+eqp.pnt0.aff=[2,0,2,3,-1,0,0];
+eqp.pnt0.cls=[2,1,1];
+eqp.pnt0.stype = 3;
+eqp.pnt0.dp=eqp.pnt0.dpmax = 14;
 eqp.pnt0.temp=eqp.pnt.temp = 3;
 eqp.pnt0.onDegrade=()=>{msg('The pants rip','darkgrey');giveItem(item.thrdnl,2)}
 
-eqp.brc0 = copy(eqp.brc); eqp.brc0.id = 20047
+eqp.brc0 = new Eqp(20003);
+eqp.brc0.name = 'Bandage';
+eqp.brc0.desc = 'Simple handwraps'+dom.dseparator;
+eqp.brc0.slot = 5;
+eqp.brc0.str = 2;
+eqp.brc0.agl = 1;
+eqp.brc0.int = 3;
+eqp.brc0.aff=[0,0,0,0,0,0,0];
+eqp.brc0.cls=[1,0,1];
+eqp.brc0.stype = 3;
+eqp.brc0.dp=eqp.brc0.dpmax = 10;
 eqp.brc0.temp=eqp.brc.temp = 1;
 eqp.brc0.onDegrade=()=>{msg('The bandage rips','darkgrey');giveItem(item.thrdnl)}
 
@@ -20442,10 +20478,10 @@ chss.t3.sl=function(){
       let dlr=0; let stash=[]; let verify=true;
       for(let a in inv) {if (inv[a].id===wpn.knf1.id&&you.eqp[0].data.uid!==inv[a].data.uid) {stash.push(inv[a]); dlr+=2}}
       for(let a in inv) {if (inv[a].id===wpn.wsrd2.id&&you.eqp[0].data.uid!==inv[a].data.uid) {stash.push(inv[a]); dlr+=4}}
-      for(let a in inv) {if (inv[a].id===eqp.brc.id) {verify=true; for(let b in you.eqp) if(you.eqp[b].data.uid===inv[a].data.uid) verify=false;if(verify===true){stash.push(inv[a]); dlr+=1}}}
-      for(let a in inv) {if (inv[a].id===eqp.vst.id) {verify=true; for(let b in you.eqp) if(you.eqp[b].data.uid===inv[a].data.uid) verify=false;if(verify===true){stash.push(inv[a]); dlr+=2}}}
-      for(let a in inv) {if (inv[a].id===eqp.pnt.id) {verify=true; for(let b in you.eqp) if(you.eqp[b].data.uid===inv[a].data.uid) verify=false;if(verify===true){stash.push(inv[a]); dlr+=1}}}
-      for(let a in inv) {if (inv[a].id===eqp.bnd.id||inv[a].id===eqp.bnd0) {verify=true; for(let b in you.eqp) if(you.eqp[b].data.uid===inv[a].data.uid) verify=false;if(verify===true){stash.push(inv[a]); dlr+=1}}}
+      for(let a in inv) {if (inv[a].id===eqp.brc.id||inv[a].id===eqp.brc0.id) {verify=true; for(let b in you.eqp) if(you.eqp[b].data.uid===inv[a].data.uid) verify=false;if(verify===true){stash.push(inv[a]); dlr+=1}}}
+      for(let a in inv) {if (inv[a].id===eqp.vst.id||inv[a].id===eqp.vst0.id) {verify=true; for(let b in you.eqp) if(you.eqp[b].data.uid===inv[a].data.uid) verify=false;if(verify===true){stash.push(inv[a]); dlr+=2}}}
+      for(let a in inv) {if (inv[a].id===eqp.pnt.id||inv[a].id===eqp.pnt0.id) {verify=true; for(let b in you.eqp) if(you.eqp[b].data.uid===inv[a].data.uid) verify=false;if(verify===true){stash.push(inv[a]); dlr+=1}}}
+      for(let a in inv) {if (inv[a].id===eqp.bnd.id||inv[a].id===eqp.bnd0.id) {verify=true; for(let b in you.eqp) if(you.eqp[b].data.uid===inv[a].data.uid) verify=false;if(verify===true){stash.push(inv[a]); dlr+=1}}}
       if(dlr===0) chs('"Instructor: There\'s nothing I can take from you"',true); else{
         chs('"Instructor: For all your stuff I can fetch you '+drawCoin(skl.gred.use(dlr))+' copper. How does that sound?"',true);
         chs('"Accept"',false,'lime').addEventListener('click',()=>{
