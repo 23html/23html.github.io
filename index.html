@@ -217,7 +217,7 @@ var res = new Object();
 var database = new Object(); database.things = {}; var db = database.things; database.mobs = {}; database.c = {}; database.bestiary = {};
 const YEAR = 518400; const MONTH = 43200; const DAY = 1440; const WEEK = 10080; const HOUR = 60;
 const SILVER = 100; const GOLD = 10000; let tempt = new Date();
-global.lst_sve='?'; global.ver=543; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
+global.lst_sve='?'; global.ver=544; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
 global.sm=1; global.rm=0; global.bg_g=global.bg_r=global.bg_b=256;
 global.s_l=0; global.uid=1; global.cuid=1; global.menuo=0; global.lastmsgc=1; global.bstate= 0; global.btlflip=global.btlp=global.tickflip=false;
 global.sinv=[]; global.srcp=[]; global.drdata={};
@@ -7162,6 +7162,8 @@ item.verst = new Item(261);
 item.verst.name='Vegetable Roast'; item.verst.val = 32;
 item.verst.desc = () => 'A plate of fried meat bits with roasted vegetable added for flavour and consistency. For something this simple, the dish is rather balanced and good tasting'+dom.dseparator+'Restores<span style=\'color:lime\'> '+edesc(item.verst)+' </span>energy';
 item.verst.stype = 4;
+item.verst.fb = function(){you.hpa+=23;you.stra+=.44}
+item.verst.fbd = "HP +23, STR +0.44"
 item.verst.use = function(){
   eat(this); skl.glt.use(7); global.stat.fooda++;
 }
@@ -7170,6 +7172,8 @@ item.bverst = new Item(262);
 item.bverst.name='Vegetable Burn'; item.bverst.val = 10;
 item.bverst.desc = () => 'Bad dinner plate of unevenly fried meat and vegetables. You can somewhat tolerate the bad taste as it\'s not yet ruined completely'+dom.dseparator+'Restores<span style=\'color:lime\'> '+edesc(item.bverst)+' </span>energy';
 item.bverst.stype = 4; item.bverst.rar = 0;
+item.bverst.fb = function(){you.hpa+=10;you.stat+=5;you.stra+=.21}
+item.bverst.fbd = "HP +10, SAT +5, STR +0.21"
 item.bverst.use = function(){
   eat(this); skl.glt.use(6); you.mods.hlbad+=12; global.stat.fooda++; global.stat.foodt++;
 }
