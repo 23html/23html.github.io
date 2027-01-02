@@ -217,7 +217,7 @@ var res = new Object();
 var database = new Object(); database.things = {}; var db = database.things; database.mobs = {}; database.c = {}; database.bestiary = {};
 const YEAR = 518400; const MONTH = 43200; const DAY = 1440; const WEEK = 10080; const HOUR = 60;
 const SILVER = 100; const GOLD = 10000; let tempt = new Date();
-global.lst_sve='?'; global.ver=535; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
+global.lst_sve='?'; global.ver=536; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
 global.sm=1; global.rm=0; global.bg_g=global.bg_r=global.bg_b=256;
 global.s_l=0; global.uid=1; global.cuid=1; global.menuo=0; global.lastmsgc=1; global.bstate= 0; global.btlflip=global.btlp=global.tickflip=false;
 global.sinv=[]; global.srcp=[]; global.drdata={};
@@ -477,7 +477,7 @@ function load(dt){
     for(let a in ttl) {if(ttl[a].have&&ttl[a].talent&&!ttl[a].tget){ttl[a].talent();ttl[a].tget=true}}
     if(str[20]){let a20 = JSON.parse(str[20]); for(let a in a20) {database.mastery[a20[a].id].data = a20[a].data}}
     if(str[21]){let a21 = JSON.parse(str[21]); for(let a in a21) {if(typeof a21=='object'){
-      global.treasures.push(database.treasure[a21[a][0]]);if(a21[a][1]) database.treasure[a21[a][0]].get = true}else {global.treasures.push(database.treasure[a21[a]]);database.treasure[a21[a]].have=true}}}
+      global.treasures.push(database.treasure[a21[a][0]]);if(a21[a][1]) database.treasure[a21[a][0]].get = true;database.treasure[a21[a]].have=true}else {global.treasures.push(database.treasure[a21[a]]);database.treasure[a21[a]].have=true}}}
     if(str[22]){let a22 = JSON.parse(str[22]); for(let a in a22) {
       let k = database.techs[a22[a].id]; global.ki.techs.push(k);
       for(let b in a22[a].stages){ let g = 0;
@@ -626,6 +626,11 @@ function load(dt){
 		if(skl.fgt.mlstn[4].g){skl.unc.p+= .1; skl.srdc.p+= .1}
 		if(skl.seye.mlstn[4].g){skl.unc.p+= .05; skl.srdc.p+= .05}
   }
+  if(global.stat.lastver<536){
+		if(global.flags.slotphunt==false){chss.frstn1b1.data.slotphunt = time.minute+DAY}
+  }
+  
+  
   if(global.flags.gameone===false){
     global.current_l=chss.t1; smove(chss.t1);giveFurniture(furniture.frplc,null,false); let _b=giveFurniture(furniture.bed1,null,false); home.bed=_b;
     for(let a in vendor) restock(vendor[a]); global.flags.gameone=true;
@@ -1860,7 +1865,7 @@ effect.fplc.x='火';effect.fplc.c='yellow';effect.fplc.b='crimson';
 effect.fplc.use = function(){
   let fire = findbyid(furn,furniture.frplc.id);
   this.duration=fire.data.fuel;
-  if(--this.duration===0){removeEff(this);rsort(global.rm);if(inLoc(chss.ofrplc)){fire.data.fuel=0;fire.data.cap=0;fire.data.maxfuel=0;fire.data.maxcap=0;smove(chss.ofrplc,1)}}
+  if(--this.duration===0){removeEff(this);rsort(global.rm);if(inLoc(chss.ofrplc)){fire.data.fuel=0;fire.data.cap=0;fire.data.maxfuel=0;fire.data.maxcap=0;if(!global.flags.rdng)smove(chss.ofrplc,1)}}
 }
 effect.fplc.onGive=function(){msg('You feel the warmth of the fireplace','orange');you.mods.ckfre+=1;global.ki.cover['f']+=.1;you.mods.temp+=40;you.mods.light+=.8};
 effect.fplc.onRemove=function(){you.mods.ckfre-=1;global.ki.cover['f']-=.1;you.mods.temp-=40;you.mods.light-=.8};
@@ -7371,7 +7376,7 @@ item.bskwr.onChange = (x,y) => {getRotC(x,y,item.rtnmt,.5); giveItem(wpn.stk2,x)
 item.bskwr.fb = function(){you.stra+=.3;you.stat_p[1]+=.01}
 item.bskwr.fbd = "STR +0.3, "+col('STR Training Potential +1%','hotpink')
 item.bskwr.use = function(){
-  eat(this); skl.glt.use(14); global.stat.fooda++; giveItem(wpn.stk2,x).dp=randf(.5,2)
+  eat(this); skl.glt.use(14); global.stat.fooda++; giveItem(wpn.stk2).dp=randf(.5,2)
 }
 
 item.lmwtr = new Item(284);
@@ -7411,7 +7416,7 @@ item.vskwr.onChange = (x,y) => {getRotC(x,y,item.rtvg,1); giveItem(wpn.stk2).dp=
 item.vskwr.fb = function(){you.hpa+=10;you.agla+=.25}
 item.vskwr.fbd = 'HP +10, AGL +0.25'
 item.vskwr.use = function(){
-  eat(this); skl.glt.use(12); global.stat.fooda++;
+  eat(this); skl.glt.use(12); global.stat.fooda++; giveItem(wpn.stk2).dp=randf(.5,2)
 }
 
 item.rtion2 = new Item(288);
@@ -12033,7 +12038,7 @@ function You(){
     for(let x in global.achchk[0]) global.achchk[0][x](killer);
     clearInterval(timers.rdng);clearInterval(timers.rdngdots); clearInterval(timers.bstmonupdate); clearInterval(timers.qird); global.flags.rdng=false;
     for(let o in this.eff) if(this.eff[o].die) removeEff(this.eff[o]); global.atkdfty_t = copy(global.atkdfty); global.atkdftydt_t = copy(global.atkdftydt);
-    global.current_z.onDeath();battle_end();if(global.current_z.onDeathG)global.current_z.onDeathG();else{if(sector.home.data.smkp>0){smove(chss.lsmain1,1);msg('You ran out of your smoked up house','grey')}else smove(chss.hbed,1,{death:true})}global.current_z=area.nwh;dom.hit_c();dom.d7m.update(); skip(rand(8,23));
+    global.current_z.onDeath();battle_end();if(global.current_z.onDeathG)global.current_z.onDeathG();else{if(sector.home.data.smkp>0){smove(chss.lsmain1,5);msg('You ran out of your smoked up house','grey')}else smove(chss.hbed,1,{death:true})}global.current_z=area.nwh;dom.hit_c();dom.d7m.update(); skip(rand(8,23));
   }
   this.ai = function(){}
   this.battle_ai = function(x,y,z){return this.eqp[0].attack?this.eqp[0].attack(x,y):attack(x,y)}
@@ -17932,7 +17937,7 @@ function edesc(item){
 
 function msg(txt,c,dsc,type,bc){
   if(global.flags.m_freeze===false&&global.flags.loadstate===false&&global.flags.savestate===false){
-    if(global.flags.msgstack&&global.msg==txt){
+    if(global.flags.msgstack&&global.msg==txt&&dom.mscont.lastChild!==null){
       if(!global.msgcntr){global.msgcntr = addElement(dom.mscont.lastChild,'small'); global.msgcntr.style.color='lightgrey'; global.lastmsgc=1}
       global.msgcntr.innerHTML = ' x'+(++global.lastmsgc);
     }else{
@@ -19716,7 +19721,7 @@ function chs_spec(type,x,x2){
               drawyou(2); drawprog((this.progress/x.path)*238<<0);
             }
             else if(falling===40){
-              if(rip) you.onDeath(); else smove(x.from,1)
+              if(rip) you.onDeath(); else smove(x.from,5)
             }
             else{
               tmain.clearRect(0,0,canvas.width,canvas.height); tmain.putImageData(bg,0,0);
@@ -21017,7 +21022,7 @@ chss.vlgresmw1.onStay=function(){
       quest.vgdn1.data.comp = 1.1; finishQst(quest.vgdn1); smove(chss.home);
     }
     else if(you.sat<=0||getHour()>=22){ if(you.sat<0&&you.sat>-5) you.sat = 0; 
-    msg(col('Villager: ','orange')+ans(you.sat==0,'You look tired, seems like this job was too much for you... ',ans(getHour()>=22,'It\'s already late, you should go home now. But first, let\'s see how you did your job... ','ERROR')));
+    msg(col('Villager: ','orange')+ans(you.sat==0,'You look tired, seems like this job was too much for you... ',ans(getHour()>=22,'It\'s already late, you should go home now. But first, let\'s see how you did your job... ','Are you feeling okay? Maybe you should go home early today ')));
     let c; if(quest.vgdn1.data.comp<=.1) c = 'You did practically nothing, but I can\'t just let you leave with no payment, you did put in effort after all';
     else if(quest.vgdn1.data.comp<=.25) c = 'Won\'t say you did a great job, but you tried your best and deserve at lest a reward';
     else if(quest.vgdn1.data.comp<=.5) c = 'Hmm, not bad! You\'ve done just half, but that\'s plenty enough! Good work!';
@@ -21098,17 +21103,17 @@ chss.frstn1a4.scout=[
 
 chss.frstn1b1 = new Chs(118); chss.frstn1b1.map = ["Western Woods","Hunter's Lodge"]; chss.frstn1b1.flag(['inside','lit']);
 chss.frstn1b1.sl=function(){
-  if(global.flags.slotphunt&&time.minute>=global.flags.slotphunt+DAY){
+  if(chss.frstn1b1.data.slotphunt&&time.minute>=chss.frstn1b1.data.slotphunt+DAY){
     chs('<span style="color:limegreen">Head Hunter Yamato</span>: You\'re here! Look at this, that belt you left with me, here, patched it up for you. Use it well just like whoever used it prior, it\'s a wonderful tool to have and will help you greatly',true);
     chs('"Accept!"',false,'lime').addEventListener('click',()=>{
-      delete global.flags.slotphunt; giveItem(item.slotp1); chss.frstn1b1.sl();
+      delete this.data.slotphunt; giveItem(item.slotp1); chss.frstn1b1.sl();
     });
     return
   }
   if(quest.lmfstkil1.data.done&&hasItem(acc.slotp0)){
     chs('<span style="color:limegreen">Head Hunter Yamato</span>: What\'s that with you? Come closer, let me take a look at that belt... '+(wearing(acc.slotp0)?'You don\'t even know how to strap it on your waist properly, it\'s all loose and hanging from you like rags! Give it here. ':'')+'Hmmmm, the craftsmanship is quiet nice, but the condition, on the other hand... Where did you get it? This is a very, very sturdy piece of equipment, but looking at its state, it is clearly many decades old and been through a lot. Was used well, too. It\'s a crime to just leave it in such a poor state, let me fix it for ya. Return tomorrow to retrieve it',true);
     chs('Thanks, head hunter!',false,'lime').addEventListener('click',()=>{
-      removeItem(findItem(acc.slotp0)); global.flags.slotphunt = time.minute; chss.frstn1b1.sl();
+      removeItem(findItem(acc.slotp0)); chss.frstn1b1.data.slotphunt = time.minute; chss.frstn1b1.sl();
     });
     return;
   }
@@ -21380,7 +21385,7 @@ chss.frstn1b1j.sl=function(){
         chs('"Accept"',false,'lime').addEventListener('click',()=>{
           giveQst(quest.lmfstkil1); global.flags.frst1u=true;
           if(hasItem(acc.slotp0)){
-          chs('<span style="color:limegreen">Head Hunter Yamato</span>: Before you go, come closer, let me take a look at that belt... '+(wearing(acc.slotp0)?'You don\'t even know how to strap it on your waist properly, it\'s all loose and hanging from you like rags! Give it here. ':'')+'Hmmmm, the craftsmanship is quiet nice, but the condition, on the other hand... Where did you get it? This is a very, very sturdy piece of equipment, but looking at its state, it is clearly many decades old and been through a lot. Was used well, too. It\'s a crime to just leave it in such a poor state, let me fix it for ya. In the meantime, go do your task. Hunt down all the wolves you find and return once you destroy at least 35 of them. Prepare medicinal bandages, just in case. Be careful, and good luck',true); removeItem(findItem(acc.slotp0)); global.flags.slotphunt = true;
+          chs('<span style="color:limegreen">Head Hunter Yamato</span>: Before you go, come closer, let me take a look at that belt... '+(wearing(acc.slotp0)?'You don\'t even know how to strap it on your waist properly, it\'s all loose and hanging from you like rags! Give it here. ':'')+'Hmmmm, the craftsmanship is quiet nice, but the condition, on the other hand... Where did you get it? This is a very, very sturdy piece of equipment, but looking at its state, it is clearly many decades old and been through a lot. Was used well, too. It\'s a crime to just leave it in such a poor state, let me fix it for ya. In the meantime, go do your task. Hunt down all the wolves you find and return once you destroy at least 35 of them. Prepare medicinal bandages, just in case. Be careful, and good luck',true); removeItem(findItem(acc.slotp0)); chss.frstn1b1.data.slotphunt = true;
           }
           else chs('<span style="color:limegreen">Head Hunter Yamato</span>: Hunt down all the wolves you find and return once you destroy at least 35 of them. Prepare medicinal bandages, just in case. Be careful, and good luck',true);
           chs('"<= Return"',false).addEventListener('click',()=>{
@@ -21403,10 +21408,10 @@ chss.frstn1b1j.sl=function(){
           chs('<span style="color:limegreen">Head Hunter Yamato</span>: This isn\'t good, sounds like trouble... Might have been the leader of the pack, furious about the death of his underlings. This matter will need to be resolved quickly. As for you, go and have a long, hard earned rest, you have done very well. You might be contacted later for further monster subjugation. In a while, after taking a break, you may as well return and explore the Southern Forest further, you seem to be able to handle yourself fine now, more or less',true);
           chs('"Accept the reward"',false,'lime').addEventListener('click',()=>{
             finishQst(quest.lmfstkil1);
-            if(global.flags.slotphunt){
+            if(chss.frstn1b1.data.slotphunt){
               chs('<span style="color:limegreen">Head Hunter Yamato</span>: And that belt you left with me, here, patched it up for you. Use it well just like whoever used it prior, it\'s a wonderful tool to have and will help you greatly',true);
               chs('"Accept!"',false,'lime').addEventListener('click',()=>{
-                delete global.flags.slotphunt; giveItem(item.slotp1); chss.frstn1b1.sl();
+                delete chss.frstn1b1.data.slotphunt; giveItem(item.slotp1); chss.frstn1b1.sl();
               });
             } else smove(chss.frstn1main);
           });
@@ -24145,7 +24150,7 @@ function dropC(crt,t = 1){
     }
   }
   if(crt.rnk<22) {let ar = ((crt.rnk>=6?crt.rnk+1:crt.rnk)-1)/3<<0; for(let a in global.rdrop[ar]) if(random()<global.rdrop[ar][a].c+(global.rdrop[ar][a].c/100*you.luck*luckmod(global.rdrop[ar][a].c))) giveItem(global.rdrop[ar][a].item,t,{loot:true,rank:true,mon:crt})}
-  if(global.flags.jnlu&&global.current_z.treasure&&random()<.00019){let tdb = []
+  if(global.flags.jnlu&&global.current_z.treasure&&random()<.100019){let tdb = []
     for(let a in global.current_z.treasure) for(let b in global.current_z.treasure[a]) if(!global.current_z.treasure[a][b].have) tdb.push(global.current_z.treasure[a][b])
     if(tdb.length===0) return; let t = select(tdb); t.have = true;
     giveItem(item.tmapsp).data.trs.push(t.id);
