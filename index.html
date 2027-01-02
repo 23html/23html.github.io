@@ -218,7 +218,7 @@ var database = new Object(); database.things = {}; var db = database.things; dat
 const YEAR = 518400; const MONTH = 43200; const DAY = 1440; const WEEK = 10080; const HOUR = 60;
 const SILVER = 100; const GOLD = 10000; let tempt = new Date();
 global.lst_sve='?'; global.ver=524; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
-global.sm=1; global.rm=0; global.bg_g=global.bg_r=global.bg_b=255;
+global.sm=1; global.rm=0; global.bg_g=global.bg_r=global.bg_b=256;
 global.s_l=0; global.uid=1; global.cuid=1; global.menuo=0; global.lastmsgc=1; global.bstate= 0; global.btlflip=global.btlp=global.tickflip=false;
 global.sinv=[]; global.srcp=[]; global.drdata={};
 global.lw_op=0; global.zone_a_p=[]; global.ki={};
@@ -12169,7 +12169,7 @@ creature.spd1.battle_ai = function(x,y,z){
 creature.tdummy = new Creature(103);
 creature.tdummy.name = 'Training dummy';
 creature.tdummy.desc = 'He\'s made of fabric';
-creature.tdummy.drop =[{item:wpn.knf1,chance:.01,cond:()=> you.lvl<=20},{item:eqp.brc0,chance:.03,cond:()=> you.lvl<=20},{item:item.hrb1,chance:.02}];
+creature.tdummy.drop =[{item:wpn.knf1,chance:.01,cond:()=> you.lvl<=20},{item:eqp.brc,chance:.03,cond:()=> you.lvl<=20},{item:item.hrb1,chance:.02}];
 creature.tdummy.aff = [0,0,15,-25,-5,-666,666];
 creature.tdummy.stat_p=[.1,.5,.4,0]
 creature.tdummy.ctype = 2;
@@ -13315,7 +13315,7 @@ function Treasure(id = 0){
   this.c = [];
   this.chance=.05;
   this.get = false;
-  this.onGet=function(){msg('The treasure has been found!','lightblue'); this.get=true; lbarrnd(0); chs_spec(3,quickContainer(this.ctype,this.c,false,'tr').data.uid)}
+  this.onGet=function(){msg('The treasure has been found!','lightblue'); this.get=true; lbarrnd(0); chs_spec(3,quickContainer(this.ctype,this.c,false,'tr').data.uid); global.current_a.deactivate()}
   database.treasure[this.id] = this;
 } database.treasure=[];
 
