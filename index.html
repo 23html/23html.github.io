@@ -18821,7 +18821,7 @@ function unequip(w,flags = {}){if(!w.data||!w.data.uid) return;
   if(w.agl) you.agla-=w.agl; if(w.int) you.inta-=w.int; if(w.spd) you.spda-=w.spd;
   let ldm = dom['d7_slot_'+w.slot]; ldm.innerHTML = global.text.sslot[w.slot-1]; ldm.removeAttribute('style'); ldm.style.color='grey';
   if(global.dscr.did==10)global.dscr.style.display='none';
-  if(w.slot===1) {you.eqp[0] = eqp.dummyun; you.eqp[0].cls[2]=you.lvl/5<<0;you.eqp[0].aff[0]=you.lvl/8<<0;you.eqp[0].ctype=2}
+  if(w.slot===1) {you.eqp[0] = eqp.dummyun; you.eqp[0].cls[2]=you.lvl/4<<0;you.eqp[0].aff[0]=you.lvl/5<<0;you.eqp[0].ctype=2}
   if(!flags.save) {you.stat_r(); update_d(); rsort(global.rm)}; if(dom.abtme)dom.abtme._update();if(w._clear_e) w._clear_e();
 }
 
