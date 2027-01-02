@@ -217,7 +217,7 @@ var res = new Object();
 var database = new Object(); database.things = {}; var db = database.things; database.mobs = {}; database.c = {}; database.bestiary = {};
 const YEAR = 518400; const MONTH = 43200; const DAY = 1440; const WEEK = 10080; const HOUR = 60;
 const SILVER = 100; const GOLD = 10000; let tempt = new Date();
-global.lst_sve='?'; global.ver=545; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
+global.lst_sve='?'; global.ver=546; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
 global.sm=1; global.rm=0; global.bg_g=global.bg_r=global.bg_b=256;
 global.s_l=0; global.uid=1; global.cuid=1; global.menuo=0; global.lastmsgc=1; global.bstate= 0; global.btlflip=global.btlp=global.tickflip=false;
 global.sinv=[]; global.srcp=[]; global.drdata={};
@@ -20155,8 +20155,8 @@ function smove(where,lv,data){//1 close distance(no exp) //2 can stumble //4 ign
         chs('Hold on, there is something important you should retrieve........ Ah, here it is! It\'s the storage ring you\'ve been keeping in your backpack all this time. Obviously you can\'t fit all your things in this backpack alone, but it conceals the fact that you have this ring. You will need it on your finger if you wish to carry large heavy things',true);
         chs('"Let\'s equip it"',false).addEventListener('click',function(){msg('You put on your <span style="color:coral">'+item.strg1.name+'</span>','cyan',item.strg1);  you.mods.stg=[3063,3064]; global.flags.gotring=true; reenter()});
       } else {
-        let con; for(let a in containers) if(containers[a].data.uid===global.current_l.data.loot) {con=containers[a]; break}
-        chs_spec(3,con.data.uid);
+        let con; for(let a in containers) if(containers[a].data.misc.lootid===global.current_l.id) {con=containers[a]; break}
+        if(!con) {delete global.current_l.data.loot} else chs_spec(3,con.data.uid);
       }
     }); k.parentElement.insertBefore(k,k.parentElement.children[0]);
   }
@@ -20172,11 +20172,11 @@ function reenter(){smove(global.current_l,1)}
 
 function dropLoot(c){
   if(!global.current_l.data.loot){
-    let con = addContainer('ground',container.ground); global.current_l.data.loot=con.data.uid
-    con.removable = false; con.restrict = function(x){return false};
+    let con = addContainer('ground',container.ground); global.current_l.data.loot=true
+    con.removable = false; con.restrict = function(x){return false}; con.data.misc.lootid = global.current_l.id;
     for(let a in c) addToContainer(con,c[a].item,c[a].amount,c[a].data||null,c[a].dp||null)
   } else {
-    let con; for(let a in containers) if(containers[a].data.uid===global.current_l.data.loot) {con=containers[a]; break}
+    let con; for(let a in containers) if(containers[a].data.misc.lotid===global.current_l.id) {con=containers[a]; break}
     for(let a in c){
       let scann = false; for(let b in con.c) if(con.c[b].item.id==c[a].item.id){scann = con.c[b]; break}
       if(scann) scann.am+=c[a].amount; else addToContainer(con,c[a].item,c[a].amount,c[a].data||null,c[a].dp||null)
