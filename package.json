@@ -1,0 +1,18 @@
+{
+  "name": "proto23-mod",
+  "private": true,
+  "version": "22.0.0",
+  "description": "Local mod for the proto23 idle RPG. mod.js is the whole deliverable; index.html is stock except for one appended script tag.",
+  "type": "module",
+  "scripts": {
+    "serve": "http-server -p 8080 -s .",
+    "test": "./tests/run.sh",
+    "check": "node --check mod.js && node tools/build-userscript.mjs --check && echo 'mod.js parses, userscript current'",
+    "build:userscript": "node tools/build-userscript.mjs",
+    "check:author": "./tests/authorfiles.sh"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1",
+    "playwright": "^1.48.0"
+  }
+}

@@ -1,0 +1,862 @@
+<html>
+<meta charset="UTF-8"/>
+<head>
+<title>proto23 mod &mdash; changelog</title>
+<style>
+@supports (-moz-appearance:none) {html{line-height:.88em}}
+/* The game's own changelog sets no colours, so a browser in dark mode renders
+   it white-on-black and its palette (blue dates, black-backed headers) becomes
+   unreadable. Pinned here so this file does not inherit the same problem. */
+body{background:#fff;color:#000;font-family:MS Gothic;font-size:.9em}
+a{color:#0645ad}
+</style>
+</head>
+<body>
+PROTO23 MOD &mdash; CHANGELOG<br>
+<span style="color:grey">Changes made by the local <code>mod.js</code>. None of this is the work of the
+game's author &mdash; the game's own changelog is <a href="changelog.html">here</a>.<br>
+Remove the <code>&lt;script src="mod.js"&gt;</code> line from index.html and none of it applies.</span><br>
+<br>
+
+<span style="color:gold;background-color:black">----MOD 4.7 (a pill for the wall):</span><br>
+<span style="color:blue">[2026/10/07]</span><br>
+<b>Stuck at a realm 6-10 wall without the pill? The instructor keeps one back.</b> The dojo's pills for those realms are<br>
+&nbsp;&nbsp;paid at character levels (45, 60, 75, 90, 105), while the walls are Circulate Qi levels, so a wall could come<br>
+&nbsp;&nbsp;before the level that pays for it. "A pill for the wall" on the dojo screen gives that realm's pill once; the level<br>
+&nbsp;&nbsp;reward for the same realm then skips its pill<br>
+<br>
+
+<span style="color:gold;background-color:black">----MOD 4.7 (creature gear):</span><br>
+<span style="color:blue">[2026/10/07]</span><br>
+<b>Creatures no longer share one weapon.</b> In the game every creature held the same object, and the affinities the author<br>
+&nbsp;&nbsp;wrote for 16 of them were all written onto it, so each creature carried whichever was written last. Your bare fists<br>
+&nbsp;&nbsp;were that same object too, so your level raised physical and blunt creatures' damage. Each creature now has its own<br>
+&nbsp;&nbsp;gear with the values he wrote for it, and your fists are your own<br>
+<br>
+
+<span style="color:gold;background-color:black">----MOD 4.7 (dishes, a screen fix):</span><br>
+<span style="color:blue">[2026/10/07]</span><br>
+<b>Fifteen dishes nothing could teach are now taught by Cooking.</b> Bacon and Eggs, Morning Set, Lunch Set, Onion Rings,<br>
+&nbsp;&nbsp;Cooked Fish, Batter Fried Fish, Fried Nori, Steamed Bun, Hippo Cookie, Steak, Cinnamon Bun, Broth, Egg Soup, Creamy<br>
+&nbsp;&nbsp;Chowder and Mushroom Soup were in the game and unreachable. You work each out at a Cooking level from 6 to 44, simplest<br>
+&nbsp;&nbsp;first. Trinity, Star Shell and Grand Gelatin (his late accessories) are still unteachable<br>
+<b>The gate's two locked-door hints no longer wrap</b> over the line below them; the full sentence is in the tooltip<br>
+&nbsp;&nbsp;<span style="color:grey">Tooling, not gameplay: a check that draws every mod screen with a capped character and a very long name; the<br>
+&nbsp;&nbsp;step from the author's last area to the Hollow is now held winnable with margin</span><br>
+<br>
+
+<span style="color:gold;background-color:black">----MOD 4.7 (background tabs):</span><br>
+<span style="color:blue">[2026/10/07]</span><br>
+<b>A game left in a background tab catches up.</b> Browsers slow a hidden tab's timers to about once a minute, so the<br>
+&nbsp;&nbsp;game nearly stopped while you were away. When it next runs, the mod replays the missed time, up to an hour: the<br>
+&nbsp;&nbsp;clock, restocks and weather, and the seconds of the action you were doing. Fights are never replayed, so being<br>
+&nbsp;&nbsp;away cannot kill you. <code>setCatchUp(seconds)</code> changes the cap, 0 turns it off; it travels with your save<br>
+<br>
+
+<span style="color:gold;background-color:black">----MOD 4.7 (wiki search):</span><br>
+<span style="color:blue">[2026/10/07]</span><br>
+<b>The wiki search covers every page.</b> The page list shows how many entries match on each page, dims the ones with none,<br>
+&nbsp;&nbsp;and Enter jumps to the first page that has a match<br>
+&nbsp;&nbsp;<span style="color:grey">Tooling, not gameplay: package-lock.json is now committed (it was ignored, so every GitHub run failed at install)</span><br>
+<br>
+
+<span style="color:gold;background-color:black">----MOD 4.7 (pills and hosting):</span><br>
+<span style="color:blue">[2026/09/30]</span><br>
+<b>The Pill Tower stocks the top realm pills sooner.</b> A day is 24 real minutes and the Tower restocks every three, so<br>
+&nbsp;&nbsp;realm 10's pill at 6% took about twenty hours on average. Realms 8, 9 and 10 now stock at 26%, 20% and 15%: about<br>
+&nbsp;&nbsp;4.6, 6 and 8 hours, rising with the realm<br>
+&nbsp;&nbsp;<span style="color:grey">Tooling, not gameplay: instructions in the README for playing from the fork's own GitHub Pages site, and a<br>
+&nbsp;&nbsp;<code>.nojekyll</code> file so Pages serves the files as they are; a check that every Tower pill is in stock within 8 hours</span><br>
+<br>
+
+<span style="color:gold;background-color:black">----MOD 4.7 (small):</span><br>
+<span style="color:blue">[2026/09/30]</span><br>
+<b>Skill rarity has a grade marker.</b> A small number after a skill's name (2 to 10) gives its rarity rank, so it reads<br>
+&nbsp;&nbsp;without colour. Rank 1 shows nothing<br>
+&nbsp;&nbsp;<span style="color:grey">Tooling, not gameplay: GitHub caches the downloaded test browsers between runs; a check for the marker</span><br>
+<br>
+
+<span style="color:gold;background-color:black">----MOD 4.7 (housekeeping):</span><br>
+<span style="color:blue">[2026/09/29]</span><br>
+<b>Switching save slots cannot pull in another slot's settings.</b> A browser now takes settings from a save once, on<br>
+&nbsp;&nbsp;its first load; a later load (a slot switch) leaves the browser's own settings alone<br>
+&nbsp;&nbsp;<span style="color:grey">Tooling, not gameplay: a check that the docs' stated numbers (sections, scripts, version, suite time) match the<br>
+&nbsp;&nbsp;source; the tests now run on Firefox in GitHub too; the docs' script count is 42<br>
+&nbsp;&nbsp;(the suite takes about 75 seconds)</span><br>
+<br>
+
+<span style="color:gold;background-color:black">----MOD 4.7:</span><br>
+<span style="color:blue">[2026/09/28]</span><br>
+<b>The Qi Settling Pill costs what failing cost.</b> Qi Deviation now lasts as long as the seclusion you skipped &mdash;<br>
+&nbsp;&nbsp;up to 91 in-game days at the top &mdash; and a flat 5,200 made it ten minutes of late-game coin. It now costs the<br>
+&nbsp;&nbsp;breakthrough pill of the realm you failed at, never less than before<br>
+<b>The rank line shows the wall</b>: at a bottleneck it reads, for example, "½ step to Nascent Soul &gt;&gt; 40/104" &mdash; the<br>
+&nbsp;&nbsp;insight you have against what it asks for<br>
+<b>Your settings travel with your save.</b> A browser with no settings of its own takes pacing, fights, number format,<br>
+&nbsp;&nbsp;speed and the rest from the save, so moving to a new browser or device brings them. One that has its own keeps them<br>
+<b>After an update the log says so</b>, once, with the changelog a click away<br>
+<b>On Safari, a reminder to download a backup</b>, at most once a day and not after you have downloaded one. Safari can<br>
+&nbsp;&nbsp;clear a site's saved data after a week unvisited, backups included<br>
+<b>The userscript says so in the game</b> when the author's game is a version the mod was not tested on<br>
+<b>Near-death insight, explained</b>: the wiki says where fights you nearly lost actually happen. On Original fights his<br>
+&nbsp;&nbsp;areas are no threat once you reach them; the three past the golem arena and the rank duels bring you there within a<br>
+&nbsp;&nbsp;few fights. No wall needs it &mdash; each can be met by sitting alone<br>
+<b>Small visuals</b>: the mod's number boxes lose the spinner arrows that sat on their digits in Safari, and the wiki uses a<br>
+&nbsp;&nbsp;proper monospace font where the game's is missing, so tables wrap the same everywhere. The old pacing preset is<br>
+&nbsp;&nbsp;labelled legacy: it is kept exactly as it was, and its prices come cheap<br>
+&nbsp;&nbsp;<span style="color:grey">Tooling: every tooltip in the game (1,367 of them) is rendered and read in a new check, so a description<br>
+&nbsp;&nbsp;that shows code fails the suite; the spirit pills and the Root Cleansing Pill are priced against income too; and the<br>
+&nbsp;&nbsp;tests wait for the game to tick instead of a flat 4.5 seconds &mdash; the whole suite is about 75 seconds. 40 checks.</span><br>
+<br>
+<span style="color:gold;background-color:black">----MOD 4.6:</span><br>
+<span style="color:blue">[2026/09/28]</span><br>
+<b>Fights as the author wrote them.</b> A new <i>Fights</i> setting, and <i>Original</i> is the default: every area the author<br>
+&nbsp;&nbsp;made has his creatures exactly as he made them &mdash; his level ranges, his HP, his exp &mdash; so you out-grow<br>
+&nbsp;&nbsp;them the way you do in his game. The forest goes back to a swing or two a kill<br>
+&nbsp;&nbsp;The mod's own areas (the three past the golem arena, and the rank duels) are still sized to you, since<br>
+&nbsp;&nbsp;there is no original of them. <i>Scaled</i> is the old behaviour everywhere, and the <i>Mod before 4.2</i> preset picks it<br>
+&nbsp;&nbsp;Raw Meat is back to the author's 6% on Original: the raise to 18% only made up for the mod's longer fights<br>
+&nbsp;&nbsp;<span style="color:grey">Checked against the author's own page: all 70 spawns in his areas come out stat for stat the same, and<br>
+&nbsp;&nbsp;every step of his route past the tutorial is winnable at the point you first reach it.</span><br>
+<b>Breakthrough walls sized to the climb.</b> Realms 3 to 10 take days to months of Circulate Qi on the current skill<br>
+&nbsp;&nbsp;curve, but the insight they asked for (5 to 19) and the fifteen minutes of seclusion were sized for when<br>
+&nbsp;&nbsp;they took minutes, and meditating on the way up paid for every wall long before you reached it<br>
+&nbsp;&nbsp;Now a wall asks for about 5% of the climb to it, and meditating only earns insight while you are at one.<br>
+&nbsp;&nbsp;Realm 3's wall is 60 insight, about 1.4 hours in seclusion; realm 10's is 1,580, about 37 hours<br>
+&nbsp;&nbsp;Full consolidation takes as long as seclusion takes to earn that insight, so sitting it out finishes both,<br>
+&nbsp;&nbsp;and failing in the open leaves you deviated for as long as the seclusion you skipped. The wiki's cultivation<br>
+&nbsp;&nbsp;page has the table. Realms 1 and 2 are as they were<br>
+<b>The Pill Tower's top pills cost what you can earn.</b> Realm 8, 9 and 10 were 900K, 2.4M and 7M, priced when<br>
+&nbsp;&nbsp;enemies dropped coin. With the original's no coin drop, they are 540K, 560K and 6.5M<br>
+&nbsp;&nbsp;<span style="color:grey">Measured: the best income at every stage, from fighting in each area and gathering at each node, against<br>
+&nbsp;&nbsp;every price the ladder requires. The rule is that none costs more than 10% of the climb it gates. The<br>
+&nbsp;&nbsp;Herbalist's pills and the Jade Slips already passed; all hundred slips come to about 4% of what the game<br>
+&nbsp;&nbsp;pays after the Slip Archive opens.</span><br>
+<b>Play it on the author's hosted game</b>, with no local copy: userscript/proto23-mod.user.js, for Tampermonkey or<br>
+&nbsp;&nbsp;Violentmonkey. It runs the whole mod on https://23html.github.io/, and your save there is backed up before the<br>
+&nbsp;&nbsp;mod first touches it<br>
+&nbsp;&nbsp;<span style="color:grey">Tooling, not gameplay: the tests run on GitHub for every push and pull request; a check that the author's<br>
+&nbsp;&nbsp;two files are still his (his changelog byte for byte, index.html his plus the one script tag); and the test<br>
+&nbsp;&nbsp;runner reports seconds per script. allareas, listed as the slow one, now takes about seven seconds, so it<br>
+&nbsp;&nbsp;was left as it is. New checks: fights.mjs and userscript.mjs; econ.mjs is now a real check rather than a<br>
+&nbsp;&nbsp;printout. 38 in all.</span><br>
+<b>Safari.</b> The skill list no longer wraps each exp bar onto a second line (Safari's scrollbar left the<br>
+&nbsp;&nbsp;row a few pixels short, which also made the list scroll sideways); the mod's dropdowns in settings match<br>
+&nbsp;&nbsp;the panel instead of showing as grey system buttons; and clicking a section header no longer selects its text<br>
+<b>The realm tooltip</b> on the rank line showed a page of program code instead of your realm, root, insight and<br>
+&nbsp;&nbsp;breakthrough odds. It shows those now<br>
+<b>The skill list does far less work</b> while it is open: it only redraws what changed each second, rather than<br>
+&nbsp;&nbsp;every line &mdash; about ten times cheaper, in every browser<br>
+&nbsp;&nbsp;<span style="color:grey">Tooling: every check can now run on WebKit, the engine Safari is built on, and GitHub runs them on<br>
+&nbsp;&nbsp;both. The Safari problems above were invisible in Chrome's test browser, which has no scrollbar width.<br>
+&nbsp;&nbsp;On Safari, download a backup now and then: it can clear a site's saved data after a week unvisited.</span><br>
+<br>
+<span style="color:gold;background-color:black">----MOD 4.5:</span><br>
+<span style="color:blue">[2026/09/28]</span><br>
+<b>Three bugs in the author's own code, fixed.</b><br>
+&nbsp;&nbsp;<b>Death made dying worse the more you levelled it.</b> You kept 55% of your energy at level 0, none at<br>
+&nbsp;&nbsp;level 10, and went into NEGATIVE energy from level 11 &mdash; the opposite of what the skill says. It now<br>
+&nbsp;&nbsp;keeps 55% at level 0, exactly as before, rising to 78% at 10 and 96% at 110<br>
+&nbsp;&nbsp;<b>Shield Mastery could turn your defence into extra damage.</b> At high levels one bracket in the enemy's<br>
+&nbsp;&nbsp;damage went below zero and your defence was added to the hit instead of taken off it. That bracket<br>
+&nbsp;&nbsp;now stops at zero. Nothing changes where it was already fine<br>
+&nbsp;&nbsp;<b>Luck never touched your crit chance.</b> The author wrote a luck multiplier and then declared it where<br>
+&nbsp;&nbsp;the crit roll could not see it. It works now, up to a 50% crit chance from luck<br>
+&nbsp;&nbsp;<span style="color:grey">Why the cap: the mod's perks grant far more luck than the author's game ever did, and through his<br>
+&nbsp;&nbsp;formula a capped-out character would crit on every swing. Enemies are sized with it included.</span><br>
+<b>Breakthrough history</b> on the What next page: your last attempts, their odds, and how each ended<br>
+<b>Backups: once a day as well</b>, in their own place so they cannot push out an update's backup; and any<br>
+&nbsp;&nbsp;backup can be <b>downloaded as a file</b> and loaded back, so a save survives clearing the browser<br>
+<b>Shop prices read</b>: the mod's own stock (pills to seven million) follows your number format. The base<br>
+&nbsp;&nbsp;game's prices, all under 10,000, are untouched<br>
+&nbsp;&nbsp;<span style="color:grey">Tooling: tests for the cultivation road (every rule, which until now had only been checked by hand),<br>
+&nbsp;&nbsp;for the three fixes, and a balance baseline &mdash; the numbers that define the balance are kept in<br>
+&nbsp;&nbsp;tests/baselines/balance.json, so any change to them shows as a diff. 36 checks, all passing.</span><br>
+<br>
+<span style="color:gold;background-color:black">----MOD 4.4:</span><br>
+<span style="color:blue">[2026/09/27]</span><br>
+<b>Your saves are backed up before a new version of the mod loads.</b> Every slot, copied before the game<br>
+&nbsp;&nbsp;has even read its save. Three are kept. The saves panel lists them, restores one, or backs up on demand<br>
+&nbsp;&nbsp;<span style="color:grey">It is the very first thing the mod does when it loads, and depends on nothing after it: an<br>
+&nbsp;&nbsp;update that breaks is exactly when you want the backup, and a broken section stops everything<br>
+&nbsp;&nbsp;below it while the game goes on loading and autosaving. Restoring puts every slot back, and backs<br>
+&nbsp;&nbsp;up what you had first, so it can be undone. It restores your saves, not the mod's code.</span><br>
+<b>A Pacing setting</b>: <i>Original</i>, the default since 4.2, or <i>Mod before 4.2</i> &mdash; skills much faster early,<br>
+&nbsp;&nbsp;skill exp 2x and a 15% coin drop, exactly as the mod played before. Level 110 is the same distance<br>
+&nbsp;&nbsp;away in both, and fights are the same. Change one of those boxes yourself and it reads <i>Custom</i><br>
+&nbsp;&nbsp;<span style="color:grey">New checks: tests/backups.mjs and tests/pacing.mjs. The backup check caught a real bug before it<br>
+&nbsp;&nbsp;shipped: when there was no room, it cleared every older backup to make space and then lost them<br>
+&nbsp;&nbsp;anyway when the copy still did not fit. It now frees only the one it is replacing.</span><br>
+<br>
+<span style="color:gold;background-color:black">----MOD 4.3:</span><br>
+<span style="color:blue">[2026/09/27]</span><br>
+<b>Documentation, not gameplay: the notes and READMEs brought up to date.</b><br>
+&nbsp;&nbsp;MOD-NOTES.md opens with an overview of the mod as it stands at 4.3, and gains the missing<br>
+&nbsp;&nbsp;chapters for 4.0 to 4.3. Older passages that later versions changed now carry a dated note<br>
+&nbsp;&nbsp;beside them rather than being rewritten, since the reasoning is the point of that file<br>
+&nbsp;&nbsp;<span style="color:grey">Two corrections along the way: the notes gave the top realm as "Ascendant" (it is Tribulation<br>
+&nbsp;&nbsp;Transcendence), and the README listed seven realms, Mortal through Ascendant (there are ten above<br>
+&nbsp;&nbsp;Mortal). Both READMEs now describe 43 sections, 31 test scripts and 3,720 matchups.</span><br>
+&nbsp;&nbsp;<span style="color:grey">Repository: the checkout's remotes were renamed &mdash; origin is the fork, upstream is the author's<br>
+&nbsp;&nbsp;game &mdash; so the author's-changelog check is now against upstream/main.</span><br>
+<b>modHelp() lists every console command</b> &mdash; fifty-four, grouped by purpose. It listed six, from the first<br>
+&nbsp;&nbsp;version, and said skill exp resets on reload, which stopped being true when the settings box<br>
+&nbsp;&nbsp;began persisting it. A check now fails if a new command is left out of it<br>
+&nbsp;&nbsp;<span style="color:grey">Housekeeping: the code comments in sections 38 and 39, and two lines of the 4.0 entry below,<br>
+&nbsp;&nbsp;quoted Wuxiaworld's glossary at length. They paraphrase and cite it now. CLAUDE.md brought up to<br>
+&nbsp;&nbsp;date as well: the remotes, five actions, the dead wrappers now removed, and current counts.</span><br>
+<br>
+<span style="color:blue">[2026/09/26]</span><br>
+<b>Your realm is on the main screen, and it is the breakthrough button.</b><br>
+&nbsp;&nbsp;The rank line now reads "rank: 135T &middot; Core Formation 5/9". At a bottleneck it says "&frac12; step to<br>
+&nbsp;&nbsp;Nascent Soul &gt;&gt;" and clicking it breaks through, with the same checks, odds and tribulation as ever.<br>
+&nbsp;&nbsp;Its tooltip shows your root, your insight, whether you hold the pill, your odds, and whether<br>
+&nbsp;&nbsp;you are sheltered in seclusion<br>
+&nbsp;&nbsp;<span style="color:grey">The player panel is a fixed-height box and already full, so this shares the rank line rather<br>
+&nbsp;&nbsp;than adding one. Plain text only: a &#9650; and a &#9888; each made the panel taller, measured.</span><br>
+<b>A What next page in the wiki</b>, right after Start here. It reads your save and says what is ready<br>
+&nbsp;&nbsp;now, what you are working on, and what opens the rest: story cap, cultivation, locked actions,<br>
+&nbsp;&nbsp;the dojo, the late areas, the rank ladder, crafting, convergence, and odd jobs<br>
+<b>Rarity reads as a word, not only a colour.</b> The skill tooltip names it. The skill panel sorts by rarity<br>
+&nbsp;&nbsp;and can show only one rarity and above<br>
+<b>The Damp cellar is finally somewhere.</b> It is the author's area, but it had no spawn weights (nothing could<br>
+&nbsp;&nbsp;appear), no way in, and an exit into two screens that were never written. It is Notice #1 on the<br>
+&nbsp;&nbsp;Message Board now, once the dojo has taught you to fight. The first clear pays<br>
+<b>Four unfinished titles finished:</b> Second-Rate and First-Rate Shopper at 5,000 and 10,000 purchases (the<br>
+&nbsp;&nbsp;author's own numbers, commented out in his code), and Peasant and Merchant at 10 and 100 gold<br>
+&nbsp;&nbsp;<span style="color:grey">The fifth, named "null", is left alone: nothing says what it was for.</span><br>
+<b>Fixed: the skill list rebuilt itself every second, forever,</b> once it had grown with the panel open: every<br>
+&nbsp;&nbsp;row, every second, until you closed it. It redraws once per change now, and notices a skill leaving<br>
+<b>Rank duels have more headroom</b> (1.25 to 1.4). The top challengers hit about 12% softer<br>
+<b>Every enemy has been checked against a fully merged character too</b>, 3,720 fights in all, and all are winnable<br>
+&nbsp;&nbsp;<span style="color:grey">Housekeeping: three unused copies of the stat-refresh code removed. Tutorial fight 1 was on the list<br>
+&nbsp;&nbsp;as a fight you could lose; that is only true of the original's numbers, and here it was already<br>
+&nbsp;&nbsp;winnable (8 swings to win, 23 to lose), so nothing changed. New check: tests/polish.mjs.</span><br>
+<br>
+<span style="color:gold;background-color:black">----MOD 4.2:</span><br>
+<span style="color:blue">[2026/09/26]</span><br>
+<b>Measured against the original game, and brought back in line with it.</b><br>
+&nbsp;&nbsp;<span style="color:grey">A new check (tests/vanilla.mjs) loads the game twice, once with this mod blocked, which is<br>
+&nbsp;&nbsp;the author's game exactly, and runs the same measurements on both.</span><br>
+&nbsp;&nbsp;<b>Skills cost exactly what the original charges, for the first ten levels.</b> The mod's old curve<br>
+&nbsp;&nbsp;was 12x faster than the author's at level 5 and 364x faster at level 10, which is exactly the<br>
+&nbsp;&nbsp;range he designed: all 22 of his perk ladders end between level 1 and 15. From level 10 it<br>
+&nbsp;&nbsp;rises about 3% a level, at a rate worked out so level 110 is exactly as far away as it was<br>
+&nbsp;&nbsp;<span style="color:grey">Why not match him to 15, his last perk? His level 15 alone costs 823,099 xp, and ninety-five<br>
+&nbsp;&nbsp;more levels even at that flat price is two and a half times the whole budget.</span><br>
+&nbsp;&nbsp;<b>Skill exp is 1x and enemy coin drops are off</b>, the original's values. Both were raised by this<br>
+&nbsp;&nbsp;mod (2x, 15%). The coin drop is the author's own mechanism, switched on only by the Coin Ring<br>
+&nbsp;&nbsp;and the Ring of Greed; at 15% under them those two rings were worthless. Both settings<br>
+&nbsp;&nbsp;boxes still work, and anything you set there yourself still wins<br>
+&nbsp;&nbsp;<b>Fixed: the six elemental masteries were stuck on the original's curve.</b> The mod installed its<br>
+&nbsp;&nbsp;curve before they existed, so level 20 cost 7,474,050 xp instead of 375 and their perks to<br>
+&nbsp;&nbsp;110 could not be reached<br>
+&nbsp;&nbsp;<b>Fixed: about one spawn in twenty came out much weaker than intended.</b> Enemy strength is set by<br>
+&nbsp;&nbsp;sampling 32 of your swings, and when none of them crit the crits were not averaged badly, they<br>
+&nbsp;&nbsp;were left out entirely, and they are 30% of your damage. Those spawns were ~20% short. Now<br>
+&nbsp;&nbsp;98% of spawns land within 4% of their intended fight length<br>
+&nbsp;&nbsp;<span style="color:grey">The same bug in the balance tests is also why they sometimes failed on a rank duel and<br>
+&nbsp;&nbsp;passed on a re-run: 0.15% of the time they read a fight 40% longer than it was.</span><br>
+&nbsp;&nbsp;<b>Not matched, on purpose: fight length.</b> At equal progression the original's early fights take<br>
+&nbsp;&nbsp;one or two swings and almost never hurt you, because you out-level its fixed creatures. This<br>
+&nbsp;&nbsp;mod holds every fight near 9 swings and 22 to die. The test prints that gap<br>
+<br>
+<b>Big numbers are readable: Short (4.56M), Scientific (1.23e7) or Myriads (5.6&#x4EBF;).</b><br>
+&nbsp;&nbsp;A Number format row in settings. Stats, health, energy, exp, damage, Power rank and money all use it<br>
+&nbsp;&nbsp;<b>Up to 9,999 every format prints exactly what the original prints.</b> That threshold is the author's.<br>
+&nbsp;&nbsp;His damage log checks for numbers over 9,999 and calls his own compactor, then throws the result<br>
+&nbsp;&nbsp;away, so damage was never compacted. It is now<br>
+&nbsp;&nbsp;<span style="color:grey">Myriads are his notation too: his wallet already counts in 10^8 coins (&#x32E7;) over groups of<br>
+&nbsp;&nbsp;10^4, which is &#x4EBF; and &#x4E07;. "As the original" leaves every number exactly as he draws it.</span><br>
+<br>
+<span style="color:gold;background-color:black">----MOD 4.1:</span><br>
+<span style="color:blue">[2026/09/26]</span><br>
+<b>Skill rarity, and convergence &mdash; fold a whole section into one skill.</b><br>
+&nbsp;&nbsp;<b>Every skill has a rarity now</b>, ten of them from Novice to Transcendent, and the<br>
+&nbsp;&nbsp;skill list paints each row in its colour<br>
+&nbsp;&nbsp;<span style="color:grey">It is the rank of the level you have taken the skill to &mdash; the same thresholds and<br>
+&nbsp;&nbsp;the same ten colours titles use. Derived, not assigned: a hand-picked rarity per skill<br>
+&nbsp;&nbsp;would be a hundred numbers to keep in step with a ladder that moves, and would say<br>
+&nbsp;&nbsp;nothing about your character.</span><br>
+&nbsp;&nbsp;<b>Jade Slips (&#x7389;&#x7B80;)</b> fold a skill into its section. Fold every skill in a section and it<br>
+&nbsp;&nbsp;is one line on your sheet instead of up to twenty-five &mdash; Warfare, Constitution,<br>
+&nbsp;&nbsp;Pathfinding, Livelihood, Workmanship, Fortitude, Attunement, Provision, Maintenance,<br>
+&nbsp;&nbsp;Fellowship<br>
+&nbsp;&nbsp;<b>The Slip Archive</b> is on the dojo lobby, beside Level Advancement. It sells the slips;<br>
+&nbsp;&nbsp;the price rises with every one you have spent, so converging all hundred is a project<br>
+&nbsp;&nbsp;<b>Folding costs you nothing but the slip.</b> A folded skill keeps its level, keeps earning<br>
+&nbsp;&nbsp;exp, keeps every perk and keeps applying every buff it ever applied. It is hidden, not<br>
+&nbsp;&nbsp;removed, which is also why it can be unpicked at any time<br>
+&nbsp;&nbsp;<span style="color:grey">Hiding rather than removing is the whole design. Shortening the skill list breaks three<br>
+&nbsp;&nbsp;things at once: the game's panel only redraws when the list GROWS, so removed rows would<br>
+&nbsp;&nbsp;stay on screen forever; the game pushes a skill back onto the list on its next level-up,<br>
+&nbsp;&nbsp;banner and all, so a fold would undo itself; and the list is saved by id. The mod's<br>
+&nbsp;&nbsp;buffs were always applied from the skills themselves, never from the list &mdash; so "all<br>
+&nbsp;&nbsp;of the buffs" is literally true rather than re-implemented. Measured: every stat after<br>
+&nbsp;&nbsp;folding all hundred is exactly its unfolded value times the convergence bonus.</span><br>
+&nbsp;&nbsp;<b>A converged section is worth x1.03 on every stat</b>, compounding &mdash; x1.34 with all ten.<br>
+&nbsp;&nbsp;A partly folded one pays a share in proportion, so it rewards you as you go<br>
+&nbsp;&nbsp;<b>A Skill handbook in the wiki</b>, beside the skills page: the rarity ladder, which skills<br>
+&nbsp;&nbsp;fold into which, where you stand, and what the slips cost<br>
+&nbsp;&nbsp;<span style="color:grey">New: modConverge(), modRarity(), modFold(section), modUnfold(section).<br>
+&nbsp;&nbsp;tests/convergence.mjs, 43 checks. tests/perkcoverage.mjs no longer grades the ten<br>
+&nbsp;&nbsp;converged skills &mdash; they are never trained, so a perk ladder on them could never be<br>
+&nbsp;&nbsp;climbed, the same reason Renown was already exempt.</span><br>
+<br>
+<span style="color:gold;background-color:black">----MOD 4.0:</span><br>
+<span style="color:blue">[2026/09/25]</span><br>
+<b>The cultivator's road &mdash; the realm ladder finally has a road between its rungs.</b><br>
+&nbsp;&nbsp;<span style="color:grey">Sourced, not invented. Wuxiaworld's "General Glossary of Terms in Wuxia, Xianxia &amp;<br>
+&nbsp;&nbsp;Xuanhuan Novels" is the genre's own reference work and it names every piece below.<br>
+&nbsp;&nbsp;Its entry on bottlenecks was the design brief: breaking one can take new insight, a<br>
+&nbsp;&nbsp;medicinal pill, or harsher training.<br>
+&nbsp;&nbsp;The mod shipped with one of those three. All three are here now.</span><br>
+&nbsp;&nbsp;<b>Spiritual Root (&#x7075;&#x6839;)</b> &mdash; rolled once, when the dojo finishes teaching you to<br>
+&nbsp;&nbsp;fight. Five grades by purity, commonest worst. Never a dead end: the worst costs 15%<br>
+&nbsp;&nbsp;cultivation speed, not access, and a Root Cleansing Pill moves you up a grade<br>
+&nbsp;&nbsp;<b>Nine layers to every realm (&#x5C42;)</b> &mdash; derived from where Qi Circulation sits between<br>
+&nbsp;&nbsp;this realm's threshold and the next, so breaking through lands you at the first layer<br>
+&nbsp;&nbsp;of the new one on its own. You are now "Core Formation, 5th layer (middle stage)", or<br>
+&nbsp;&nbsp;at the Peak of it, or <i>a half step to</i> Nascent Soul &mdash; which is the genre's own name<br>
+&nbsp;&nbsp;for the state this mod has been calling a bottleneck<br>
+&nbsp;&nbsp;<b>Insight (&#x53C2;&#x609F;)</b> &mdash; the half of the price that cannot be bought, from the three<br>
+&nbsp;&nbsp;sources the glossary names and no fourth of our own: meditating, a kill made under<br>
+&nbsp;&nbsp;20% health, and the first time you set foot in an area. Spent whether the attempt<br>
+&nbsp;&nbsp;works or not, because what you spend is understanding<br>
+&nbsp;&nbsp;<b>Closed Door Training (&#x95ED;&#x5173;)</b> &mdash; a fifth action, and the only one that costs you<br>
+&nbsp;&nbsp;something: it holds the action timer, and it refuses to start unless you are actually<br>
+&nbsp;&nbsp;at a wall. Fifteen minutes in it is worth +30% on the attempt<br>
+&nbsp;&nbsp;<span style="color:grey">And it shelters you. The glossary gives seclusion two purposes, breaking a<br>
+&nbsp;&nbsp;bottleneck and not being disturbed at the crucial moment and suffering a backlash<br>
+&nbsp;&nbsp;&mdash; so a breakthrough attempted while you are still sitting in it cannot<br>
+&nbsp;&nbsp;deviate, only fail. Sit and be safe, or push it in the open and risk it.</span><br>
+&nbsp;&nbsp;<b>Qi Deviation (&#x8D70;&#x706B;&#x5165;&#x9B54;)</b> &mdash; failing in the open now leaves your cultivation base<br>
+&nbsp;&nbsp;unstable for half an in-game day: stats at x0.55, body at x0.70, no second attempt<br>
+&nbsp;&nbsp;until it passes. Clears on its own or at once with a Qi Settling Pill. Never kills<br>
+&nbsp;&nbsp;<b>Heavenly Tribulation (&#x5929;&#x52AB;)</b> &mdash; realm 10 was called Tribulation Transcendence and<br>
+&nbsp;&nbsp;there was no tribulation. From realm 8 up, a successful breakthrough is answered by<br>
+&nbsp;&nbsp;lightning: 3, 5 then 7 bolts costing 55/70/85% of your max HP. A gate on walking in<br>
+&nbsp;&nbsp;healthy, anchored to the player like every other number here. Fall and the realm<br>
+&nbsp;&nbsp;does not open<br>
+&nbsp;&nbsp;<b>Impurities (&#x6742;&#x8D28;)</b> &mdash; something black and foul-smelling leaves you on the way up<br>
+&nbsp;&nbsp;<span style="color:grey">New: modRoad() and modRoots() in the console; two pills at the Herbalist; the wiki's<br>
+&nbsp;&nbsp;Cultivation page carries all of it, generated from the live tables as ever.</span><br>
+<br>
+<b>Fixed: a realm's body multiplier did nothing at all.</b><br>
+&nbsp;&nbsp;<span style="color:grey">Found while building the above. Section 28 raised max HP and max energy by ASSIGNING<br>
+&nbsp;&nbsp;you.hpmax and you.satmax &mdash; the exact mistake v3.9 fixed for hpTrack, still sitting<br>
+&nbsp;&nbsp;in the realm code. stat_r recomputes BOTH from their inputs, so both were undone on<br>
+&nbsp;&nbsp;the next call. Measured on a realm-10 character: hpmax 332 after allbuff and 39 after<br>
+&nbsp;&nbsp;one stat_r; satmax 1700, then 200. The x8.5 the top realm advertised lasted one call.</span><br>
+&nbsp;&nbsp;<b>Ten realms of health and energy you were never given, you now have.</b> Both go<br>
+&nbsp;&nbsp;through hpm and satm, which are inputs to stat_r and therefore survive<br>
+&nbsp;&nbsp;<span style="color:grey">Two contributors wanted the same two fields, and two delta-trackers on one field<br>
+&nbsp;&nbsp;cannot work &mdash; each recovers its base by dividing out its own factor and finds the<br>
+&nbsp;&nbsp;other's sitting in it. So nothing writes hpm/satm any more: contributors publish a<br>
+&nbsp;&nbsp;factor to MOD_BODY and one idempotent applier writes the product, one delta flag per<br>
+&nbsp;&nbsp;axis. Verified: survives stat_r, zero drift over 200 calls, Mortal untouched.</span><br>
+<br>
+<span style="color:gold;background-color:black">----MOD 3.9:</span><br>
+<span style="color:blue">[2026/09/23]</span><br>
+<b>Fixed: you never actually had the max HP the game was giving you.</b><br>
+&nbsp;&nbsp;<span style="color:grey">The mod raises max HP with your offence (hpTrack). It did that by ASSIGNING you.hpmax &mdash;<br>
+&nbsp;&nbsp;and stat_r recomputes hpmax from (hp_r + hpa) * hpm * hpe on the very next call, which<br>
+&nbsp;&nbsp;the tick, combat, and allbuff itself all make constantly. Measured on a cap-60<br>
+&nbsp;&nbsp;character: one stat_r() took max HP from 1,492,947 to 72,377. Sampled every 137ms<br>
+&nbsp;&nbsp;across six seconds of play, the low number appeared in all 43 samples.</span><br>
+&nbsp;&nbsp;<b>Enemy damage was sized against the number you never held.</b> MOD_scaleEnemy reads<br>
+&nbsp;&nbsp;you.hpmax in the instant after allbuff, while the assignment still stands, so every<br>
+&nbsp;&nbsp;fight was built for a character with ~18x the health you actually had. Harmless early,<br>
+&nbsp;&nbsp;worst at the cap<br>
+&nbsp;&nbsp;<b>It writes the multiplier now</b>, not the total &mdash; hpm is an input to stat_r, so it<br>
+&nbsp;&nbsp;survives. Max HP holds through 200 consecutive stat_r calls<br>
+&nbsp;&nbsp;<span style="color:grey">hpm is SAVED, so the mod's factor is tracked in global.flags and divided back out<br>
+&nbsp;&nbsp;rather than multiplied in again &mdash; the same pairing the coin-drop rate uses, and the<br>
+&nbsp;&nbsp;same trap you.res once fell into. Verified across six save/load cycles and 20,000<br>
+&nbsp;&nbsp;allbuff calls: zero drift.</span><br>
+&nbsp;&nbsp;<b>Your fights are now as deadly as they were always meant to be</b>, which is to say<br>
+&nbsp;&nbsp;roughly eighteen times less so than they have been<br>
+<b>Two corrections found by the tests, not by reading:</b><br>
+&nbsp;&nbsp;the recovered base needed flooring at 1 &mdash; anything resetting hpm without clearing the<br>
+&nbsp;&nbsp;flag recovered 1/18.86 instead, and allareas immediately reported the player at 12 max<br>
+&nbsp;&nbsp;HP with six rank duels flipped to kill &gt; die; and Math.ceil rather than Math.round, to<br>
+&nbsp;&nbsp;agree with stat_r to the unit<br>
+<b>Also: tests/run.sh now serves with -c-1.</b> Without it http-server sends max-age=3600 and<br>
+&nbsp;&nbsp;a browser can be handed a mod.js from before the edit being tested &mdash; which showed up<br>
+&nbsp;&nbsp;once during this work as an allareas failure that would not reproduce standalone.<br>
+&nbsp;&nbsp;<span style="color:grey">A flaky safety net is worse than a failing one.</span><br>
+<b>Tests.</b> tests/targets.mjs gains 5 checks &mdash; max HP survives one stat_r and two hundred,<br>
+&nbsp;&nbsp;the factor lives in global.flags rather than being written as a total, hpm never drops<br>
+&nbsp;&nbsp;below the game's own value whatever resets it, and 5,000 allbuff calls do not compound<br>
+&nbsp;&nbsp;it. Verified they fail against the old behaviour<br>
+&nbsp;&nbsp;<span style="color:grey">All 2,790 allareas matchups still pass &mdash; they were measuring the right number all<br>
+&nbsp;&nbsp;along. It was play that had the wrong one.</span><br>
+<br>
+<span style="color:gold;background-color:black">----MOD 3.8:</span><br>
+<span style="color:blue">[2026/09/23]</span><br>
+<b>Tooling, not gameplay: the balance numbers now come with error bars.</b><br>
+&nbsp;&nbsp;<span style="color:grey">Every balance figure in the suite is a sample mean of something heavy-tailed &mdash; crit rate<br>
+&nbsp;&nbsp;reaches 33% and a crit is ~8x a normal swing. Until now the scripts reported point<br>
+&nbsp;&nbsp;estimates: fightsmoke medians nine duels, allareas prints one number per matchup, and<br>
+&nbsp;&nbsp;nothing said how much of a gap between measurement and target was real.</span><br>
+&nbsp;&nbsp;<b>tests/lib/stats.mjs</b> &mdash; the first shared code in tests/. Confidence intervals on<br>
+&nbsp;&nbsp;Student's t (z at n=9 is 15% too narrow, and fightsmoke fights nine times), plus a<br>
+&nbsp;&nbsp;practical-equivalence check that fails two ways &mdash; real drift, or an interval too wide<br>
+&nbsp;&nbsp;to conclude anything &mdash; and says which<br>
+&nbsp;&nbsp;<b>fightsmoke now prints a CI beside the median.</b> Immediately useful: The Long Vigil's<br>
+&nbsp;&nbsp;median of 2 swings carries an interval of [0.46, 4.87], &plusmn;83%. That number was being<br>
+&nbsp;&nbsp;read as a measurement and it is noise. Flagged in place rather than failed<br>
+<b>New: tests/targets.mjs.</b> Every other balance script checks a RELATION &mdash; kill &lt; die,<br>
+&nbsp;&nbsp;whiff 0. None checked whether the model hits its own dials, which a single matchup<br>
+&nbsp;&nbsp;cannot tell you. 45 spawns an area, compared against the target THAT SPAWN was solved<br>
+&nbsp;&nbsp;for, with an interval. Catches the model drifting without breaking the ordering<br>
+&nbsp;&nbsp;<span style="color:grey">Verified it fails: a 15% drift injected into _modDmg is caught at 0.869 of target.</span><br>
+&nbsp;&nbsp;<b>Result: the model is on its dials</b> &mdash; every area tracks its per-spawn kill and die<br>
+&nbsp;&nbsp;targets to within 1%, and kill &lt; die holds on 45/45 spawns in all four areas sampled<br>
+<b>Four corrections along the way, all to the new test, none to the mod:</b><br>
+&nbsp;&nbsp;comparing against the flat dial instead of the per-spawn target (a basement rat is<br>
+&nbsp;&nbsp;legitimately a five-swing kill); omitting the hit rate, which pinned every die ratio at<br>
+&nbsp;&nbsp;exactly 0.45 &mdash; MOD_ENEMY.hit, the tell; a plain sample mean instead of the crit<br>
+&nbsp;&nbsp;stratification CLAUDE.md already demands; and testing significance rather than<br>
+&nbsp;&nbsp;equivalence, which at &plusmn;0.1% precision fails on a 1% quantisation bias that means<br>
+&nbsp;&nbsp;nothing in play<br>
+<b>Not gameplay.</b> No change to mod.js, index.html, or any save.<br>
+<br>
+<span style="color:gold;background-color:black">----MOD 3.7:</span><br>
+<span style="color:blue">[2026/09/16]</span><br>
+<b>Fixed: every item the mod added was labelled "Book".</b><br>
+&nbsp;&nbsp;<span style="color:grey">An item's id is two schemes at once. One decides which list it belongs to; the OTHER<br>
+&nbsp;&nbsp;decides its class, read straight off the number with no field for it &mdash; under 3000 Food,<br>
+&nbsp;&nbsp;3000-4999 Medicine/Tool, 5000-8999 Material/Misc, 9000+ Book. stype is not a proxy:<br>
+&nbsp;&nbsp;the author's stype 4 spans Food, Medicine and Book.</span><br>
+&nbsp;&nbsp;Everything the mod added sat at 9100+ to stay clear of the author's maxima, so<br>
+&nbsp;&nbsp;<b>26 of its 32 items read as Books</b>, each with a "Read: Never" line under it &mdash; ore,<br>
+&nbsp;&nbsp;hides, essences, tonics, and all fourteen pills. Only the six skillbook manuals,<br>
+&nbsp;&nbsp;which really are books, were right<br>
+&nbsp;&nbsp;Tonics are 4201-4204, breakthrough pills 4210-4219, spirit pills 4220-4223, crafting<br>
+&nbsp;&nbsp;materials 5200-5211. The manuals stay where they were<br>
+&nbsp;&nbsp;<code>MOD_ITEM_IDS</code> now holds the ranges with the class table written beside them, so the<br>
+&nbsp;&nbsp;next addition picks from it instead of from "whatever is free above his highest"<br>
+<b>Your items survive the move.</b> The inventory is saved BY id and restored by matching it,<br>
+&nbsp;&nbsp;so an entry whose id no longer exists is dropped without a word &mdash; and a Tribulation<br>
+&nbsp;&nbsp;Pill is seven million coin. The save is read BEFORE the game loads it, the moved ids<br>
+&nbsp;&nbsp;are noted, and those stacks are given back afterwards under their new ids<br>
+&nbsp;&nbsp;<span style="color:grey">The save itself is never rewritten. Anything unexpected in it and the migration does<br>
+&nbsp;&nbsp;nothing at all &mdash; a migration that fails is better than a load that fails.</span><br>
+<b>Tests.</b> tests/ids.mjs gains 7 checks: the class of every added item, taken from the mod's<br>
+&nbsp;&nbsp;own tables rather than from the ids; that nothing which is not a book gets a "Read:"<br>
+&nbsp;&nbsp;footer; and a round trip through a save deliberately rewritten back to 3.6's ids, which<br>
+&nbsp;&nbsp;must come back with the same amounts and must not double-grant on the next save.<br>
+&nbsp;&nbsp;Verified they fail before the fix<br>
+&nbsp;&nbsp;<code>modItems()</code> prints every added item with the class its id gives it<br>
+<br>
+<span style="color:gold;background-color:black">----MOD 3.6:</span><br>
+<span style="color:blue">[2026/09/16]</span><br>
+<b>Fixed: two skills were both called "Foraging".</b><br>
+&nbsp;&nbsp;<span style="color:grey">The base game has skl.hvt, "Foraging". MOD 1.x added skl.frg and called it the same<br>
+&nbsp;&nbsp;thing &mdash; two identical rows in the skill panel, and TEN identically named titles,<br>
+&nbsp;&nbsp;because a title's name is derived from its skill's. Nothing errored.</span><br>
+&nbsp;&nbsp;The mod's is <b>Wildcraft</b> now. Its key and id are unchanged, so nobody loses a level &mdash;<br>
+&nbsp;&nbsp;names are not saved, ids are<br>
+&nbsp;&nbsp;<b>Swept the rest:</b> all 140 things the mod names are unique, including across the whole<br>
+&nbsp;&nbsp;inventory bag (item / wpn / eqp / sld / acc share one list)<br>
+&nbsp;&nbsp;<span style="color:grey">The author's own repeats are reported and left alone: "Chashu Ramen" twice, "Bandage"<br>
+&nbsp;&nbsp;on both an item and an armour, two "Blue Slime", two "Nameless", nine "Training Grounds".</span><br>
+<b>Fixed: the hunter's quest had become impossible in summer.</b><br>
+&nbsp;&nbsp;<span style="color:grey">Yamato wants ten Raw Meat HELD AT ONCE, and raw meat rots on a daily timer that runs<br>
+&nbsp;&nbsp;twice as fast in summer. A perishable stock converges instead of accumulating, so there<br>
+&nbsp;&nbsp;is a ceiling and the quest needs that ceiling to be above ten.</span><br>
+&nbsp;&nbsp;<b>The mod never touched the drop table &mdash; it changed how long a rabbit takes to kill.</b><br>
+&nbsp;&nbsp;At the point the quest is offered a Wild Rabbit now has 3,574 HP against the base<br>
+&nbsp;&nbsp;game's 93, so one that died in a single hit takes ten. Ten times less meat an hour<br>
+&nbsp;&nbsp;against an unchanged rot clock<br>
+&nbsp;&nbsp;Measured at the old 6%: steady state 15.6 in a normal season, 51 in winter, and<br>
+&nbsp;&nbsp;<b>4.3 in summer</b> &mdash; against the ten required<br>
+&nbsp;&nbsp;<b>Raw meat now drops at 18%</b>, solved backwards from the requirement rather than picked:<br>
+&nbsp;&nbsp;a steady state of 25 in the worst season and the first hunting area. Applied to every<br>
+&nbsp;&nbsp;creature carrying it, found by scanning the drop tables rather than by naming the<br>
+&nbsp;&nbsp;rabbit and the wolf. Worst case is now 26 against 10<br>
+&nbsp;&nbsp;<span style="color:grey">Not an income: a kill in the first hunting area yields 0.28 coin of meat.</span><br>
+&nbsp;&nbsp;<code>modMeat()</code> prints the table per area and season<br>
+<b>Tests.</b> tests/names.mjs &mdash; 12 checks. Verified both halves fail without their fix: the<br>
+&nbsp;&nbsp;name half reports the skill clash and all five title collisions, and the meat half<br>
+&nbsp;&nbsp;reports a summer steady state of 4 against 10 at the old drop rate<br>
+<br>
+<span style="color:gold;background-color:black">----MOD 3.5:</span><br>
+<span style="color:blue">[2026/09/15]</span><br>
+<b>Crafting goes to five stars.</b><br>
+&nbsp;&nbsp;<span style="color:grey">It stopped at two. Measured across all 62 recipes, by what they produce AND by whether<br>
+&nbsp;&nbsp;any giveRcp call can actually teach them: 35/43 reachable at 1★, 7/17 at 2★, 0 of 1 at<br>
+&nbsp;&nbsp;3★, 1 of 1 at 4★, and nothing whatsoever at 5★. The only 3-star recipe in the game is<br>
+&nbsp;&nbsp;Trinity, and nothing can teach it; the one 4-star result is a Clover Pin you get for<br>
+&nbsp;&nbsp;holding seven clovers.</span><br>
+&nbsp;&nbsp;<b>Four new rungs, 2★ to 5★</b>, each a full set &mdash; weapon, body armour, shield,<br>
+&nbsp;&nbsp;accessory and tonic. Twenty craftable things<br>
+&nbsp;&nbsp;<b>Twelve materials</b> along three lines (ore, weave, essence), one set per rung<br>
+&nbsp;&nbsp;<b>Four resource nodes</b> &mdash; the Stone Hollow, the Iron Seam, Ashfall Quarry and the<br>
+&nbsp;&nbsp;Deep Vein &mdash; behind one door on the Village Center, opening one at a time with the<br>
+&nbsp;&nbsp;story. They set no tier flag: a gathering spot that hands out a level cap on arrival<br>
+&nbsp;&nbsp;is the catacombs bug over again<br>
+&nbsp;&nbsp;<b>A Gather action</b> that turns up at the first node you walk into. It trains Mining,<br>
+&nbsp;&nbsp;Geology and Foraging &mdash; three skills the base game defines and then barely uses &mdash;<br>
+&nbsp;&nbsp;and the first thing out of a seam teaches that rung's five blueprints<br>
+&nbsp;&nbsp;<b>Each rung eats the rung below it</b>, so it is a ladder and not four shopping lists.<br>
+&nbsp;&nbsp;The 4★ blade lands beside the game's own best (Fate Cutters, str 108) and the 5★ one<br>
+&nbsp;&nbsp;goes past it, since that tier has nothing else in it<br>
+<b>Found: 19 of the 62 base-game recipes cannot be learned at all.</b> They are defined,<br>
+&nbsp;&nbsp;priced and complete, and no giveRcp anywhere hands them over &mdash; trr, lnch1/2/3, orgs,<br>
+&nbsp;&nbsp;ffsh1/2, fnori, cbun1, sshl, hpck, steak, cnmnb, brth, eggsp, crmchd, msoop, jln4.<br>
+&nbsp;&nbsp;Listed in the wiki rather than wired up; which were gated on purpose is not our call<br>
+<b>Economy.</b> The first pass came out backwards &mdash; a 5★ sword priced at 1,161 while each of<br>
+&nbsp;&nbsp;the eight ingots it eats priced at 13,000, so selling the ore paid ninety times better<br>
+&nbsp;&nbsp;than using it. The value model is re-indexed after the new recipes exist, and the<br>
+&nbsp;&nbsp;materials are anchored at 6/18/54/162 instead of being priced on an equipment scale.<br>
+&nbsp;&nbsp;Gathering now pays about 6 coin a second sold, against roughly 1 from endgame combat<br>
+<b>Wiki.</b> A new Crafting page, after Items: what can be made at each rarity, which<br>
+&nbsp;&nbsp;base-game recipes are unreachable, every rung with its costs, and the gather rates<br>
+<b>Tests.</b> tests/crafting.mjs &mdash; 27 checks, including the two traps this had to avoid:<br>
+&nbsp;&nbsp;every id must sit in the block <code>load()</code> restores its namespace from, and no rarity may<br>
+&nbsp;&nbsp;pass 6 or <code>equip()</code> runs off the end of <code>global.text.wecs</code> the moment you wear it<br>
+<br>
+<span style="color:gold;background-color:black">----MOD 3.4:</span><br>
+<span style="color:blue">[2026/09/15]</span><br>
+<b>The title picker groups the titles it used to leave in a heap.</b><br>
+&nbsp;&nbsp;<span style="color:grey">595 titles, 512 grouped by skill &mdash; and 83 in a flat list at the bottom, which is the<br>
+&nbsp;&nbsp;wall of rows the grouping existed to remove, just smaller. Reading them, almost none<br>
+&nbsp;&nbsp;were really one-offs.</span><br>
+&nbsp;&nbsp;<b>+19 folded into the skill they belong to.</b> The flagship titles (Executioner,<br>
+&nbsp;&nbsp;Deathless, Sage...) are paired with their skill in the mod's own table, and the<br>
+&nbsp;&nbsp;author's numbered tiers are keyed &lt;skill&gt;&lt;n&gt; &mdash; tghs1/2/3 under Toughness, srd3/srd4<br>
+&nbsp;&nbsp;under Swordsmanship, dth4 under Death, rtr1 under Retreating<br>
+&nbsp;&nbsp;<span style="color:grey">Most of those numbered tiers are granted by NOTHING &mdash; giveTitle never mentions them<br>
+&nbsp;&nbsp;anywhere in the game. Unfinished content, like the Damp cellar. They group correctly<br>
+&nbsp;&nbsp;whether or not they are ever earned.</span><br>
+&nbsp;&nbsp;<b>+40 are ladders of their own</b> and now collapse like a skill does: the ten cultivation<br>
+&nbsp;&nbsp;realms, five for creatures killed, four for items gathered, four for titles collected,<br>
+&nbsp;&nbsp;four for punch power, three each for time indoors / shields / jobs, and more<br>
+&nbsp;&nbsp;<b>Each ladder says what it is</b> on the row &mdash; "Nameless (4)" could be punch power or<br>
+&nbsp;&nbsp;titles collected, so the label sits beside it rather than only in the tooltip<br>
+&nbsp;&nbsp;<b>595 titles held now renders as 126 rows</b>, and the flat tail is down from 83 to 23 &mdash;<br>
+&nbsp;&nbsp;Nobody, Initiate, Thrasher, Wolf Slayer, Safehouse and friends, which really are<br>
+&nbsp;&nbsp;one-off story titles with nothing to group under<br>
+&nbsp;&nbsp;<span style="color:grey">Membership is derived from the key, not typed out: only a LABEL per ladder is written<br>
+&nbsp;&nbsp;down, eleven of them, and a ladder with no label falls back to its lowest title's name.</span><br>
+<b>The wiki's title page uses the same grouping</b>, so the two cannot drift apart. It had the<br>
+&nbsp;&nbsp;same problem solved worse &mdash; everything skill-less under "From the story", split into<br>
+&nbsp;&nbsp;rank buckets. The ladders nest under "Ladders of their own"<br>
+<b>Found: five titles the author never finished.</b> <code>ttl.ddcd</code> has the literal string "null"<br>
+&nbsp;&nbsp;for its name AND its description; shpt2, shpt3 and mone3 are blank. Nothing grants any<br>
+&nbsp;&nbsp;of them. The picker skips them rather than drawing a blank row; the wiki lists them and<br>
+&nbsp;&nbsp;tags them "unfinished", the same call the Damp cellar got<br>
+<b>Tests.</b> tests/titlepicker.mjs gains 8 checks &mdash; the ladders group, every one has a<br>
+&nbsp;&nbsp;readable label, no label names a ladder that does not exist, and "Thrasher" is NOT<br>
+&nbsp;&nbsp;filed under Throwing on a bare stem match (which is what the trailing-digit rule is<br>
+&nbsp;&nbsp;there to prevent). Its group counts are derived now instead of hardcoded<br>
+<br>
+<span style="color:gold;background-color:black">----MOD 3.3:</span><br>
+<span style="color:blue">[2026/09/15]</span><br>
+<b>Fixed: every title was listed twice after loading a save.</b><br>
+&nbsp;&nbsp;<span style="color:grey">Found by auditing, not reported. <code>giveTitle</code> pushes each earned title onto TWO arrays &mdash;<br>
+&nbsp;&nbsp;<code>global.titles</code> and <code>global.titlese</code> &mdash; and <code>load()</code> rebuilds <code>global.titles</code> from the save<br>
+&nbsp;&nbsp;BY INDEX and then appends the whole of <code>titlese</code> on top. So everything earned that<br>
+&nbsp;&nbsp;session ends up in the array twice. Measured on a character holding 241 titles: 241<br>
+&nbsp;&nbsp;before a load, 481 after, 241 distinct.</span><br>
+&nbsp;&nbsp;It does not compound &mdash; the next load finds <code>titlese</code> empty &mdash; but one load is enough,<br>
+&nbsp;&nbsp;and <code>save()</code> writes the inflated array straight back out<br>
+&nbsp;&nbsp;<b>Both title screens are affected:</b> the game's own, and the mod's grouped picker. Both<br>
+&nbsp;&nbsp;iterate <code>global.titles</code>, so each title got two rows<br>
+&nbsp;&nbsp;<span style="color:grey">A base-game bug, but the mod is what makes it loud: vanilla hands out around a hundred<br>
+&nbsp;&nbsp;titles and section 24 grants five per skill, so the doubling is hundreds of rows.</span><br>
+&nbsp;&nbsp;<b>Existing saves are repaired</b> on load, by identity, the same way the skill sheet is &mdash;<br>
+&nbsp;&nbsp;<code>global.titles</code> holds references to the objects in <code>ttl</code>, so the same object twice is<br>
+&nbsp;&nbsp;always wrong whatever put it there. Not fixed at the source: <code>titlese</code> is the author's<br>
+&nbsp;&nbsp;mechanism and the mod has no business changing what it means<br>
+<b>Hardened:</b> the rank-duel scaler now refuses the player and <code>creature.default</code> explicitly,<br>
+&nbsp;&nbsp;matching MOD_scaleEnemy, instead of relying on their not carrying a spawn target<br>
+<b>Tests.</b> tests/ids.mjs gains 8 checks for the title list: distinct before a load, distinct<br>
+&nbsp;&nbsp;after one, distinct after two, no holes, the worn title still present, and an<br>
+&nbsp;&nbsp;already-doubled list repaired. Verified they fail without the fix (85 entries for 43<br>
+&nbsp;&nbsp;distinct) and pass with it<br>
+<b>Audit, no change needed.</b> All 75 locations draw without throwing, no choice row wraps its<br>
+&nbsp;&nbsp;22px line, all 12 wiki pages build, no id clashes in any namespace, the wiki has no<br>
+&nbsp;&nbsp;horizontal overflow at 375/768/1200px, no interval leaks over 15s at 20x speed, and<br>
+&nbsp;&nbsp;<code>acts</code>/<code>you.skls</code>/<code>furn</code>/<code>qsts</code> all stay distinct across repeated save/load cycles<br>
+<br>
+<span style="color:gold;background-color:black">----MOD 3.2:</span><br>
+<span style="color:blue">[2026/09/11]</span><br>
+<b>Rank 1 is reachable. It just never felt like it.</b><br>
+&nbsp;&nbsp;<span style="color:grey">The number under your portrait is the base game's Power rank, and it is DERIVED from<br>
+&nbsp;&nbsp;your stats every time it is drawn &mdash; there is no stored field. Measured on a character<br>
+&nbsp;&nbsp;built to each rung of the ladder: rank 21,617,349,975 at tier 0, 65,544 at tier 5, 258 at<br>
+&nbsp;&nbsp;tier 7, 20 at tier 8, and 1 at the very top. Ranks 1&ndash;10 all live inside the last fifteen<br>
+&nbsp;&nbsp;skill levels &mdash; at 108 across the board you are still rank 3 &mdash; after a whole game in<br>
+&nbsp;&nbsp;which the number is an unreadable ten-digit blob.</span><br>
+<b>So there is a second way to hold a rank: take it off whoever has it.</b><br>
+&nbsp;&nbsp;<b>The Hall of the First Gate</b>, off the Old Path trailhead past the Western Woods gate.<br>
+&nbsp;&nbsp;Ten named challengers, rank 10 down to rank 1. Beating one takes that rank<br>
+&nbsp;&nbsp;<b>Strictly in order.</b> Rank N opens only when rank N+1 has been taken, and each rung also<br>
+&nbsp;&nbsp;wants a character level (60, 65, 70 ... 100, 110), so the ten fights span the endgame<br>
+&nbsp;&nbsp;instead of being one evening<br>
+&nbsp;&nbsp;<b>The rank you hold floors the rank you are shown</b>, and never caps it &mdash; hold rank 6 with<br>
+&nbsp;&nbsp;rank-900 stats and it shows 6; pass it on your own and it shows the better number. A held<br>
+&nbsp;&nbsp;rank is painted gold<br>
+&nbsp;&nbsp;<span style="color:grey">Implemented by wrapping <code>you.rank</code> and keeping the earned rank in <code>global.flags</code>, like<br>
+&nbsp;&nbsp;<code>mod_realm</code>. Nothing is written into a stat, so there is no delta to track and nothing<br>
+&nbsp;&nbsp;compounds on load &mdash; the trap <code>you.res</code> and <code>skl.p</code> both fell into.</span><br>
+&nbsp;&nbsp;<b>Losing costs nothing but the walk back.</b> A rank you have not taken cannot be taken off<br>
+&nbsp;&nbsp;you, and a rank you have taken is never lost<br>
+<b>The duels get longer, not deadlier.</b> Each is a protected one-creature area, so the enemy<br>
+&nbsp;&nbsp;scaling already treats it as an arena boss and anchors it to your power as you walk in.<br>
+&nbsp;&nbsp;Each rung then steps up ~7% into FIGHT LENGTH &mdash; the rank 1 duel runs 1.77x the rank 10<br>
+&nbsp;&nbsp;one &mdash; and the kill&lt;die guarantee is re-derived from the targets afterwards rather than<br>
+&nbsp;&nbsp;hoped for<br>
+&nbsp;&nbsp;<span style="color:grey">Scaling both targets in opposite directions does not survive ten rungs: margin 1.5 over<br>
+&nbsp;&nbsp;step^1.5 is already under 1.2 by a step of 1.16.</span><br>
+<b>Wiki.</b> A new "The rank ladder" page, after Progression: the formula, what a maxed<br>
+&nbsp;&nbsp;character actually measures at, and the ten rungs with their gates and payouts<br>
+<b>Found, not fixed: the player's real max HP is not the one the balance model uses.</b><br>
+&nbsp;&nbsp;<span style="color:grey">Section 9's hpTrack assigns <code>you.hpmax</code> at the end of the allbuff wrapper, but allbuff<br>
+&nbsp;&nbsp;opens with <code>stat_r()</code>, which recomputes hpmax from the base &mdash; so the raised value only<br>
+&nbsp;&nbsp;survives until the next stat_r, and the tick calls that constantly. Sampled 43 times over<br>
+&nbsp;&nbsp;six seconds of real play on a cap-60 character, <code>you.hpmax</code> was 10,050 every time; the<br>
+&nbsp;&nbsp;hpTrack value of 184,754 never appeared. Every balance script reads it in the one instant<br>
+&nbsp;&nbsp;it is standing, so enemy damage is sized for ~18x the health you really have. Harmless<br>
+&nbsp;&nbsp;early, worst in the endgame. Written up in MOD-NOTES and CLAUDE.md; the fix is its own<br>
+&nbsp;&nbsp;job, because it moves a number all 2,790 matchups are measured against.</span><br>
+<b>Tests.</b> tests/ranks.mjs &mdash; 31 checks. The wrapper must floor and never cap; the held rank<br>
+&nbsp;&nbsp;must survive a save/load; the hall must offer exactly one rung at a time and every line<br>
+&nbsp;&nbsp;must fit a 22px row; and all 100 matchups (10 rungs x 10 story tiers) must keep kill&lt;die<br>
+&nbsp;&nbsp;with zero whiffs, measured through the game's own dmg_calc. allareas is now 2,790<br>
+&nbsp;&nbsp;matchups across 31 areas<br>
+<br>
+<span style="color:gold;background-color:black">----MOD 3.1:</span><br>
+<span style="color:blue">[2026/09/09]</span><br>
+<b>Fixed: a hundred Fire Masteries and a hundred Companions Disciplines.</b><br>
+&nbsp;&nbsp;Two skills shared id <code>2010</code> &mdash; the Companions parent (<code>2000 + section 10</code>,<br>
+&nbsp;&nbsp;section 11) and Fire Mastery (<code>2010 + 0</code>, section 29). Ids are the save's key for a<br>
+&nbsp;&nbsp;skill and the loader matches them in a loop with no <code>break</code>, so one shared id pushed<br>
+&nbsp;&nbsp;BOTH skills onto the sheet for BOTH saved entries. The next save wrote all of them.<br>
+&nbsp;&nbsp;<span style="color:grey">It doubled every save/load: 1, 2, 4, 8, 16, 32... A week of play is a hundred of each.</span><br>
+&nbsp;&nbsp;Only Fire Mastery moved (2010 &rarr; 2016), so water through dark keep the ids they were<br>
+&nbsp;&nbsp;saved under and nobody loses those levels<br>
+&nbsp;&nbsp;The Companions parent gets id 2010 back, and with it the level cap that the clash had<br>
+&nbsp;&nbsp;been handing to Fire Mastery instead<br>
+<b>Existing saves are repaired.</b> The duplicates are IN the save, so fixing the id only stopped<br>
+&nbsp;&nbsp;it getting worse. The skill list is now de-duplicated on load and the panel redrawn &mdash;<br>
+&nbsp;&nbsp;a 138-row sheet comes back as 12, with every level intact<br>
+<b>Also fixed: The Sunken Hollow and the Pill Tower both had location id 976</b> (the mod's own,<br>
+&nbsp;&nbsp;from MOD 2.9). <code>global.lst_loc</code> is matched the same way, so both would have drawn.<br>
+&nbsp;&nbsp;The tower is 980 now<br>
+<b>Tests.</b> tests/ids.mjs &mdash; 32 checks. Every namespace (skl, ttl, act, abl, item, wpn, eqp,<br>
+&nbsp;&nbsp;sld, acc, chss, area, creature, quest, rcp) must have distinct ids; five save/load cycles<br>
+&nbsp;&nbsp;must not grow the sheet; and a deliberately damaged sheet must come back clean.<br>
+&nbsp;&nbsp;<span style="color:grey">Nothing checked this before, which is why it shipped.</span><br>
+<br>
+<b>You can get into the Marketplace again.</b><br>
+&nbsp;&nbsp;<span style="color:grey">The base game's chain: finish at the dojo, then a Paper Boy turns up at the village<br>
+&nbsp;&nbsp;center at 40% a visit with a "Pamphlet", then you read it for three hours. Exactly one<br>
+&nbsp;&nbsp;item in the game sets the flag, and the Paper Boy is retired the moment the Pamphlet is<br>
+&nbsp;&nbsp;GIVEN rather than read. MOD 1.x added selling and never marked it a key item &mdash; so you<br>
+&nbsp;&nbsp;could sell it at the food stand, before ever reading it, and lose the marketplace, its<br>
+&nbsp;&nbsp;three shops, the guard-duty quest and the realm 2-5 breakthrough pills permanently.</span><br>
+&nbsp;&nbsp;<b>Key items can no longer be sold.</b> Derived, not listed: the game's own source is scanned<br>
+&nbsp;&nbsp;for flags it ever sets back to <code>false</code>, and an item that sets a flag nothing clears is<br>
+&nbsp;&nbsp;the only copy of something. Six items protected. A Smoke Bomb sets a flag the game does<br>
+&nbsp;&nbsp;clear, so it is state rather than a key, and stays sellable<br>
+&nbsp;&nbsp;<b>The Paper Boy comes back</b> if you no longer have a Pamphlet &mdash; which is what gets a save<br>
+&nbsp;&nbsp;that is already stuck out of the hole, without a console. A fresh character still meets<br>
+&nbsp;&nbsp;him exactly once, through the author's own code<br>
+&nbsp;&nbsp;<b>And the village center says WHY the door is not there</b> instead of silently omitting the<br>
+&nbsp;&nbsp;line: "finish at the dojo first", "read your Pamphlet", or "you do not know the way",<br>
+&nbsp;&nbsp;with the full explanation in the tooltip. The Herbalist inside gets the same treatment<br>
+&nbsp;&nbsp;<span style="color:grey">Added lines sit above the location's "&lt;= Return" and are kept under 50 characters:<br>
+&nbsp;&nbsp;.chs is height:22px with no overflow rule, so a choice that wraps spills into the next row.</span><br>
+<b>Tests.</b> tests/marketplace.mjs &mdash; 30 checks, including that every added line fits on one row.<br>
+<br>
+<span style="color:gold;background-color:black">----MOD 3.0:</span><br>
+<span style="color:blue">[2026/09/09]</span><br>
+<b>A wiki.</b> A <code>wiki</code> button on the bottom bar and a "Game wiki" row in settings, both<br>
+&nbsp;&nbsp;opening a reference in a tab of its own. Eleven pages: Start here, Progression, Skills,<br>
+&nbsp;&nbsp;Cultivation, Elemental mastery, Titles, Areas &amp; enemies, Items, Actions, The dojo, Mechanics<br>
+&nbsp;&nbsp;<span style="color:grey">It is GENERATED from the live game data every time it is opened, not written out.<br>
+&nbsp;&nbsp;A hand-written wiki for 100 skills, 595 titles, 371 items and 19 areas would be wrong<br>
+&nbsp;&nbsp;within a week, and a reference nobody can trust is worse than none. Reading skl, item,<br>
+&nbsp;&nbsp;area, ttl, act and the mod's own tables means it cannot disagree with the game &mdash;<br>
+&nbsp;&nbsp;including changes made from the console mid-session.</span><br>
+&nbsp;&nbsp;It reads the save too, so it doubles as a progress sheet: your level in every skill,<br>
+&nbsp;&nbsp;which perks you have taken, which titles you hold, your realm and what the next one costs<br>
+&nbsp;&nbsp;Everything you have not reached is still listed &mdash; it is a wiki, not a fog-of-war map<br>
+&nbsp;&nbsp;Groups collapse. With everything listed, three pages ran past 40,000 pixels open;<br>
+&nbsp;&nbsp;collapsed, the tallest is 5,800 and Skills opens as ten lines you can take in at once<br>
+&nbsp;&nbsp;Search opens the groups that still have matches, since a match hidden inside a<br>
+&nbsp;&nbsp;collapsed group reads as no match at all<br>
+&nbsp;&nbsp;No fetches and no dependencies &mdash; it works from file:// as readily as from a server<br>
+<b>Two things found by generating it rather than writing it:</b><br>
+&nbsp;&nbsp;<b>Spawn chances were not what pop[i].c says.</b> z_bake normalises those weights into<br>
+&nbsp;&nbsp;area.popc, the [lo,hi] bands mon_gen actually rolls against, and the weights need not<br>
+&nbsp;&nbsp;sum to 1. The Southern forest's .35/.45/.25 are really 33/43/24%. The wiki reads the bands<br>
+&nbsp;&nbsp;<b>Nothing can ever spawn in the Damp cellar</b> (base game). Its pop entries carry no<br>
+&nbsp;&nbsp;weight at all, so z_bake produces NaN bands and no comparison in the spawn loop can be<br>
+&nbsp;&nbsp;true. Nothing in the game travels there either. Left as it is and reported in the wiki<br>
+&nbsp;&nbsp;rather than quietly fixed &mdash; it is the author's unfinished content, like chss.pltwr1 was<br>
+<span style="color:grey">Not listed as places: "Somewhere" (where current_z parks whenever you are not fighting)<br>
+and "Test" (reached only from chss.tst, which has id -1 and is in no sector).</span><br>
+<b>Tests.</b> tests/wiki.mjs &mdash; 57 checks. Coverage is counted from the game rather than<br>
+&nbsp;&nbsp;listed, so adding a skill without adding it to the wiki fails the suite automatically<br>
+<br>
+<span style="color:gold;background-color:black">----MOD 2.9:</span><br>
+<span style="color:blue">[2026/09/08]</span><br>
+<b>The Catacombs are reachable.</b> 26 finished locations &mdash; The Mourning Hall, Eleven Wisemen,<br>
+&nbsp;&nbsp;Thawing Candles, Tunnel of the Dead &mdash; written by the game's author and linked to by nothing<br>
+&nbsp;&nbsp;An entrance on the Village Center, which is where their own exit already led<br>
+&nbsp;&nbsp;Not a word of it is the mod's; the entrance is the whole change<br>
+&nbsp;&nbsp;Opens once you have been to the deep forest, so the level cap ladder keeps its order:<br>
+&nbsp;&nbsp;forest 20 &rarr; deep forest 30 &rarr; catacombs 40 &rarr; golem arena 50<br>
+&nbsp;&nbsp;This also makes the cap-40 rung live for the first time &mdash; nothing could reach it before<br>
+<b>The Pill Tower.</b> The author wrote this choice on the Village Center and commented it out;<br>
+&nbsp;&nbsp;the location behind it was never built. Now it is<br>
+&nbsp;&nbsp;An alchemists' tower that sells the pill grades a village herbalist cannot source,<br>
+&nbsp;&nbsp;realms 6&ndash;10 and the Sublime and Transcendent Spirit Pills<br>
+&nbsp;&nbsp;A spirit vein you can sit in once a day for Qi Circulation exp, scaling with your realm<br>
+&nbsp;&nbsp;They do not let mortals past the door &mdash; you need a realm to get in<br>
+<br>
+
+<span style="color:gold;background-color:black">----MOD 2.8:</span><br>
+<span style="color:blue">[2026/09/08]</span><br>
+FIXED: the breakthrough pills had no source. All ten existed as items and nothing gave,<br>
+&nbsp;&nbsp;dropped or sold them, so the entire realm ladder was unreachable in normal play<br>
+Three sources now, matching how far along each realm is:<br>
+&nbsp;&nbsp;Realm 1 &mdash; the instructor hands it over when the dojo finishes teaching you<br>
+&nbsp;&nbsp;Realms 2&ndash;5 &mdash; the Herbalist, who already sells spirit pills (900 to 38,000 copper)<br>
+&nbsp;&nbsp;Realms 6&ndash;10 &mdash; the dojo's Level Advancement rungs at 45, 60, 75, 90 and 105<br>
+&nbsp;&nbsp;The first one is deliberately NOT the Herbalist: the marketplace is gated behind the<br>
+&nbsp;&nbsp;Paper Boy, a 40% chance per visit, and realm 1 opens long before that<br>
+The Herbalist also stocks the Superior and Refined Spirit Pills now<br>
+<br>
+
+<span style="color:gold;background-color:black">----MOD 2.7:</span><br>
+<span style="color:blue">[2026/09/08]</span><br>
+Circulate Qi is unlocked by the dojo now, not by a skill level<br>
+&nbsp;&nbsp;Clear the Easiest, Easy and Normal dummies and it is yours &mdash; it used to hang off<br>
+&nbsp;&nbsp;Temperance 5, a skill you train by throwing your possessions away, which is an obscure<br>
+&nbsp;&nbsp;gate for the thing the entire cultivation system is levelled through<br>
+&nbsp;&nbsp;Qi Circulation appears on the skill sheet at the same moment<br>
+&nbsp;&nbsp;Temperance keeps a perk at level 5 (INT +1, Energy Effectiveness +2%) so existing saves<br>
+&nbsp;&nbsp;do not have their milestone flags shift under them<br>
+FIXED: the bottom bar was 8px taller than it should be, covering part of the panel above it<br>
+&nbsp;&nbsp;The mod's three buttons were display:inline-block where the game's own are plain inline;<br>
+&nbsp;&nbsp;only an inline-block forces the line box to grow. Bar is back to its original 24px<br>
+<br>
+
+<span style="color:gold;background-color:black">----MOD 2.6:</span><br>
+<span style="color:blue">[2026/09/08]</span><br>
+<b>Cultivation realms.</b> The game had Qi Circulation, spirit pills "made from condensed Ki",<br>
+&nbsp;&nbsp;meridians in its skill text &mdash; and no realm to advance through. Now there are seven:<br>
+&nbsp;&nbsp;Ten realms above Mortal, on exactly the levels that earn each title rank &mdash; so realm 3<br>
+&nbsp;&nbsp;is the Qi Circulation level that earns a rank 3 title, and its own title comes out rank 3<br>
+&nbsp;&nbsp;Qi Refining &middot; Foundation Establishment &middot; Core Formation &middot; Nascent Soul &middot; Spirit Severing &middot;<br>
+&nbsp;&nbsp;Soul Transformation &middot; Void Refinement &middot; Body Integration &middot; Great Ascension &middot; Tribulation Transcendence<br>
+&nbsp;&nbsp;Reaching the Qi Circulation level does NOT advance you &mdash; it puts you at a bottleneck<br>
+&nbsp;&nbsp;A breakthrough costs a pill, and can fail; training past the requirement improves the odds<br>
+&nbsp;&nbsp;Each realm multiplies every stat and widens what the body holds, up to x6 at the top<br>
+&nbsp;&nbsp;Ten breakthrough pills, one per realm, and a title for each realm reached<br>
+<b>Elemental mastery.</b> The six Absorption skills were purely defensive &mdash; trained by being hit,<br>
+&nbsp;&nbsp;and no way to use an element at all. Six Mastery skills to match them:<br>
+&nbsp;&nbsp;Fire, Water, Air, Earth, Light and Dark, each with a technique that fires in combat<br>
+&nbsp;&nbsp;"Lantern Splitting Palm", "Still Water Draw", "Hollow Gale", "Settling Weight",<br>
+&nbsp;&nbsp;"Noon Without Shade", "Lamp Going Out"<br>
+&nbsp;&nbsp;They scale with INT and their element rather than with your weapon, and are capped at<br>
+&nbsp;&nbsp;45% of strikes so a weapon still matters<br>
+&nbsp;&nbsp;Nothing fires below Qi Refining &mdash; your channels are not open yet<br>
+modRealm() and modMastery() print the ladders<br>
+<br>
+
+<span style="color:gold;background-color:black">----MOD 2.5:</span><br>
+<span style="color:blue">[2026/09/08]</span><br>
+The mod's changelog moved out of the game's own file and into this one<br>
+&nbsp;&nbsp;It had been prepended to changelog/changelog.html above the author's entries, which meant<br>
+&nbsp;&nbsp;the mod was editing a file that was not its own. That file is now untouched &mdash; the only<br>
+&nbsp;&nbsp;change the mod makes to anything of the author's is the single script tag in index.html<br>
+The bottom-bar "changelog" button opens this file; the version number opens the game's, as it always did<br>
+&nbsp;&nbsp;(the version number's link was absolute, "/changelog/changelog.html", so it 404'd from a<br>
+&nbsp;&nbsp;file:// URL or any subdirectory &mdash; it is resolved relative to the page now)<br>
+<br>
+
+<span style="color:gold;background-color:black">----MOD 2.4:</span><br>
+<span style="color:blue">[2026/09/08]</span><br>
+The dojo's Level Advancement ladder now runs to character level 110<br>
+&nbsp;&nbsp;It stopped at 30, though the instructor promises a reward "after every 5 levels you reach"<br>
+&nbsp;&nbsp;Sixteen more rungs, 35 to 110 in fives, sequential like the original six<br>
+Four new spirit pill grades, sized against what a level actually costs<br>
+&nbsp;&nbsp;Superior 100,000 &middot; Refined 600,000 &middot; Sublime 3,500,000 &middot; Transcendent 20,000,000 EXP<br>
+&nbsp;&nbsp;(a level at 110 costs 5,336,100 &mdash; the game's best pill was worth 0.3% of one)<br>
+A third grade of skillbook, +30% weapon mastery exp, offered as a CHOICE at the 50/75/100 rungs<br>
+&nbsp;&nbsp;Sword Saint, Nightblade, Headsman, Dragoon, Earthbreaker and Iron Body Manuals<br>
+&nbsp;&nbsp;the same shape as the choice the instructor gives you the first time you clear the dummies<br>
+modDojo() prints the ladder and what is claimed<br>
+Repository: a README added, describing the mod, how to disable it, and how to run the tests<br>
+&nbsp;&nbsp;(not a game change &mdash; logged here because every change gets an entry)<br>
+<br>
+
+<span style="color:gold;background-color:black">----MOD 2.3:</span><br>
+<span style="color:blue">[2026/09/08]</span><br>
+Title ranks now run 1&ndash;10 and are derived from the level that earns them, not assigned by feel<br>
+&nbsp;&nbsp;rank 1 at lv 1, rank 3 at 18, rank 5 at 45, rank 7 at 70, rank 9 at 90, rank 10 at 110<br>
+&nbsp;&nbsp;(the base game gave out eight rank-3 titles at skill level 8&ndash;15 &mdash; Runner at 10, Rookie at 15)<br>
+Every skill now grants five titles, at levels 25 / 50 / 75 / 90 / 110 &mdash; ranks 3 / 5 / 7 / 9 / 10<br>
+&nbsp;&nbsp;465 new titles; the pool goes from 120 to 585, and all ten ranks are populated<br>
+Titles do something now: each raises its own skill's exp rate, 5% at rank 3 up to 30% at rank 10<br>
+&nbsp;&nbsp;Only the title you are WEARING applies &mdash; which finally gives the selection screen a purpose<br>
+&nbsp;&nbsp;At renown level N, every title of rank N or lower applies permanently whether worn or not,<br>
+&nbsp;&nbsp;so renown 10 makes the whole collection passive<br>
+Renown thresholds rescaled to the larger pool: level 10 now wants 550 titles rather than 100<br>
+modTitles() prints held/total by rank and which ranks have gone passive; modTitles(n) lists one rank<br>
+The title screen groups by skill &mdash; one row showing the best you hold, with a caret to open the rest<br>
+&nbsp;&nbsp;Base-game titles group with the generated ones, so Rookie and Fighter sit under Fighting too<br>
+&nbsp;&nbsp;Story titles have no skill and stay as plain rows below the groups<br>
+Titles are coloured by rank, in the picker and in the tooltip, and the tooltip states the rank<br>
+&nbsp;&nbsp;grey 1, cyan 2, lime 3, yellow 4, orange 5, purple 6, pink 7, red 8, gold 9, white 10<br>
+&nbsp;&nbsp;FIXED: the game's own rank 7 tooltip threw an error (it set `this.dl`, which is undefined<br>
+&nbsp;&nbsp;in that branch). It had never run because the base game had no title above rank 5 &mdash;<br>
+&nbsp;&nbsp;there are now 93 at rank 7. Ranks 1, 8, 9 and 10 had no colour at all<br>
+<br>
+
+<span style="color:gold;background-color:black">----MOD 2.2:</span><br>
+<span style="color:blue">[2026/09/08]</span><br>
+Perks now run the whole ladder &mdash; every skill has milestones at 10/25/50/60/75/90/110<br>
+&nbsp;&nbsp;(447 added; 81 of 94 skills previously gave nothing at all between level 51 and 110)<br>
+Perk rewards match the skill's type: resistances give resistance, absorptions give elemental defence,<br>
+&nbsp;&nbsp;combat gives STR and crit damage, mental gives INT and EXP, gathering gives energy<br>
+Critical damage from combat perks kept deliberately small &mdash; it is shared by 13 skills and compounds,<br>
+&nbsp;&nbsp;and at full value a crit reached 23x a normal swing, which made combat a coin flip on crits<br>
+The four added actions are earned now, not handed over on load<br>
+&nbsp;&nbsp;Toughness 4 &rarr; Endurance Drill, Harvesting 4 &rarr; Forage,<br>
+&nbsp;&nbsp;Temperance 5 &rarr; Circulate Qi, Literacy 8 &rarr; Practice Calligraphy<br>
+New settings checkbox "Unrestricted actions": run several actions at once, and start them anywhere<br>
+&nbsp;&nbsp;(off by default &mdash; both are limits the base game means to impose)<br>
+Three save slots, with a "saves" panel and a "new save" button in the bottom bar<br>
+&nbsp;&nbsp;Switching saves the slot you are leaving first; "delete the save" now deletes only the slot you are in<br>
+Changelog reachable from a "changelog" button in the bottom bar, not just the version number<br>
+<br>
+
+<span style="color:gold;background-color:black">----MOD 2.1:</span><br>
+<span style="color:blue">[2026/09/08]</span><br>
+Enemy scaling rewritten &mdash; it had been scaling the wrong fields<br>
+&nbsp;&nbsp;An enemy's STR is subtracted from your damage, so scaling it armoured them instead of<br>
+&nbsp;&nbsp;lengthening the fight. The tutorial needed ~63,000 swings and killed you in one;<br>
+&nbsp;&nbsp;everything from the southern forest onward was kill-in-1 / die-in-1<br>
+Difficulty is now solved per spawn against your actual power: ~8 swings to kill, ~20 to die<br>
+Enemies in an area's higher level band are genuinely harder, and each creature keeps its own character<br>
+Arena golems are proper boss fights rather than the softest thing in the game<br>
+<br>
+
+<span style="color:gold;background-color:black">----MOD 2.0:</span><br>
+<span style="color:blue">[2026/09/07]</span><br>
+The ~100 "discovered by playing" skills consolidated to 10, with the same total effect<br>
+Skill EXP curve replaced so level 110 is reachable in about six months at 1x speed<br>
+&nbsp;&nbsp;(the base game's curve made level 109&rarr;110 alone cost 1.16e14 xp)<br>
+The three added areas now stay hidden until golem arena IV is cleared, then open in order<br>
+Saves from before this update still load; skills that were merged away simply do not return<br>
+<br>
+</body>
+</html>
