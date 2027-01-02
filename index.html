@@ -217,7 +217,7 @@ var res = new Object();
 var database = new Object(); database.things = {}; var db = database.things; database.mobs = {}; database.c = {}; database.bestiary = {};
 const YEAR = 518400; const MONTH = 43200; const DAY = 1440; const WEEK = 10080; const HOUR = 60;
 const SILVER = 100; const GOLD = 10000; let tempt = new Date();
-global.lst_sve='?'; global.ver=532; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
+global.lst_sve='?'; global.ver=534; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
 global.sm=1; global.rm=0; global.bg_g=global.bg_r=global.bg_b=256;
 global.s_l=0; global.uid=1; global.cuid=1; global.menuo=0; global.lastmsgc=1; global.bstate= 0; global.btlflip=global.btlp=global.tickflip=false;
 global.sinv=[]; global.srcp=[]; global.drdata={};
@@ -477,7 +477,7 @@ function load(dt){
     for(let a in ttl) {if(ttl[a].have&&ttl[a].talent&&!ttl[a].tget){ttl[a].talent();ttl[a].tget=true}}
     if(str[20]){let a20 = JSON.parse(str[20]); for(let a in a20) {database.mastery[a20[a].id].data = a20[a].data}}
     if(str[21]){let a21 = JSON.parse(str[21]); for(let a in a21) {if(typeof a21=='object'){
-      global.treasures.push(database.treasure[a21[a][0]]);if(a21[a][1]) database.treasure[a21[a][0]].get = true}else global.treasures.push(database.treasure[a21[a]])}}
+      global.treasures.push(database.treasure[a21[a][0]]);if(a21[a][1]) database.treasure[a21[a][0]].get = true}else {global.treasures.push(database.treasure[a21[a]]);database.treasure[a21[a]].have=true}}}
     if(str[22]){let a22 = JSON.parse(str[22]); for(let a in a22) {
       let k = database.techs[a22[a].id]; global.ki.techs.push(k);
       for(let b in a22[a].stages){ let g = 0;
@@ -621,6 +621,10 @@ function load(dt){
   }
   if(global.stat.lastver<518){
     global.stat.rll = 0
+  }
+  if(global.stat.lastver<534){
+		if(skl.fgt.mlstn[4].g){skl.unc.p+= .1; skl.srdc.p+= .1}
+		if(skl.seye.mlstn[4].g){skl.unc.p+= .05; skl.srdc.p+= .05}
   }
   if(global.flags.gameone===false){
     global.current_l=chss.t1; smove(chss.t1);giveFurniture(furniture.frplc,null,false); let _b=giveFurniture(furniture.bed1,null,false); home.bed=_b;
@@ -3123,6 +3127,7 @@ skl.fgt.mlstn=[{lv:2,f:()=>{you.exp_t+=.02},p:()=>"EXP Gain +2%"},
                {lv:15,f:()=>{you.exp_t+=.08;altWM(.1);giveTitle(ttl.rok)},p:()=>"EXP Gain +8%, All Weapon Masteries EXP Gain +10%, New Title"},
                {lv:16,f:()=>{you.mods.cpwr+=.05},p:()=>"Critical Damage +5%"},
                ];
+                              
 skl.unc = new Skill(102); skl.unc.type=1;
 skl.unc.name = 'Unarmed M';
 skl.unc.bname = 'Unarmed Mastery';
@@ -4134,8 +4139,8 @@ item.wstn1.use=function(x){
 }
 
 item.bdgh = new Item(3013);
-item.bdgh.name='Bandage';
-item.bdgh.desc='Clean piece of thin sturdy cloth, perfect for wrapping and securing open wounds'+dom.dseparator+'<span style="color:lime">Somewhat stops bleeding</span>';
+item.bdgh.name='Clean Bandage';
+item.bdgh.desc='Piece of thin sturdy cloth, perfect for wrapping and securing open wounds'+dom.dseparator+'<span style="color:lime">Somewhat stops bleeding</span>';
 item.bdgh.stype=4;
 item.bdgh.use=function(){
   if(!effect.bled.active) {msg('You\'re not bleeding','orange');return}
@@ -13688,7 +13693,7 @@ quest.vghbsc.rar = 2
 quest.vghbsc.callback = function(){this.addTracker('get',x=>hasq([[item.bdgh,30],[item.hptn1,25],[acc.mdcag,3]],x))}
 quest.vghbsc.rwd=function(){you.karma++;giveWealth(skl.gred.use(270));giveItem(item.wpln);giveItem(item.mdc1a);giveExp(19000,30)}
 quest.vghbsc.goals=function(){
-  return[this.fq("Bandage:", item.bdgh.amount, 30)+'<br>'+this.fq("Lesser Healing Potion:", item.hptn1.amount, 25)+'<br>'+this.fq("Adhesive Bandage:", 0, 3,acc.mdcag)];
+  return[this.fq("Clean Bandage:", item.bdgh.amount, 30)+'<br>'+this.fq("Lesser Healing Potion:", item.hptn1.amount, 25)+'<br>'+this.fq("Adhesive Bandage:", 0, 3,acc.mdcag)];
 }
 
 quest.slmmg = new Quest(11);
@@ -15227,7 +15232,7 @@ rcp.appljc.res=[{item:item.appljc,amount:1},{item:item.frtplp,amount:1}];
 rcp.appljc.skl=[[skl.cook,.5,2]]
 
 rcp.bdgh = new Recipe(160);
-rcp.bdgh.name='Bandage';
+rcp.bdgh.name='Clean Bandage';
 rcp.bdgh.type = 2;
 rcp.bdgh.ctime = 22; rcp.bdgh.ctimes = {craft:true, alch:true, mult:true}
 rcp.bdgh.rec=[{item:item.cclth,amount:3},{item:item.watr,amount:4}];
@@ -18364,8 +18369,8 @@ function loseDp(itm,dp,f){
 }
 
 function altWM(n){
-  let wm = [skl.unc.p,skl.srdc.p,skl.knfc,skl.axc,skl.plrmc,skl.stfc,skl.bwc,skl.hmrc]
-  for(let a in wm) wm[a].p+=n;
+  let wm = [skl.unc,skl.srdc,skl.knfc,skl.axc,skl.plrmc,skl.stfc,skl.bwc,skl.hmrc]
+  for(let a in wm) wm[a].p+=n
 }
 
 function renderRcp(rcp){
@@ -19011,11 +19016,13 @@ function renderItem(obj){
       )}
     if(obj.slot===5||obj.slot===6){
       dom.eq_l = addElement(inv_slot_ics,'small',null,'eq_l'); dom.eq_l.innerHTML = 'L'; addDesc(dom.eq_l, obj);
+      let r1 = 72; if(obj.dss&&hasItem(acc.toolbx)) r1+=15; if(obj.dssb) r1+=15; dom.eq_l.style.right=r1
       dom.eq_l.addEventListener('click',()=>{if(issl()) return;if(obj.data.uid!==you.eqp[4].data.uid&&obj.data.uid!==you.eqp[5].data.uid) {obj.slot=5;equip(obj)} else if(obj.data.uid!==you.eqp[4].data.uid&&obj.data.uid===you.eqp[5].data.uid){unequip(obj);obj.slot=5;equip(obj)}else unequip(obj); obj._set_lr()});
       dom.eq_r = addElement(inv_slot_ics,'small',null,'eq_r'); dom.eq_r.innerHTML = 'R'; addDesc(dom.eq_r, obj);
+      let r2 = 44; if(obj.dss&&hasItem(acc.toolbx)) r2+=15; if(obj.dssb) r2+=15; dom.eq_r.style.right=r2
       dom.eq_r.addEventListener('click',()=>{if(issl()) return;if(obj.data.uid!==you.eqp[4].data.uid&&obj.data.uid!==you.eqp[5].data.uid) {obj.slot=6;equip(obj)} else if(obj.data.uid===you.eqp[4].data.uid&&obj.data.uid!==you.eqp[5].data.uid){unequip(obj);obj.slot=6;equip(obj)}else unequip(obj); obj._set_lr()});
       obj._set_lr = () => {dom.eq_l.style.backgroundColor='royalblue'; dom.eq_r.style.backgroundColor='royalblue'; if(obj.data.uid===you.eqp[4].data.uid) dom.eq_l.style.backgroundColor='crimson';if(obj.data.uid===you.eqp[5].data.uid) dom.eq_r.style.backgroundColor='crimson' }; obj._set_lr();
-    } else if(obj.slot>=8){
+    } else if(obj.slot>=8&&you.mods.eslots>1){
       obj._s_e = [];
       let accl = function(slot){
         let d = addElement(inv_slot_ics,'small',null,'eq_l');
@@ -19037,7 +19044,7 @@ function renderItem(obj){
       for(let a in you.eqp) if(you.eqp[a].id===acc.toolbx.id) tb[0]=you.eqp[a];
       if(objempty(tb)) tb = findworst(inv,acc.toolbx);
       if(!objempty(tb)) return tb[0]
-    }
+	 }
     if(findTb()){
       dom.inv_dss = addElement(inv_slot_ics,'span','dss_b','inv_s_v'); dom.inv_dss.innerHTML = '∥'; dom.inv_dss.style.right = b_offset; b_offset += 16;
       let tfill = function(){
@@ -21839,12 +21846,19 @@ chss.frstn3main2c1.onEnter=function(){
 chss.frstn3main2c2 = new Chs(198); chss.frstn3main2c2.map = ["Southern Forest","The Floor Is Stone"]; addtosector(sector.gcave,chss.frstn3main2c2);
 chss.frstn3main2c2.kicover={e:.002};
 chss.frstn3main2c2.sl=function(){
-  if(!canSee()) chs('It\'s to dark to advance!','lightgrey')
-  else {
-    chs('It\'s to dark to advance!')
-  }
-  chs('"<= Return"',false).addEventListener('click',()=>{
+  if(!canSee()) chs('It\'s to dark to advance!',false,'lightgrey')
+  else chs('Disgusting looking interior of a cave comes into views. The light flicker bounces from what seems to be clawmarks on walls and floor, with pieces of fur scattered around, some kind of bone and dried up gore',false)
+  chs('"<= Back away"',false).addEventListener('click',()=>{
     smove(chss.frstn3main2c,2);
+  });
+}
+
+chss.frstn3main2c3 = new Chs(199); chss.frstn3main2c2.map = ["Southern Forest",""]; addtosector(sector.gcave,chss.frstn3main2c3);
+chss.frstn3main2c3.kicover={e:.002};
+chss.frstn3main2c3.sl=function(){
+
+  chs('"<= Turn back"',false).addEventListener('click',()=>{
+    smove(chss.frstn3main2c2,2);
   });
 }
 
@@ -24131,7 +24145,7 @@ function dropC(crt,t = 1){
     }
   }
   if(crt.rnk<22) {let ar = ((crt.rnk>=6?crt.rnk+1:crt.rnk)-1)/3<<0; for(let a in global.rdrop[ar]) if(random()<global.rdrop[ar][a].c+(global.rdrop[ar][a].c/100*you.luck*luckmod(global.rdrop[ar][a].c))) giveItem(global.rdrop[ar][a].item,t,{loot:true,rank:true,mon:crt})}
-  if(global.flags.jnlu&&global.current_z.treasure&&random()<.00039){let tdb = []
+  if(global.flags.jnlu&&global.current_z.treasure&&random()<.00019){let tdb = []
     for(let a in global.current_z.treasure) for(let b in global.current_z.treasure[a]) if(!global.current_z.treasure[a][b].have) tdb.push(global.current_z.treasure[a][b])
     if(tdb.length===0) return; let t = select(tdb); t.have = true;
     giveItem(item.tmapsp).data.trs.push(t.id);
