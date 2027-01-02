@@ -24149,7 +24149,7 @@ function dropC(crt,t = 1){
     }
   }
   if(crt.rnk<22) {let ar = ((crt.rnk>=6?crt.rnk+1:crt.rnk)-1)/3<<0; for(let a in global.rdrop[ar]) if(random()<global.rdrop[ar][a].c+(global.rdrop[ar][a].c/100*you.luck*luckmod(global.rdrop[ar][a].c))) giveItem(global.rdrop[ar][a].item,t,{loot:true,rank:true,mon:crt})}
-  if(global.flags.jnlu&&global.current_z.treasure&&random()<.100019){let tdb = []
+  if(global.flags.jnlu&&global.current_z.treasure&&random()<.00019){let tdb = []
     for(let a in global.current_z.treasure) for(let b in global.current_z.treasure[a]) if(!global.current_z.treasure[a][b].have) tdb.push(global.current_z.treasure[a][b])
     if(tdb.length===0) return; let t = select(tdb); t.have = true;
     giveItem(item.tmapsp).data.trs.push(t.id);
