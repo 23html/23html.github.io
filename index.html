@@ -217,7 +217,7 @@ var res = new Object();
 var database = new Object(); database.things = {}; var db = database.things; database.mobs = {}; database.c = {}; database.bestiary = {};
 const YEAR = 518400; const MONTH = 43200; const DAY = 1440; const WEEK = 10080; const HOUR = 60;
 const SILVER = 100; const GOLD = 10000; let tempt = new Date();
-global.lst_sve='?'; global.ver=541; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
+global.lst_sve='?'; global.ver=542; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
 global.sm=1; global.rm=0; global.bg_g=global.bg_r=global.bg_b=256;
 global.s_l=0; global.uid=1; global.cuid=1; global.menuo=0; global.lastmsgc=1; global.bstate= 0; global.btlflip=global.btlp=global.tickflip=false;
 global.sinv=[]; global.srcp=[]; global.drdata={};
@@ -628,6 +628,9 @@ function load(dt){
   }
   if(global.stat.lastver<536){
 		if(global.flags.slotphunt==false){chss.frstn1b1.data.slotphunt = time.minute+DAY}
+  }
+  if(global.stat.lastver<542){
+		if(quest.bkbread.data.started&&!quest.bkbread.data.finished){delete global.flags.grc1ke; global.flags.grc1ke2=true; chss.grc1k.data.lockedin = true;smove(chss.grc1k,1)}
   }
   
   if(global.flags.gameone===false){
@@ -22234,12 +22237,12 @@ chss.grc1k.sl=function(){
   if(global.flags.grc1ke){
     chs('Shelves full, ovens well stocked and emanating pleasant smells and radiating warmth, everything is clean and organized. You could live here if it was possible, this place is so nice',true);
     chs('"Listen to the intricacies of this spacious and cozy kitchen"',false,'lime').addEventListener('click',()=>{
-      skip(HOUR*1.5<<0);
+      skip(HOUR*1.5<<0); 
       chs('And so over an hour passes. This nice grandma had a lot say about her workplace',true);
       chs('"Ah..."',false).addEventListener('click',()=>{
         chs('Old Lady: All right all right, no more nagging! You wanted to help, and because you visit often and buy plenty, how about this? Everyone loves crisp, freshly baked bread, there\'s nothing surprising about it flying off the shelves first, ahead of everything else! Why don\'t you make an extra batch for today, hmm? .. Oh dear, can\'t leave the counter empty for too long. Study this by yourself, you\'re such a smart kid, you\'ll get it right away! And don\'t worry about making any mistakes, this old lady will return once in a while to check on your progress! Ah, take the ingredients from that counter over there and that shelf right beside it, you will have just enough! Be good now!<br><span style="color:lightgrey">...<br>...and you are left by yourself and a kitchen full of possibilities</span>',true);
         chs('"I\'ll do my best!"',false).addEventListener('click',()=>{
-          giveItem(item.brdbn); giveQst(quest.bkbread); delete global.flags.grc1ke; global.flags.grc1ke2=true; chss.grc1k.sl();
+          giveItem(item.brdbn); giveQst(quest.bkbread); delete global.flags.grc1ke; global.flags.grc1ke2=true; chss.grc1k.data.lockedin = true; chss.grc1k.sl();
         });
       });
     });
@@ -22265,12 +22268,12 @@ chss.grc1k.sl=function(){
       });
     });
     chs('"<= Leave"',false).addEventListener('click',()=>{
-      if(!global.flags.grc1ke2) msg('You can\'t just leave! You\'re not done with your task yet','red');else smove(chss.grc1,3);
+      if(global.flags.grc1ke2) msg('You can\'t just leave! You\'re not done with your task yet','red');else smove(chss.grc1,3);
     });
   }
 }
 chss.grc1k.onStay = function(){
-	reenter();
+	if(chss.grc1k.data.lockedin)reenter();
   if(time.minute>chss.grc1k.data.when+DAY&&!global.incraft){msg('Old Lady: Alright dear your time is up, you can go home now!','yellow'); smove(chss.grc1,1)}
 }
 
