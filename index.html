@@ -217,7 +217,7 @@ var res = new Object();
 var database = new Object(); database.things = {}; var db = database.things; database.mobs = {}; database.c = {}; database.bestiary = {};
 const YEAR = 518400; const MONTH = 43200; const DAY = 1440; const WEEK = 10080; const HOUR = 60;
 const SILVER = 100; const GOLD = 10000; let tempt = new Date();
-global.lst_sve='?'; global.ver=534; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
+global.lst_sve='?'; global.ver=535; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
 global.sm=1; global.rm=0; global.bg_g=global.bg_r=global.bg_b=256;
 global.s_l=0; global.uid=1; global.cuid=1; global.menuo=0; global.lastmsgc=1; global.bstate= 0; global.btlflip=global.btlp=global.tickflip=false;
 global.sinv=[]; global.srcp=[]; global.drdata={};
@@ -7367,11 +7367,11 @@ item.bskwr = new Item(283);
 item.bskwr.name='Big Skewer'; item.bskwr.val = 67; item.bskwr.rot = [.3,.55,.25,.5]
 item.bskwr.desc = () => 'A bunch of meat on a stick, roasted over fire. With how heavy this skewer is having all the meat dangling from it, you will surely attract much hungry wildlife if you cook it in the vicinity of fields or forests. Caution advised!'+dom.dseparator+'Restores<span style=\'color:lime\'> '+edesc(item.bskwr)+' </span>energy';
 item.bskwr.stype = 4;
-item.bskwr.onChange = (x,y) => getRotC(x,y,item.rtnmt,.5)
+item.bskwr.onChange = (x,y) => {getRotC(x,y,item.rtnmt,.5); giveItem(wpn.stk2,x).dp=randf(1,2)}
 item.bskwr.fb = function(){you.stra+=.3;you.stat_p[1]+=.01}
 item.bskwr.fbd = "STR +0.3, "+col('STR Training Potential +1%','hotpink')
 item.bskwr.use = function(){
-  eat(this); skl.glt.use(14); global.stat.fooda++; giveItem(wpn.stk2).dp=randf(1,2)
+  eat(this); skl.glt.use(14); global.stat.fooda++; giveItem(wpn.stk2,x).dp=randf(.5,2)
 }
 
 item.lmwtr = new Item(284);
@@ -7407,7 +7407,7 @@ item.vskwr = new Item(287);
 item.vskwr.name='Village Skewer'; item.vskwr.val = 25;
 item.vskwr.desc = () => 'Three types of vegetables on a stick, roasted by fire. Nothing here needs roasting, but that tinge of smokiness is quite good. The lack of meat is a somewhat distracting'+dom.dseparator+'Restores<span style=\'color:lime\'> '+edesc(item.vskwr)+' </span>energy';
 item.vskwr.stype = 4; item.vskwr.rot = [.12,.17,.4,.5];
-item.vskwr.onChange = (x,y) => {getRotC(x,y,item.rtvg,1); giveItem(wpn.stk2).dp=.5}
+item.vskwr.onChange = (x,y) => {getRotC(x,y,item.rtvg,1); giveItem(wpn.stk2).dp=randf(.5,2)}
 item.vskwr.fb = function(){you.hpa+=10;you.agla+=.25}
 item.vskwr.fbd = 'HP +10, AGL +0.25'
 item.vskwr.use = function(){
