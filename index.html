@@ -217,7 +217,7 @@ var res = new Object();
 var database = new Object(); database.things = {}; var db = database.things; database.mobs = {}; database.c = {}; database.bestiary = {};
 const YEAR = 518400; const MONTH = 43200; const DAY = 1440; const WEEK = 10080; const HOUR = 60;
 const SILVER = 100; const GOLD = 10000; let tempt = new Date();
-global.lst_sve='?'; global.ver=539; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
+global.lst_sve='?'; global.ver=540; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
 global.sm=1; global.rm=0; global.bg_g=global.bg_r=global.bg_b=256;
 global.s_l=0; global.uid=1; global.cuid=1; global.menuo=0; global.lastmsgc=1; global.bstate= 0; global.btlflip=global.btlp=global.tickflip=false;
 global.sinv=[]; global.srcp=[]; global.drdata={};
@@ -524,7 +524,7 @@ function load(dt){
   if(global.flags.tipsnd) dom.ct_bt4_121b.checked=true;
   if(global.flags.invrsrt) dom.ct_bt4_111b21.checked=true; if(global.flags.invrsrtrs) dom.ct_bt4_111b22.checked=true;
   if(global.flags.sklgind) dom.ct_bt4_131b.checked=true; if(ttl.strglr.have) dom.ct_bt4_13.style.display='';
-  if(global.flags.gotring) you.mods.stg.push(3064);
+  if(global.flags.gotring) you.mods.stg=[3063,3064]
   //if(global.flags.msgtm===true)dom.ct_bt4_61b.checked=true;
 
   ////patch things
@@ -1233,7 +1233,7 @@ ttl.cosnch.name = 'Miser';
 ttl.cosnch.desc = 'You noticed and picked even the smallest, cheapest coins regular shop customers carelessly drop, and now that you found 50... Every little bit counts'
 
 ttl.neet4 = new Title(131);
-ttl.neet4.name = 'Forgotten'; ttl.neet4.rar=4; ttl.neet4.rars=true;
+ttl.neet4.name = 'Neglected'; ttl.neet4.rar=4; ttl.neet4.rars=true;
 ttl.neet4.desc = 'Staying hidden for several generations has completely erased your existence. Nobody knows or recognizes you anymore, perhaps just a couple of very old people have seen you several times when they were much younger, but they have not remembered you since then';
 
 ttl.itmbrd = new Title(132);
@@ -19490,6 +19490,7 @@ function chs_spec(type,x,x2){
         if(state==10){
           if(you.eqp[0].dp>0&&you.eqp[0].wtype==2){
             you.sat-=1.25*(1-skl.wdc.lvl*.04); if(you.sat<0) you.sat = 0;
+            giveSkExp(skl.wdc,(you.eqp[0].cutpower+((you.eqp[0].cutpower*you.str*.001)*(1+skl.wdc.lvl*.05)+you.str*.02))*.1)
             target.hp -= you.eqp[0].cutpower+(you.eqp[0].cutpower*you.str*.001)*(1+skl.wdc.lvl*.05)+you.str*.02; 
             if(target.hp<=0){
               target.hp=0; state = 3; lswitch(); ch_1f4.innerHTML = col('The tree was felled!','lightgrey'); fade(ch_1f4,170);
@@ -20141,7 +20142,7 @@ function smove(where,lv,data){//1 close distance(no exp) //2 can stumble //4 ign
     let k = chs('"Pick stuff from the ground"',false,'sandybrown'); k.addEventListener('click',()=>{
       if(!global.flags.gotring){
         chs('Hold on, there is something important you should retrieve........ Ah, here it is! It\'s the storage ring you\'ve been keeping in your backpack all this time. Obviously you can\'t fit all your things in this backpack alone, but it conceals the fact that you have this ring. You will need it on your finger if you wish to carry large heavy things',true);
-        chs('"Let\'s equip it"',false).addEventListener('click',function(){msg('You put on your <span style="color:coral">'+item.strg1.name+'</span>','cyan',item.strg1);  you.mods.stg.push(3064); global.flags.gotring=true; reenter()});
+        chs('"Let\'s equip it"',false).addEventListener('click',function(){msg('You put on your <span style="color:coral">'+item.strg1.name+'</span>','cyan',item.strg1);  you.mods.stg=[3063,3064]; global.flags.gotring=true; reenter()});
       } else {
         let con; for(let a in containers) if(containers[a].data.uid===global.current_l.data.loot) {con=containers[a]; break}
         chs_spec(3,con.data.uid);
@@ -20958,7 +20959,7 @@ chss.whssvgq3.sl=function(){
         chs('"!!?"',false).addEventListener('click',()=>{
           chs(col('Aged Carpenter: This is the bastard that ruined the warehouse! Everyone, pursue that criminal!'+col('<br><br>... ...','grey'),'yellowgreen'),true);
           chs('"Everyone spread out... You have nothing else to do here"',false).addEventListener('click',()=>{
-            smove(chss.mrktvg1,2);
+            smove(chss.mrktvg1,2); global.flags.tbxgtqptf=true; 
           });
         });
       });
@@ -21850,8 +21851,8 @@ chss.frstn3main2c1.onEnter=function(){
 chss.frstn3main2c2 = new Chs(198); chss.frstn3main2c2.map = ["Southern Forest","The Floor Is Stone"]; addtosector(sector.gcave,chss.frstn3main2c2);
 chss.frstn3main2c2.kicover={e:.002};
 chss.frstn3main2c2.sl=function(){
-  if(!canSee()) chs('It\'s to dark to advance!',false,'lightgrey')
-  else chs('Disgusting looking interior of a cave comes into views. The light flicker bounces from what seems to be clawmarks on walls and floor, with pieces of fur scattered around, some kind of bone and dried up gore',false)
+  if(!canSee()) chs('It\'s to dark to advance!',true,'lightgrey')
+  else chs('Disgusting looking interior of a cave comes into views. The light flicker bounces from what seems to be clawmarks on walls and floor, with pieces of fur scattered around, some kind of bone and dried up gore',true)
   chs('"<= Back away"',false).addEventListener('click',()=>{
     smove(chss.frstn3main2c,2);
   });
@@ -22011,7 +22012,7 @@ chss.mrktvg1.sl=function(){
             chs('"Ah..."',false).addEventListener('click',()=>{smove(chss.lsmain1,2)});
           }
         });
-        if(quest.grds1.data.t>=4&&!quest.bdchkbk.data.started) chs('"You look bored"',false,'yellow').addEventListener('click',()=>{
+        if(quest.grds1.data.t>=4&&!quest.bdchkbk.data.started&&!quest.bdchkbk.data.done) chs('"You look bored"',false,'yellow').addEventListener('click',()=>{
           chs('Lookout Guard: This hellhole is the most boring place in the province! Just look at me, I\'m getting covered in moss and cobwebs always rotting away at this post, at this rate I\'ll turn into a statue and the superstitious villagers will start leaving their offerings for good luck and whatnot...<br>  Haaaaaaaaaaaahhhhhhh..........<br><br><span style="color:lightgrey">wow, that sounded like the deepest sigh you\'ve ever heard</span>',true);
           chs('"Can imagine, can imagine..."',false).addEventListener('click',()=>{
             chs('Lookout Guard: I\'d rather get sent to the frontlines. Or at least do rounds patrolling the village, kick some rock, stretch my legs, stab a tree. The forests here sure are nice. But nooo, not allowed! It\'s forbidden to even step out and swing a spear for a minute, soon all the calluses on my palms will heal up. How shameful. Ahhh, why am I even complaining to you, nothing will change. Listen, can you do me a favour and get me something to read? Anything at all, doesn\'t matter what. I\'ll go insane if I can\'t kill some time!</span>',true);
