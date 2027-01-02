@@ -427,8 +427,8 @@ function load(dt){
     if(global.flags.civil===false&&global.flags.btl===true) area_init(database.areas[a1.x])
     dom.d2.innerHTML = you.name; eqpres();
     let a3 = JSON.parse(str[6]); global.flags.loadstate=true;
-    for(let a in a3) console.log(a3[a].id+' '+db[a3[a].id])//if(!db[a3[a].id].slot) {let b = giveItem(db[a3[a].id],a3[a].am,{ignore:true,fi:true,x:1}); b.new = false}
-    //else {let b = giveItem(db[a3[a].id],1,{ignore:true,x:1}); if(db[a3[a].id].slot===5&&you.eqp[5].id===10000) b.slot=6; b.new = false; for(let c in a3[a].data) b.data[c] = a3[a].data[c]; b.dp = a3[a].dp; if(a3[a].toeq) {if(a3[a].toeq!==true)b.slot=a3[a].toeq; equip(b,{save:true})}}
+    for(let a in a3) if(!db[a3[a].id].slot) {let b = giveItem(db[a3[a].id],a3[a].am,{ignore:true,fi:true,x:1}); b.new = false}
+    else {let b = giveItem(db[a3[a].id],1,{ignore:true,x:1}); if(db[a3[a].id].slot===5&&you.eqp[5].id===10000) b.slot=6; b.new = false; for(let c in a3[a].data) b.data[c] = a3[a].data[c]; b.dp = a3[a].dp; if(a3[a].toeq) {if(a3[a].toeq!==true)b.slot=a3[a].toeq; equip(b,{save:true})}}
     if(you.eqp[0].id===10000){you.eqp[0]=eqp.dummyun; you.eqp[0].cls[2]=you.lvl/4<<0;you.eqp[0].aff[0]=you.lvl/5<<0;you.eqp[0].ctype=2}
     let a5 = JSON.parse(str[7]); let xx=0; for (let o in area) if(a5[xx]) area[o].size=a5[xx++]//||area[o].size;
     let a8 = JSON.parse(str[8]); for(let a in a8) dar[a8[a]] = true;
