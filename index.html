@@ -217,7 +217,7 @@ var res = new Object();
 var database = new Object(); database.things = {}; var db = database.things; database.mobs = {}; database.c = {}; database.bestiary = {};
 const YEAR = 518400; const MONTH = 43200; const DAY = 1440; const WEEK = 10080; const HOUR = 60;
 const SILVER = 100; const GOLD = 10000; let tempt = new Date();
-global.lst_sve='?'; global.ver=549; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
+global.lst_sve='?'; global.ver=550; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
 global.sm=1; global.rm=0; global.bg_g=global.bg_r=global.bg_b=256;
 global.s_l=0; global.uid=1; global.cuid=1; global.menuo=0; global.lastmsgc=1; global.bstate= 0; global.btlflip=global.btlp=global.tickflip=false;
 global.sinv=[]; global.srcp=[]; global.drdata={};
@@ -18828,7 +18828,7 @@ function unequip(w,flags = {}){if(!w.data||!w.data.uid) return;
   if(w.agl) you.agla-=w.agl; if(w.int) you.inta-=w.int; if(w.spd) you.spda-=w.spd;
   let ldm = dom['d7_slot_'+w.slot]; ldm.innerHTML = global.text.sslot[w.slot-1]; ldm.removeAttribute('style'); ldm.style.color='grey';
   if(global.dscr.did==10)global.dscr.style.display='none';
-  if(w.slot===1) {you.eqp[0] = eqp.dummyun; you.eqp[0].cls[2]=you.lvl/5<<0;you.eqp[0].aff[0]=you.lvl/8<<0;you.eqp[0].ctype=2}
+  if(w.slot===1) {you.eqp[0] = eqp.dummyun; you.eqp[0].cls[2]=you.lvl/4<<0;you.eqp[0].aff[0]=you.lvl/5<<0;you.eqp[0].ctype=2}
   if(!flags.save) {you.stat_r(); update_d(); rsort(global.rm)}; if(dom.abtme)dom.abtme._update();if(w._clear_e) w._clear_e();
 }
 
@@ -20134,7 +20134,7 @@ function clr_chs(){
   empty(dom.ctr_21); empty(dom.ctr_22);
 }
 
-function smove(where,lv,data){//1 close distance(no exp) //2 can stumble //4 ignore immobility //8 is save
+function smove(where,lv,data){//1 close distance(no exp) //2 can stumble //4 ignore immobility //8 is save //16 no window refresh
   if(global.flags.loadstate) return;
   if(!canMove(you)&&!(lv&1<<2)) return false;
   if(effect.drunk.active&&lv&1<<1) if(random()<global.stat.dnklvl*.15) return msg('You stumble','brown'); test.cfttt++;
@@ -20170,12 +20170,12 @@ function smove(where,lv,data){//1 close distance(no exp) //2 can stumble //4 ign
   if(global.flags.btl===false&&global.current_m.id!=creature.default.id) {
     if(global.shiftid===102&&global.current_m.eff.indexOf(global.shiftitem.item)==global.current_m.eff.length-1) global.dscr.style.display='none'; global.current_m = creature.default; global.current_m.eff=[]; empty(dom.d101m);  dom.d5_1_1m.update(); update_m(); dom.hit_c();
   }
-  lbarrnd(0); global.flags.rdng = false;
+  if(!(lv&1<<4)) lbarrnd(0); global.flags.rdng = false;
   clearInterval(timers.getmats); clearInterval(timers.climb); delete global.lastcdelta; delete global.acccdelta; delete global.flags.savemove
   if(global.current_l.deep) return wFormat(' ??? ??? ','lightgrey','inherit');
 }
 
-function reenter(){smove(global.current_l,1)}
+function reenter(x){smove(global.current_l,x?x+1:1)}
 
 function dropLoot(c){
   if(!global.current_l.data.loot){
@@ -22284,7 +22284,7 @@ chss.grc1k.sl=function(){
   }
 }
 chss.grc1k.onStay = function(){
-	if(chss.grc1k.data.lockedin)reenter();
+	if(chss.grc1k.data.lockedin) reenter(16);
   if(time.minute>chss.grc1k.data.when+DAY&&!global.incraft){msg('Old Lady: Alright dear your time is up, you can go home now!','yellow'); smove(chss.grc1,1)}
 }
 
