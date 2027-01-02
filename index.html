@@ -217,7 +217,7 @@ var res = new Object();
 var database = new Object(); database.things = {}; var db = database.things; database.mobs = {}; database.c = {}; database.bestiary = {};
 const YEAR = 518400; const MONTH = 43200; const DAY = 1440; const WEEK = 10080; const HOUR = 60;
 const SILVER = 100; const GOLD = 10000; let tempt = new Date();
-global.lst_sve='?'; global.ver=547; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
+global.lst_sve='?'; global.ver=548; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
 global.sm=1; global.rm=0; global.bg_g=global.bg_r=global.bg_b=256;
 global.s_l=0; global.uid=1; global.cuid=1; global.menuo=0; global.lastmsgc=1; global.bstate= 0; global.btlflip=global.btlp=global.tickflip=false;
 global.sinv=[]; global.srcp=[]; global.drdata={};
@@ -18191,7 +18191,8 @@ function tattack(pow,aff,cls){
   //let hit = 101((you.agl+agl_bonus/2)*you.efficiency())/((spd*5+m.agl))*130+5+ddat.b;
   giveSkExp(skl.thr,1); giveSkExp(skl.fgt,skl.thr.lvl*5+1);
   //if(rand(100)<hit){
-  dmg = Math.round(((1+you.str_r*.05)*(you.efficiency()+1+skl.thr.lvl*.03)*(pow)*(ddat.a+1)/(m.cls[cls]+1))/2+pow); global.stat.dmgdt+=dmg;
+  dmg = Math.round(((1+you.str_r*.05)*(you.efficiency()+1+skl.thr.lvl*.03)*(pow)*(ddat.a+1)/(m.cls[cls]+1))/2+pow);
+  if(dmg<0) dmg = 0; dmg+=rand(1,5); global.stat.dmgdt+=dmg;
   global.stat.ithr++;
   if(!global.flags.m_blh)msg('You hit '+m.name+' for <span style="color:hotpink">'+dmg+'</span> damage','yellow');
   if(loseHp(dmg,m)) m.onDeath(you); shakemon(dom.d1m,0);
