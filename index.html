@@ -217,7 +217,7 @@ var res = new Object();
 var database = new Object(); database.things = {}; var db = database.things; database.mobs = {}; database.c = {}; database.bestiary = {};
 const YEAR = 518400; const MONTH = 43200; const DAY = 1440; const WEEK = 10080; const HOUR = 60;
 const SILVER = 100; const GOLD = 10000; let tempt = new Date();
-global.lst_sve='?'; global.ver=537; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
+global.lst_sve='?'; global.ver=539; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
 global.sm=1; global.rm=0; global.bg_g=global.bg_r=global.bg_b=256;
 global.s_l=0; global.uid=1; global.cuid=1; global.menuo=0; global.lastmsgc=1; global.bstate= 0; global.btlflip=global.btlp=global.tickflip=false;
 global.sinv=[]; global.srcp=[]; global.drdata={};
@@ -15673,7 +15673,7 @@ rcp.cpaste = new Recipe(203);
 rcp.cpaste.name='Cleaning Paste';
 rcp.cpaste.type = 5; rcp.cpaste.cls = 'lye';
 rcp.cpaste.ctime = 3; rcp.cpaste.ctimes = {craft:true, mult:true}
-rcp.cpaste.rec=[{item:item.lye0,amount:1},{item:item.bdst,amount:1},{item:item.slm,amount:3},{item:item.coal2a,amount:1}];
+rcp.cpaste.rec=[{item:item.lye0,amount:1},{item:item.bdst,amount:3},{item:item.slm,amount:3},{item:item.coal2a,amount:1}];
 rcp.cpaste.res=[{item:item.cpaste,amount:1}];
 rcp.cpaste.skl=[[skl.crft,.5,2],[skl.alch,.5,2]]
 
@@ -15681,7 +15681,7 @@ rcp.bdst1 = new Recipe(204);
 rcp.bdst1.name='Bone Dust';
 rcp.bdst1.type = 5; rcp.bdst1.cls = 'dust';
 rcp.bdst1.ctime = 25; rcp.bdst1.ctimes = {craft:true, self:true, mult:true}
-rcp.bdst1.rec=[{item:item.sbone,amount:10}];
+rcp.bdst1.rec=[{item:item.sbone,amount:5}];
 rcp.bdst1.res=[{item:item.bdst,amount:1}];
 rcp.bdst1.skl=[[skl.crft,.8,1],[skl.alch,.5,1]]
 rcp.bdst1.srect=['Grinding tool rank: 1'];
