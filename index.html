@@ -217,7 +217,7 @@ var res = new Object();
 var database = new Object(); database.things = {}; var db = database.things; database.mobs = {}; database.c = {}; database.bestiary = {};
 const YEAR = 518400; const MONTH = 43200; const DAY = 1440; const WEEK = 10080; const HOUR = 60;
 const SILVER = 100; const GOLD = 10000; let tempt = new Date();
-global.lst_sve='?'; global.ver=525; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
+global.lst_sve='?'; global.ver=527; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
 global.sm=1; global.rm=0; global.bg_g=global.bg_r=global.bg_b=256;
 global.s_l=0; global.uid=1; global.cuid=1; global.menuo=0; global.lastmsgc=1; global.bstate= 0; global.btlflip=global.btlp=global.tickflip=false;
 global.sinv=[]; global.srcp=[]; global.drdata={};
@@ -20864,6 +20864,12 @@ chss.whssvgqt.sl=function(){
         smove(chss.whssvgq3,1);
       });
     }else if(item.trsh01.have&&item.trsh03.have){
+      chs(col('Old Murim Militant: Hm. Not bad. Take it back to the field for dismantling, and you\'re done','burlywood'),true);
+      chs('"Roger"',false).addEventListener('click',()=>{
+        smove(chss.whssvgq3,1);
+      });
+    }
+    else {
       chs(col('Old Murim Militant: Hm. Not bad. Take it back to the field for dismantling, and you\'re done','burlywood'),true);
       chs('"Roger"',false).addEventListener('click',()=>{
         smove(chss.whssvgq3,1);
