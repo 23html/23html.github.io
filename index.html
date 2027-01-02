@@ -217,7 +217,7 @@ var res = new Object();
 var database = new Object(); database.things = {}; var db = database.things; database.mobs = {}; database.c = {}; database.bestiary = {};
 const YEAR = 518400; const MONTH = 43200; const DAY = 1440; const WEEK = 10080; const HOUR = 60;
 const SILVER = 100; const GOLD = 10000; let tempt = new Date();
-global.lst_sve='?'; global.ver=536; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
+global.lst_sve='?'; global.ver=537; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
 global.sm=1; global.rm=0; global.bg_g=global.bg_r=global.bg_b=256;
 global.s_l=0; global.uid=1; global.cuid=1; global.menuo=0; global.lastmsgc=1; global.bstate= 0; global.btlflip=global.btlp=global.tickflip=false;
 global.sinv=[]; global.srcp=[]; global.drdata={};
@@ -477,7 +477,7 @@ function load(dt){
     for(let a in ttl) {if(ttl[a].have&&ttl[a].talent&&!ttl[a].tget){ttl[a].talent();ttl[a].tget=true}}
     if(str[20]){let a20 = JSON.parse(str[20]); for(let a in a20) {database.mastery[a20[a].id].data = a20[a].data}}
     if(str[21]){let a21 = JSON.parse(str[21]); for(let a in a21) {if(typeof a21=='object'){
-      global.treasures.push(database.treasure[a21[a][0]]);if(a21[a][1]) database.treasure[a21[a][0]].get = true;database.treasure[a21[a]].have=true}else {global.treasures.push(database.treasure[a21[a]]);database.treasure[a21[a]].have=true}}}
+      global.treasures.push(database.treasure[a21[a][0]]); if(a21[a][1]) database.treasure[a21[a][0]].get = true;database.treasure[a21[a][0]].have=true}else {global.treasures.push(database.treasure[a21[a]]);database.treasure[a21[a]].have=true}}}
     if(str[22]){let a22 = JSON.parse(str[22]); for(let a in a22) {
       let k = database.techs[a22[a].id]; global.ki.techs.push(k);
       for(let b in a22[a].stages){ let g = 0;
@@ -629,7 +629,6 @@ function load(dt){
   if(global.stat.lastver<536){
 		if(global.flags.slotphunt==false){chss.frstn1b1.data.slotphunt = time.minute+DAY}
   }
-  
   
   if(global.flags.gameone===false){
     global.current_l=chss.t1; smove(chss.t1);giveFurniture(furniture.frplc,null,false); let _b=giveFurniture(furniture.bed1,null,false); home.bed=_b;
