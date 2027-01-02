@@ -217,7 +217,7 @@ var res = new Object();
 var database = new Object(); database.things = {}; var db = database.things; database.mobs = {}; database.c = {}; database.bestiary = {};
 const YEAR = 518400; const MONTH = 43200; const DAY = 1440; const WEEK = 10080; const HOUR = 60;
 const SILVER = 100; const GOLD = 10000; let tempt = new Date();
-global.lst_sve='?'; global.ver=544; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
+global.lst_sve='?'; global.ver=545; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
 global.sm=1; global.rm=0; global.bg_g=global.bg_r=global.bg_b=256;
 global.s_l=0; global.uid=1; global.cuid=1; global.menuo=0; global.lastmsgc=1; global.bstate= 0; global.btlflip=global.btlp=global.tickflip=false;
 global.sinv=[]; global.srcp=[]; global.drdata={};
@@ -3890,7 +3890,7 @@ skl.tnct.desc =()=> 'Persevere through continuous grueling battles'+dom.dseparat
 skl.tnct.onLevel=function(){giveSkExp(skl.wrath,this.lvl)}
 skl.tnct.use=function(){return Math.min(global.stat.bttl_/26000,.07+skl.tnct.lvl*.03)}
 skl.tnct.mlstn=[{lv:1,f:()=>{you.agla+=1;you.exp_t+=.03},p:()=>"AGL +1, SAT +3, EXP Gain +3%"},
-                {lv:2,f:()=>{skl.ptnc.p+=.05;skl.tghs.p+=.05},p:()=>hasSk(skl.ptnc)+" EXP Gain +5%, "+hasSk(skl.tghs)+" EXP Gain +5%, New Title"},
+                {lv:2,f:()=>{skl.ptnc.p+=.05;skl.tghs.p+=.05},p:()=>hasSk(skl.ptnc)+" EXP Gain +5%, "+hasSk(skl.tghs)+" EXP Gain +5%"},
                 {lv:3,f:()=>{you.stra+=1;you.hpa+=25;giveTitle(ttl.tnct1);skl.mdt.p+=.01},p:()=>"STR +1, HP +25, Meditation EXP Gain +1%, New Title"},
                 {lv:4,f:()=>{you.agla+=2;skl.ptnc.p+=.04;skl.walk.p+=.07},p:()=>"AGL +2, Patience EXP Gain +4%, Walking EXP Gain +7%"},
                 {lv:5,f:()=>{you.mods.sbonus+=.01;skl.fdpnr.p+=.06;giveTitle(ttl.tnct2);},p:()=>"Energy Effectiveness +1%, Survival EXP Gain +6%, New Title"},
