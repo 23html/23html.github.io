@@ -217,7 +217,7 @@ var res = new Object();
 var database = new Object(); database.things = {}; var db = database.things; database.mobs = {}; database.c = {}; database.bestiary = {};
 const YEAR = 518400; const MONTH = 43200; const DAY = 1440; const WEEK = 10080; const HOUR = 60;
 const SILVER = 100; const GOLD = 10000; let tempt = new Date();
-global.lst_sve='?'; global.ver=548; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
+global.lst_sve='?'; global.ver=549; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
 global.sm=1; global.rm=0; global.bg_g=global.bg_r=global.bg_b=256;
 global.s_l=0; global.uid=1; global.cuid=1; global.menuo=0; global.lastmsgc=1; global.bstate= 0; global.btlflip=global.btlp=global.tickflip=false;
 global.sinv=[]; global.srcp=[]; global.drdata={};
@@ -3410,7 +3410,7 @@ skl.thr.use=function(x,y){return {a:this.lvl/5,b:this.lvl*5}}
 skl.thr.mlstn=[{lv:2,f:()=>{you.agla+=2},p:()=>"AGL +2"},
                {lv:3,f:()=>{you.stra++;you.agla++},p:()=>"STR +1, AGL +1"},
                {lv:4,f:()=>{you.exp_t+=.03;you.sata+=3;you.mods.cpwr+=.02;},p:()=>"+3 SAT, Crit Damage +2%, EXP Gain +3%"},
-               {lv:5,f:()=>{skl.jdg.p+=.1;skl.scout.p+=.1;you.agla++},p:()=>"AGL +1, Perception EXP Gain +10%, Judgement EXP Gain +10%"},
+               {lv:5,f:()=>{skl.jdg.p+=.1;skl.scout.p+=.1;you.agla++},p:()=>"AGL +1, Perception EXP Gain +10%, "+hasSk(skl.jdg)+" EXP Gain +10%"},
                ];
 
 skl.bwc = new Skill(122); skl.bwc.type=1;
@@ -3516,7 +3516,7 @@ skl.war.use=function(x,y){return this.lvl*.005}
 skl.war.mlstn=[{lv:1,f:()=>{you.stra+=1; you.exp_t+=.02},p:()=>"STR +1, EXP Gain +2%"},
                {lv:3,f:()=>{skl.fgt.p+=.05, skl.seye.p+=.05, you.agla+=1},p:()=>"AGL +1, Fighting EXP Gain +5%, "+hasSk(skl.seye)+" EXP Gain +5%"},
                {lv:5,f:()=>{giveTitle(ttl.war1);you.exp_t+=.1,skl.tghs.p+=.05},p:()=>"EXP Gain +10%, "+hasSk(skl.tghs)+" EXP Gain +5%, New Title"},
-               {lv:6,f:()=>{you.inta+=1;skl.dth.p+=.07},p:()=>"INT +1, Death EXP Gain +7%"},
+               {lv:6,f:()=>{you.inta+=1;skl.dth.p+=.07},p:()=>"INT +1, "+hasSk(skl.dth)+" EXP Gain +7%"},
                {lv:7,f:()=>{you.aff[0]+=2;you.exp_t+=.05;giveTitle(ttl.war2);},p:()=>"EXP Gain +5%, Physical ATK +2, New Title"},
                {lv:8,f:()=>{skl.wis.p+=.07;skl.tnct.p+=.05},p:()=>"Tenacity EXP Gain +5%, "+hasSk(skl.wis)+" EXP Gain +7%"},
                ];
@@ -3986,7 +3986,7 @@ skl.wdc.desc = 'Ability to cut down forests more effectively'+dom.dseparator+'<s
 skl.wdc.use=function(){}
 skl.wdc.mlstn=[{lv:1,f:()=>{you.sata+=3},p:()=>"SAT +3"},
                {lv:2,f:()=>{you.stra+=1;you.sata+=1},p:()=>"STR +1, SAT +1"},
-               {lv:3,f:()=>{you.mods.sdrates*=1.01;skl.axc.p+=.11},p:()=>"AEnergy Consumption -1%, xe Mastery EXP Gain +11%"},
+               {lv:3,f:()=>{you.mods.sdrates*=1.01;skl.axc.p+=.11},p:()=>"Energy Consumption -1%, xe Mastery EXP Gain +11%"},
                {lv:4,f:()=>{you.agla+=1;you.stra+=1;giveTitle(ttl.wdc1);you.sata+=6},p:()=>"STR +1, AGL +1, SAT +6, New Title"},
               ];
 
@@ -4192,6 +4192,7 @@ item.cndl.data.dp = 360;
 item.cndl.use=function(x){
   if(!ignite()) return;
   if(!effect.cdlt.active) {msg('You light up the candle','yellow');giveEff(you,effect.cdlt,this.dp)} else {removeEff(effect.cdlt); msg('You dowse the candle','lightgrey')};
+  if(inLoc(chss.bsmnthm1)&&!global.flags.btl) reenter();
 }
 item.cndl.onRemove=function(){
   if(effect.cdlt.active){removeEff(effect.cdlt);msg('The candle goes out','grey')}
@@ -16725,11 +16726,11 @@ dom.ct_bt6.addEventListener('click',function(){ if(!lbarrnd(5)) return;
       if(you.res.bleed<1) adcb('Bleed Resist: ', Math.round((1-you.res.bleed)*100)+'%');
       if(you.res.venom<1) adcb('Venom Resist: ', Math.round((1-you.res.venom)*100)+'%');
       if(you.res.fpoison<1) adcb('Food Poisoning Resist: ', Math.round((1-you.res.fpoison)*100)+'%');
-      if(you.mods.qipow>1&&act.cltv.have) adcb('Cultivation Speed', Math.round(you.mods.qipow*you.mods.qipowm*1000)/10+'%');
-      if(you.mods.qiqm>1) adcb('Qi Capacity Multiplier', Math.round(you.mods.qiqm*1000)/10+'%');
-      if(you.mods.rdgrt>1) adcb('Reading Speed', Math.round(you.mods.rdgrt*(1+mastery.rdg1.data.lvl*.1)*1000)/10+'%');
+      if(you.mods.qipow>1&&act.cltv.have) adcb('Cultivation Speed: ', Math.round(you.mods.qipow*you.mods.qipowm*1000)/10+'%');
+      if(you.mods.qiqm>1) adcb('Qi Capacity Multiplier: ', Math.round(you.mods.qiqm*1000)/10+'%');
+      adcb('Reading Speed: ', norm(100+(1-((1/(1+(skl.rdg.use())/10))/you.mods.rdgrt/(1+mastery.rdg1.data.lvl*.1)))*100,2)+'%');
       //if(global.flags.coldun) adcb('Hypothermia Threshhold', you.mods.fbtthr);
-      if(global.flags.expcold&&you.mods.temp>0) adcb('Warmth', you.mods.temp);
+      if(global.flags.expcold&&you.mods.temp>0) adcb('Warmth: ', you.mods.temp);
       let o6c = addElement(o6,'div'); o6c.style.border='#236 1px solid'; o6c.style.backgroundColor='#112'; o6c.style.padding = 2; o6c.style.display = 'flex';
       let o61 = addElement(o6c,'div'); let o62 = addElement(o6c,'div');
       o61.style.width='50%'; o62.style.width='50%'; o6c.style.display='flex'; o61.style.borderRight = '#236 1px solid';
@@ -19738,7 +19739,7 @@ function chs_spec(type,x,x2){
               drawyou(2); drawprog((this.progress/x.path)*238<<0);
             }
             else if(falling===40){
-              if(rip) you.onDeath(); else smove(x.from,5)
+              if(rip) {you.onDeath();global.atkdfty_t=[2,5]} else smove(x.from,5)
             }
             else{
               tmain.clearRect(0,0,canvas.width,canvas.height); tmain.putImageData(bg,0,0);
@@ -20166,12 +20167,12 @@ function smove(where,lv,data){//1 close distance(no exp) //2 can stumble //4 ign
       }
     }); k.parentElement.insertBefore(k,k.parentElement.children[0]);
   }
-  if(global.current_l.deep) return wFormat(' ??? ??? ','lightgrey','inherit');
   if(global.flags.btl===false&&global.current_m.id!=creature.default.id) {
     if(global.shiftid===102&&global.current_m.eff.indexOf(global.shiftitem.item)==global.current_m.eff.length-1) global.dscr.style.display='none'; global.current_m = creature.default; global.current_m.eff=[]; empty(dom.d101m);  dom.d5_1_1m.update(); update_m(); dom.hit_c();
   }
-  lbarrnd(0);
+  lbarrnd(0); global.flags.rdng = false;
   clearInterval(timers.getmats); clearInterval(timers.climb); delete global.lastcdelta; delete global.acccdelta; delete global.flags.savemove
+  if(global.current_l.deep) return wFormat(' ??? ??? ','lightgrey','inherit');
 }
 
 function reenter(){smove(global.current_l,1)}
@@ -20582,7 +20583,7 @@ chss.t3.sl=function(){
         });
       });
     }
-    if(!global.flags.dj1rw7&&global.flags.dj1rw6===true&&you.lvl>=35){
+    if(!global.flags.dj1rw7&&global.flags.dj1rw6===true&&you.lvl>=35&&global.flags.djcltvun){
       chs('"Level 35 reward"',false,'ghostwhite').addEventListener('click',()=>{
         chs('"Instructor: Working hard on cultivation? It\'s a gateway to power! The more you learn, the stronger you will be!"',true);
         chs('"Accept"',false,'lime').addEventListener('click',()=>{
@@ -24836,6 +24837,7 @@ function getlastd(){
         case 2: return '<span style="color:darkmagenta;">Suffocated from venom</span>'; break;
         case 3: return '<span style="color:red;background-color:darkred">Bled out</span>'; break;
         case 4: return '<span style="color:white;background-color:black">Rotten from corruption</span>'; break;
+        case 5: return '<span style="color:yellow;background-color:brown">Fallen from high place</span>'; break;
     };break;
     case 3: let txt = ''; let fc=['','','']
       switch(global.atkdftydt_t.a){
@@ -24852,7 +24854,7 @@ function getlastd(){
         case 1: txt +='<span style="color:'+fc[0]+';background-color:'+fc[1]+';text-shadow:'+fc[2]+'">'+select(['Pierced','Impaled','Gored','Skewered'])+'</span>'; break;
         case 2: txt +='<span style="color:'+fc[0]+';background-color:'+fc[1]+';text-shadow:'+fc[2]+'">'+select(['Smashed','Crushed','Destroyed','Pulped','Pulverized'])+'</span>'; break;
       } txt+=' by ';
-    txt+=database.mobs[global.atkdftydt_t.id].name; return txt; break;
+    txt+=!global.atkdftydt_t?'Huh?':database.mobs[global.atkdftydt_t.id].name; return txt; break;
     default: return 'what casualty?'; break;
   }
 }
@@ -25319,7 +25321,7 @@ planner.cat_ai.f = function(){
       id: 'faridle',
       onEnd: function(){
         if(isRain()) cat.job.duration = rand(60,120)
-        else if(cat.data.loot.length>=rand(5)) cat.setJob(jobs.goinghome,rand(222,333))
+        else if(cat.data.loot.length>=rand(3)) cat.setJob(jobs.goinghome,rand(222,333))
         else cat.setJob(jobs.farhunt,rand(180,444))
       },
       use: function(){
@@ -25330,7 +25332,7 @@ planner.cat_ai.f = function(){
       id: 'farhide',
       onEnd: function(){
         if(random()<.85&&isRain()) cat.job.duration = rand(60,120)
-        else if(cat.data.loot.length>=rand(5)) cat.setJob(jobs.goinghome,rand(222,333))
+        else if(cat.data.loot.length>=rand(3)) cat.setJob(jobs.goinghome,rand(222,333))
         else if(random()<.8) cat.setJob(jobs.farhunt,rand(100,255))
         else cat.setJob(jobs.faridle,rand(30,60))
       },
@@ -25341,13 +25343,13 @@ planner.cat_ai.f = function(){
       id: 'farhunt',
       onEnd: function(){
         if(isRain()) cat.setJob(jobs.farhide,rand(30,60))
-        else if(cat.data.loot.length>=5) cat.setJob(jobs.goinghome,rand(222,333))
+        else if(cat.data.loot.length>=rand(3)) cat.setJob(jobs.goinghome,rand(222,333))
         else if(random()<.5) cat.setJob(jobs.faridle,rand(30,60))
         else cat.job.duration = rand(200,400)
       },
       use: function(){
         if(isRain()&&random()<.01) cat.setJob(jobs.farhide,rand(30,60))
-        if(random()<.001&&cat.data.loot.length<5){
+        if(random()<.001&&cat.data.loot.length<3){
           let things = [{t:item.dmice1,c:.125},{t:item.dbdc1,c:.125},{t:item.d6,c:.05},{t:item.mcps,c:.1},{t:item.pcn,c:.1},{t:item.cp,c:.2}]
           for(let a in things) if(random()<=things[a].c) cat.data.loot.push(things[a].t.id)
         }
