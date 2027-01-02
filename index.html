@@ -217,7 +217,7 @@ var res = new Object();
 var database = new Object(); database.things = {}; var db = database.things; database.mobs = {}; database.c = {}; database.bestiary = {};
 const YEAR = 518400; const MONTH = 43200; const DAY = 1440; const WEEK = 10080; const HOUR = 60;
 const SILVER = 100; const GOLD = 10000; let tempt = new Date();
-global.lst_sve='?'; global.ver=531; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
+global.lst_sve='?'; global.ver=532; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
 global.sm=1; global.rm=0; global.bg_g=global.bg_r=global.bg_b=256;
 global.s_l=0; global.uid=1; global.cuid=1; global.menuo=0; global.lastmsgc=1; global.bstate= 0; global.btlflip=global.btlp=global.tickflip=false;
 global.sinv=[]; global.srcp=[]; global.drdata={};
@@ -427,8 +427,8 @@ function load(dt){
     if(global.flags.civil===false&&global.flags.btl===true) area_init(database.areas[a1.x])
     dom.d2.innerHTML = you.name; eqpres();
     let a3 = JSON.parse(str[6]); global.flags.loadstate=true;
-    for(let a in a3) if(!db[a3[a].id].slot) {let b = giveItem(db[a3[a].id],a3[a].am,{ignore:true,fi:true,x:1}); b.new = false}
-    else {let b = giveItem(db[a3[a].id],1,{ignore:true,x:1}); if(db[a3[a].id].slot===5&&you.eqp[5].id===10000) b.slot=6; b.new = false; for(let c in a3[a].data) b.data[c] = a3[a].data[c]; b.dp = a3[a].dp; if(a3[a].toeq) {if(a3[a].toeq!==true)b.slot=a3[a].toeq; equip(b,{save:true})}}
+    for(let a in a3) console.log(a3[a].id+' '+db[a3[a].id])//if(!db[a3[a].id].slot) {let b = giveItem(db[a3[a].id],a3[a].am,{ignore:true,fi:true,x:1}); b.new = false}
+    //else {let b = giveItem(db[a3[a].id],1,{ignore:true,x:1}); if(db[a3[a].id].slot===5&&you.eqp[5].id===10000) b.slot=6; b.new = false; for(let c in a3[a].data) b.data[c] = a3[a].data[c]; b.dp = a3[a].dp; if(a3[a].toeq) {if(a3[a].toeq!==true)b.slot=a3[a].toeq; equip(b,{save:true})}}
     if(you.eqp[0].id===10000){you.eqp[0]=eqp.dummyun; you.eqp[0].cls[2]=you.lvl/4<<0;you.eqp[0].aff[0]=you.lvl/5<<0;you.eqp[0].ctype=2}
     let a5 = JSON.parse(str[7]); let xx=0; for (let o in area) if(a5[xx]) area[o].size=a5[xx++]//||area[o].size;
     let a8 = JSON.parse(str[8]); for(let a in a8) dar[a8[a]] = true;
@@ -10512,7 +10512,7 @@ eqp.vst0.dp=eqp.vst0.dpmax = 18;
 eqp.vst0.temp=eqp.vst.temp = 4;
 eqp.vst0.onDegrade=()=>{msg('The vest rips','darkgrey');giveItem(item.thrdnl,3)}
 
-eqp.pnt0 = new Eqp(20002);
+eqp.pnt0 = new Eqp(20046);
 eqp.pnt0.name = 'Dojo Pants';
 eqp.pnt0.desc = 'Perfect for morning runs'+dom.dseparator;
 eqp.pnt0.slot = 7;
@@ -10525,7 +10525,7 @@ eqp.pnt0.dp=eqp.pnt0.dpmax = 14;
 eqp.pnt0.temp=eqp.pnt.temp = 3;
 eqp.pnt0.onDegrade=()=>{msg('The pants rip','darkgrey');giveItem(item.thrdnl,2)}
 
-eqp.brc0 = new Eqp(20003);
+eqp.brc0 = new Eqp(20047);
 eqp.brc0.name = 'Bandage';
 eqp.brc0.desc = 'Simple handwraps'+dom.dseparator;
 eqp.brc0.slot = 5;
