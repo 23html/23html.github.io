@@ -217,7 +217,7 @@ var res = new Object();
 var database = new Object(); database.things = {}; var db = database.things; database.mobs = {}; database.c = {}; database.bestiary = {};
 const YEAR = 518400; const MONTH = 43200; const DAY = 1440; const WEEK = 10080; const HOUR = 60;
 const SILVER = 100; const GOLD = 10000; let tempt = new Date();
-global.lst_sve='?'; global.ver=523; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
+global.lst_sve='?'; global.ver=524; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
 global.sm=1; global.rm=0; global.bg_g=global.bg_r=global.bg_b=255;
 global.s_l=0; global.uid=1; global.cuid=1; global.menuo=0; global.lastmsgc=1; global.bstate= 0; global.btlflip=global.btlp=global.tickflip=false;
 global.sinv=[]; global.srcp=[]; global.drdata={};
@@ -2997,7 +2997,7 @@ furniture.table1.onDestroy=function(){
 
 furniture.table2 = new Furniture(32); furniture.table2.removable=true;
 furniture.table2.name='Workbench';
-furniture.table2.desc='Solid worktable is an essential crafting assistant. Flat cleans surface provides plenty of room for work on projects and tools within reach save  time and effort looking for them while keeping everything organized'+dom.dseparator+'<span style="color:pink">Crafting Speed +15%</span>';
+furniture.table2.desc='Solid worktable is an essential crafting assistant. Flat clean surface provides plenty of room for work on projects and tools within reach save  time and effort looking for them while keeping everything organized'+dom.dseparator+'<span style="color:pink">Crafting Speed +15%</span>';
 furniture.table2.sq=2; furniture.table2.v=2.5; furniture.table2.tb = true;
 furniture.table2.activate=function(){if(home.tb.id===this.id) you.mods.crftmult*=1.15};
 furniture.table2.deactivate=function(){if(home.tb.id===this.id) you.mods.crftmult/=1.15};
@@ -9255,7 +9255,7 @@ item.skl5b.use = function(){
 
 item.skl6b = new Item(9049);
 item.skl6b.name = 'Basic Brawling';
-item.skl6b.desc = 'Manual dedicated to hand to hand to hand combat, full of theoretical knowledge. It will be very helpful in a long run'+dom.dseparator+'<span style="color:deeppink">Hammer Mastery EXP Gain +7.5%</span>';
+item.skl6b.desc = 'Manual dedicated to hand to hand to hand combat, full of theoretical knowledge. It will be very helpful in a long run'+dom.dseparator+'<span style="color:deeppink">Unarmed Mastery EXP Gain +7.5%</span>';
 item.skl6b.stype = 4; item.skl6b.rtime=HOUR*10;
 item.skl6b.use = function(){
   if(skl.unc.lvl<11) return msg('Your basic knowledge is lacking to understand this book','red')
@@ -12169,7 +12169,7 @@ creature.spd1.battle_ai = function(x,y,z){
 creature.tdummy = new Creature(103);
 creature.tdummy.name = 'Training dummy';
 creature.tdummy.desc = 'He\'s made of fabric';
-creature.tdummy.drop =[{item:wpn.knf1,chance:.01,cond:()=> you.lvl<=20},{item:eqp.brc,chance:.03,cond:()=> you.lvl<=20},{item:item.hrb1,chance:.02}];
+creature.tdummy.drop =[{item:wpn.knf1,chance:.01,cond:()=> you.lvl<=20},{item:eqp.brc0,chance:.03,cond:()=> you.lvl<=20},{item:item.hrb1,chance:.02}];
 creature.tdummy.aff = [0,0,15,-25,-5,-666,666];
 creature.tdummy.stat_p=[.1,.5,.4,0]
 creature.tdummy.ctype = 2;
@@ -17947,8 +17947,8 @@ function fade(dom,timer,del){
   },10);
 }
 
-function addDesc(dm, what, type, ttl, dsc,f,id,fu){
-  dm.addEventListener('mouseenter', a => {if(fu&&!fu()) return; global.gcoord=a; dscr(a,what,type,ttl,f===true?(dsc)():dsc,id); if(++global.stat.popt>=1000000) giveTitle(ttl.info); giveSkExp(skl.rdg,.002,null,null,true);global.shiftid=id;if(global.kkey === 1)descsinfo(global.shiftid)});
+function addDesc(dm, what, type, ttle, dsc,f,id,fu){
+  dm.addEventListener('mouseenter', a => {if(fu&&!fu()) return; global.gcoord=a; dscr(a,what,type,ttle,f===true?(dsc)():dsc,id); if(++global.stat.popt>=1000000) giveTitle(ttl.info); giveSkExp(skl.rdg,.002,null,null,true);global.shiftid=id;if(global.kkey === 1)descsinfo(global.shiftid)});
   dm.addEventListener('mousemove', a => {if(fu&&!fu()) return; global.gcoord=a;adjustGcoord(a)});
   dm.addEventListener('mouseleave', () => {if(fu&&!fu()) return; global.shiftid=0;empty(global.dscr);global.dscr.style.display='none';clrMvTmrs();if(dom.dscshe)dom.dscshe.innerHTML=''});
 }
