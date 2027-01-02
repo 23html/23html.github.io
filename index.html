@@ -217,7 +217,7 @@ var res = new Object();
 var database = new Object(); database.things = {}; var db = database.things; database.mobs = {}; database.c = {}; database.bestiary = {};
 const YEAR = 518400; const MONTH = 43200; const DAY = 1440; const WEEK = 10080; const HOUR = 60;
 const SILVER = 100; const GOLD = 10000; let tempt = new Date();
-global.lst_sve='?'; global.ver=530; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
+global.lst_sve='?'; global.ver=531; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
 global.sm=1; global.rm=0; global.bg_g=global.bg_r=global.bg_b=256;
 global.s_l=0; global.uid=1; global.cuid=1; global.menuo=0; global.lastmsgc=1; global.bstate= 0; global.btlflip=global.btlp=global.tickflip=false;
 global.sinv=[]; global.srcp=[]; global.drdata={};
@@ -22228,7 +22228,7 @@ chss.grc1k.sl=function(){
       global.flags.grc1ke3=true; ing.kill();
     })}
     if(!quest.bkbread.data.done&&!global.flags.grc1ke4) {let ing2=chs('"Examine water basin"',false); ing2.addEventListener('click',()=>{
-      if(item.watr.amount<10){msg('As expected','orange'); giveItem(item.watr,10)} else msg('You have enough water','lightgrey')
+      msg('As expected','orange'); giveItem(item.watr,10); ing2.kill();
       global.flags.grc1ke4=true;
     })}
     if(global.flags.grc1ke3&&global.flags.grc1ke4&&item.watr.amount<1&&rcp.brd.t<10) {let watr=chs('"Scoop up more water, since you wasted it all"',false,'aqua'); watr.addEventListener('click',()=>{
@@ -22242,11 +22242,12 @@ chss.grc1k.sl=function(){
       });
     });
     chs('"<= Leave"',false).addEventListener('click',()=>{
-      if(global.flags.grc1ke2) msg('You can\'t just leave! You\'re not done with your task yet','red');else smove(chss.grc1,3);
+      if(!global.flags.grc1ke2) msg('You can\'t just leave! You\'re not done with your task yet','red');else smove(chss.grc1,3);
     });
   }
 }
 chss.grc1k.onStay = function(){
+	reenter();
   if(time.minute>chss.grc1k.data.when+DAY&&!global.incraft){msg('Old Lady: Alright dear your time is up, you can go home now!','yellow'); smove(chss.grc1,1)}
 }
 
