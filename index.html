@@ -217,7 +217,7 @@ var res = new Object();
 var database = new Object(); database.things = {}; var db = database.things; database.mobs = {}; database.c = {}; database.bestiary = {};
 const YEAR = 518400; const MONTH = 43200; const DAY = 1440; const WEEK = 10080; const HOUR = 60;
 const SILVER = 100; const GOLD = 10000; let tempt = new Date();
-global.lst_sve='?'; global.ver=540; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
+global.lst_sve='?'; global.ver=541; class__MersenneTwister__(window); Math.__MERSENNE_TWISTER__ = new MersenneTwister();
 global.sm=1; global.rm=0; global.bg_g=global.bg_r=global.bg_b=256;
 global.s_l=0; global.uid=1; global.cuid=1; global.menuo=0; global.lastmsgc=1; global.bstate= 0; global.btlflip=global.btlp=global.tickflip=false;
 global.sinv=[]; global.srcp=[]; global.drdata={};
@@ -8672,6 +8672,10 @@ item.watr0.stype = 5;
 item.watr0.use = function(){
   msg('You didn\'t take a sip','lightgrey');
 }
+item.watr0.onGet=function(){
+	giveRcp(rcp.nwater);
+}
+
 
 item.wcoll = itemFromFurniture(furniture.wcoll,5158,1);
 item.wcoll.desc = "Wooden barrel with a special treated filtering cloth draped over it. The cloth is soaked in murktree sap solution, preventing it from decaying over longterm use. Water is allowed to slowly sip into the barrel, while insects, grime and debris is kept outside. Unfortunately, water doesn\'t get purified"
@@ -19260,7 +19264,7 @@ function chs_spec(type,x,x2){
       dom.flsthdrbb = addElement(flsthdrbc,'small'); dom.flsthdrbb.style.color='lime';
       let v=0; for(let a in furn) if(furn[a].v){if(furn[a].multv) v+=furn[a].v*furn[a].data.amount; else v+=furn[a].v} dom.flsthdrbb.innerHTML=Math.round(v*100)/100;
       flsthdrbc.addEventListener('click',function(){chs_spec(5,1)}); addDesc(flsthdrbc,null,2,'Details','Click to expand')
-      dom.ch_1h = addElement(ch_1,'div');
+      dom.ch_1h = addElement(ch_1,'div'); dom.ch_1h.style.height='305px'; dom.ch_1h.style.overflow = 'auto'
       dom.ch_1h.style.textAlign='left'; dom.ch_1h.style.display='block';
       for(let a in furn) {
         renderFurniture(furn[a]);
